@@ -97,19 +97,17 @@ Kolejność bloków w Claude Code (uproszczona):
 
 **To, że informacja jest w kontekście, nie znaczy, że model jej użyje – prompt to nie program wykonywany linia po linii.**
 
-- **Instruction drift** – instrukcja jest na początku przestrzegana, a później model ją ignoruje i wraca do domyślnego zachowania.
 - **Model to nie kompilator** – reguły i warunki w prompcie zwiększają szansę, ale niczego nie gwarantują. Jak model przetwarza kontekst w środku, wciąż jest przedmiotem badań.
-- **Context window** obejmuje **wejście i wyjście** – przy 95% zajętego okna wystarczy, że reasoning, tool call lub odpowiedź przekroczy pozostałe 5%, i dostajemy błąd.
 
 | Ograniczenie | Przyczyna | Rozwiązanie |
 |---|---|---|
 | **Attention** – model nie łączy reguł, faktów i instrukcji | Słabe rozumienie relacji między pojęciami w długim kontekście | Krótkie wątki, mniej instrukcji (sekcja 3) |
-| **Instruction following** – model nie wykonuje polecenia | Słabość modelu w trzymaniu się instrukcji systemu, dewelopera, użytkownika | Krótkie, jasne instrukcje; skills zamiast długich plików (sekcja 6) |
+| **Instruction following** – model nie wykonuje polecenia; szczególny przypadek: **instruction drift** (z czasem przestaje) | Słabość modelu w trzymaniu się instrukcji systemu, dewelopera, użytkownika; przy drifcie – coraz dłuższy kontekst | Krótkie, jasne instrukcje; skills zamiast długich plików (sekcja 6); krótkie wątki (sekcja 3) |
 | **Context issues** (*silent context loss*) – myślimy, że model coś widzi, a nie widzi | Harness przycina lub kompresuje kontekst (auto-compaction), oszczędzając tokeny; błędy techniczne | Krótkie wątki; pytać agenta, co widzi (sekcja 1) |
 | **Missing context** – informacja nigdy nie trafiła do modelu | Jak człowiek: bez danych nie zrozumie zadania; zgaduje albo halucynuje | AGENTS.md, handoff, wiedza w kodzie (sekcje 3–5) |
 | **Rozumienie ogólnego kontekstu** – model inaczej interpretuje pojęcia | Różne znaczenia słów; problemy ze szczegółami w obrazie, audio; „ciche” błędy przy czytaniu strony lub dokumentu | Słownik pojęć w AGENTS.md (sekcja 5) |
 | **Brak współdzielenia między wątkami** – poprawiony błąd wraca w innym wątku | Każdy wątek ma osobny kontekst; wątki nie wiedzą o sobie | Wiedza zapisana w kodzie i plikach (sekcja 3) |
-| **Limit okna** – błąd przy przepełnieniu | Okno obejmuje wejście i wyjście | Krótkie wątki, subagenty (sekcja 8) |
+| **Limit okna** – błąd przy przepełnieniu | Okno obejmuje wejście i wyjście – przy 95% zajętego okna wystarczy, że reasoning, tool call lub odpowiedź przekroczy pozostałe 5% | Krótkie wątki, subagenty (sekcja 8) |
 
 > **Większość przyczyn jest poza naszą kontrolą – ale nie wszystkie.** Pracujemy na zwiększaniu szansy, a nie na pewności.
 
@@ -441,6 +439,7 @@ Review the diff and list bugs only. Do not edit files.
 | 1. Kontekst | Jak sprawdzić, co widzi agent? | Zapytać go, żeby bez uruchamiania narzędzi wypisał bloki kontekstu od góry do dołu |
 | 1. Kontekst | Czy obraz to inny rodzaj danych dla agenta? | Nie – to kolejny fragment kontekstu; wystarczy nawet bez tekstu |
 | 2. Kontekst - Ograniczenia | Czy instrukcja w kontekście zostanie wykonana? | Nie ma gwarancji – model może ją pominąć albo z czasem zignorować (instruction drift) |
+| 2. Kontekst - Ograniczenia | Czy instruction drift to to samo co instruction following? | Nie – drift to szczególny przypadek: model najpierw słucha, a z czasem, przy rosnącym kontekście, wraca do domyślnego zachowania |
 | 2. Kontekst - Ograniczenia | Czym jest silent context loss? | Harness po cichu przycina lub kompresuje kontekst, więc model nie widzi tego, co zakładamy |
 | 2. Kontekst - Ograniczenia | Czy context window dotyczy tylko wejścia? | Nie – obejmuje też reasoning, tool calle i odpowiedź modelu |
 | 2. Kontekst - Ograniczenia | Dlaczego poprawiony błąd wraca w innym wątku? | Wątki nie dzielą kontekstu; wiedza musi być zapisana w kodzie lub plikach |
