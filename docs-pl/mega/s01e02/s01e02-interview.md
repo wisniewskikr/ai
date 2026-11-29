@@ -9,11 +9,15 @@
 - [4. Personalizacja harnessu](#4-personalizacja-harnessu)
 - [5. Personalizacja (Wiedza) - AGENTS.md](#5-personalizacja-wiedza---agentsmd)
 - [6. Personalizacja (Wiedza) - Skills](#6-personalizacja-wiedza---skills)
-- [7. Personalizacja (Działanie) - Narzędzia](#7-personalizacja-działanie---narzędzia)
-- [8. Personalizacja (Działanie) - Subagenty](#8-personalizacja-działanie---subagenty)
-- [9. Samodoskonalenie](#9-samodoskonalenie)
-- [10. Wnioski](#10-wnioski)
-- [11. Pytania](#11-pytania)
+- [7. Personalizacja (Wiedza) - Memory](#7-personalizacja-wiedza---memory)
+- [8. Personalizacja (Wiedza) - Baza wiedzy](#8-personalizacja-wiedza---baza-wiedzy)
+- [9. Personalizacja (Wiedza) - Konfiguracja](#9-personalizacja-wiedza---konfiguracja)
+- [10. Personalizacja (Działanie) - Narzędzia](#10-personalizacja-działanie---narzędzia)
+- [11. Personalizacja (Działanie) - Subagenty](#11-personalizacja-działanie---subagenty)
+- [12. Personalizacja (Działanie) - Hooki](#12-personalizacja-działanie---hooki)
+- [13. Samodoskonalenie](#13-samodoskonalenie)
+- [14. Wnioski](#14-wnioski)
+- [15. Pytania](#15-pytania)
 
 ---
 
@@ -21,18 +25,22 @@
 
 **Cel wykładu:** zrozumieć, co agent widzi w kontekście i dlaczego nie zawsze z tego korzysta, żeby świadomie sterować jego zachowaniem (AGENTS.md, skills, narzędzia, subagenty) i przy okazji zmniejszyć własne obciążenie poznawcze.
 
-> Model żyje jak bohater **Dnia Świstaka**: co rano **budzi się bez pamięci** (kontekst i jego ograniczenia, sekcje 1–3), czyta **karteczki zostawione na lodówce** (AGENTS.md, skills, sekcje 4–6), w ciągu dnia **sam szuka informacji i wysyła pomocników** (narzędzia, subagenty, sekcje 7–8), a wieczorem **poprawia karteczki na jutro** (samodoskonalenie, sekcja 9).
+> Model żyje jak bohater **Dnia Świstaka**: co rano **budzi się bez pamięci** (kontekst i jego ograniczenia, sekcje 1–3), czyta **karteczki zostawione na lodówce** (AGENTS.md, skills, memory, baza wiedzy, konfiguracja, sekcje 4–9), w ciągu dnia **sam szuka informacji i wysyła pomocników** (narzędzia, subagenty, sekcje 10–11), a niektóre rzeczy dzieją się zawsze, jak **budzik o 6:00** (hooki, sekcja 12). Wieczorem **poprawia karteczki na jutro** (samodoskonalenie, sekcja 13).
 
 **Jak łączą się sekcje:**
 
 - **1. Kontekst → 2. Kontekst - Ograniczenia** – model wie tylko to, co ma w kontekście, ale nawet to, co tam jest, nie zawsze zostanie użyte.
 - **2. Kontekst - Ograniczenia → 3. Kontekst - Rozwiązania ograniczeń** – większość przyczyn jest poza naszą kontrolą, więc szukamy tego, na co mamy wpływ.
 - **3. Kontekst - Rozwiązania ograniczeń → 4. Personalizacja harnessu** – krótkie wątki zmuszają agenta do odkrywania kontekstu od nowa, więc harness musi go dostarczać automatycznie na starcie.
-- **4. Personalizacja harnessu → 5–6. Personalizacja (Wiedza)** – z wielu elementów personalizacji najpierw te, które dają agentowi wiedzę: plik ładowany zawsze i instrukcje ładowane na żądanie.
+- **4. Personalizacja harnessu → 5–9. Personalizacja (Wiedza)** – z wielu elementów personalizacji najpierw te, które dają agentowi wiedzę: od pliku ładowanego zawsze po pliki, do których agent sięga sam.
 - **5. Personalizacja (Wiedza) - AGENTS.md → 6. Personalizacja (Wiedza) - Skills** – wszystko w AGENTS.md zajmuje kontekst w każdym wątku, więc rzadziej potrzebną wiedzę przenosimy do skilli.
-- **6. Personalizacja (Wiedza) - Skills → 7. Personalizacja (Działanie) - Narzędzia** – przejście od wiedzy do działania: skill tylko mówi, jak działać; żeby agent sam zdobył brakujący kontekst i coś zrobił, potrzebuje narzędzi.
-- **7. Personalizacja (Działanie) - Narzędzia → 8. Personalizacja (Działanie) - Subagenty** – każdy wynik narzędzia zapycha kontekst głównego wątku, więc część pracy oddajemy do osobnych kontekstów.
-- **8. Personalizacja (Działanie) - Subagenty → 9. Samodoskonalenie** – mamy już wszystkie mechanizmy sterowania, więc zostaje pytanie, jak je z czasem poprawiać, nie komplikując systemu.
+- **6. Personalizacja (Wiedza) - Skills → 7. Personalizacja (Wiedza) - Memory** – AGENTS.md i skills piszemy z góry, a to, czego agent dowie się w trakcie pracy, znika razem z wątkiem; zapamiętuje to memory.
+- **7. Personalizacja (Wiedza) - Memory → 8. Personalizacja (Wiedza) - Baza wiedzy** – memory to notatki agenta w jednym harnessie, zwykle jednej osoby; wiedza wspólna dla zespołu, innych agentów i ludzi trafia do bazy wiedzy.
+- **8. Personalizacja (Wiedza) - Baza wiedzy → 9. Personalizacja (Wiedza) - Konfiguracja** – baza wiedzy opisuje produkt, ale nie samego agenta; o swoich ustawieniach agent dowiaduje się z konfiguracji i może je zmieniać.
+- **9. Personalizacja (Wiedza) - Konfiguracja → 10. Personalizacja (Działanie) - Narzędzia** – przejście od wiedzy do działania: wiedza tylko mówi, jak działać; żeby agent sam zdobył brakujący kontekst i coś zrobił, potrzebuje narzędzi.
+- **10. Personalizacja (Działanie) - Narzędzia → 11. Personalizacja (Działanie) - Subagenty** – każdy wynik narzędzia zapycha kontekst głównego wątku, więc część pracy oddajemy do osobnych kontekstów.
+- **11. Personalizacja (Działanie) - Subagenty → 12. Personalizacja (Działanie) - Hooki** – narzędzia i subagenty uruchamia model, gdy uzna je za potrzebne; to, co musi się wydarzyć zawsze, przejmują hooki wykonywane przez harness.
+- **12. Personalizacja (Działanie) - Hooki → 13. Samodoskonalenie** – mamy już wszystkie mechanizmy sterowania, więc zostaje pytanie, jak je z czasem poprawiać, nie komplikując systemu.
 
 ---
 
@@ -102,12 +110,12 @@ Kolejność bloków w Claude Code (uproszczona):
 | Ograniczenie | Przyczyna | Rozwiązanie |
 |---|---|---|
 | **Attention** – model nie łączy reguł, faktów i instrukcji | Słabe rozumienie relacji między pojęciami w długim kontekście | Krótkie wątki, mniej instrukcji (sekcja 3) |
-| **Instruction following** – model nie wykonuje polecenia; szczególny przypadek: **instruction drift** (z czasem przestaje) | Słabość modelu w trzymaniu się instrukcji systemu, dewelopera, użytkownika; przy drifcie – coraz dłuższy kontekst | Krótkie, jasne instrukcje; skills zamiast długich plików (sekcja 6); krótkie wątki (sekcja 3) |
+| **Instruction following** – model nie wykonuje polecenia; szczególny przypadek: **instruction drift** (z czasem przestaje) | Słabość modelu w trzymaniu się instrukcji systemu, dewelopera, użytkownika; przy drifcie – coraz dłuższy kontekst | Krótkie, jasne instrukcje; skills zamiast długich plików (sekcja 6); krótkie wątki (sekcja 3); hooki dla reguł, które muszą zadziałać zawsze (sekcja 12) |
 | **Context issues** (*silent context loss*) – myślimy, że model coś widzi, a nie widzi | Harness przycina lub kompresuje kontekst (auto-compaction), oszczędzając tokeny; błędy techniczne | Krótkie wątki; pytać agenta, co widzi (sekcja 1) |
-| **Missing context** – informacja nigdy nie trafiła do modelu | Jak człowiek: bez danych nie zrozumie zadania; zgaduje albo halucynuje | AGENTS.md, handoff, wiedza w kodzie (sekcje 3–5) |
+| **Missing context** – informacja nigdy nie trafiła do modelu | Jak człowiek: bez danych nie zrozumie zadania; zgaduje albo halucynuje | AGENTS.md, handoff, wiedza w kodzie, baza wiedzy (sekcje 3–8) |
 | **Rozumienie ogólnego kontekstu** – model inaczej interpretuje pojęcia | Różne znaczenia słów; problemy ze szczegółami w obrazie, audio; „ciche” błędy przy czytaniu strony lub dokumentu | Słownik pojęć w AGENTS.md (sekcja 5) |
-| **Brak współdzielenia między wątkami** – poprawiony błąd wraca w innym wątku | Każdy wątek ma osobny kontekst; wątki nie wiedzą o sobie | Wiedza zapisana w kodzie i plikach (sekcja 3) |
-| **Limit okna** – błąd przy przepełnieniu | Okno obejmuje wejście i wyjście – przy 95% zajętego okna wystarczy, że reasoning, tool call lub odpowiedź przekroczy pozostałe 5% | Krótkie wątki, subagenty (sekcja 8) |
+| **Brak współdzielenia między wątkami** – poprawiony błąd wraca w innym wątku | Każdy wątek ma osobny kontekst; wątki nie wiedzą o sobie | Wiedza zapisana w kodzie i plikach (sekcja 3), memory (sekcja 7) |
+| **Limit okna** – błąd przy przepełnieniu | Okno obejmuje wejście i wyjście – przy 95% zajętego okna wystarczy, że reasoning, tool call lub odpowiedź przekroczy pozostałe 5% | Krótkie wątki, subagenty (sekcja 11) |
 
 > **Większość przyczyn jest poza naszą kontrolą – ale nie wszystkie.** Pracujemy na zwiększaniu szansy, a nie na pewności.
 
@@ -122,9 +130,9 @@ Kolejność bloków w Claude Code (uproszczona):
 | **Krótkie wątki** – wątek „jednorazowy”, zamykany zaraz po zadaniu | Mniej tekstu → lepsza uwaga, mniej kompresji, daleko od limitu okna | Attention, context issues, limit okna |
 | **Handoff** – plik z opisem stanu pracy dla kolejnego wątku | Agent zapisuje, co zrobił i co zostało; nowy wątek czyta plik zamiast odkrywać wszystko od nowa | Brak współdzielenia między wątkami, missing context |
 | **Wiedza w kodzie** – kod i pliki jako wspólna pamięć wątków | Najlepsze źródło dla modelu to sam kod; dobry układ plików ułatwia znalezienie | Brak współdzielenia między wątkami |
-| **Kontekst na starcie** – AGENTS.md, skills (sekcje 4–6) | Harness sam wkłada wiedzę na start albo na żądanie | Missing context, rozumienie ogólnego kontekstu |
-| **Pytanie agenta** – „co widzisz?”, „dlaczego tak zrobiłeś?” | Agent pokazuje swój kontekst i powód decyzji; poprawiamy źródło problemu (sekcja 9) | Context issues, missing context |
-| **Subagenty** – osobne konteksty na części zadania (sekcja 8) | Główny wątek dostaje tylko krótki wynik | Attention, limit okna |
+| **Kontekst na starcie** – AGENTS.md, skills, memory, baza wiedzy (sekcje 4–9) | Harness sam wkłada wiedzę na start albo na żądanie | Missing context, rozumienie ogólnego kontekstu |
+| **Pytanie agenta** – „co widzisz?”, „dlaczego tak zrobiłeś?” | Agent pokazuje swój kontekst i powód decyzji; poprawiamy źródło problemu (sekcja 13) | Context issues, missing context |
+| **Subagenty** – osobne konteksty na części zadania (sekcja 11) | Główny wątek dostaje tylko krótki wynik | Attention, limit okna |
 
 **Przykład: handoff między dwiema sesjami:**
 
@@ -155,23 +163,20 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 - **Pliki tekstowe jako prymityw** – w plikach są sesje, ustawienia, instrukcje. Agent umie je edytować, więc **może zmieniać własne ustawienia**.
 - Elementy można definiować **globalnie** (wszystkie projekty, tylko u nas) albo **lokalnie** (projekt, dla całego zespołu).
 
-| Element | Co to jest | Kiedy trafia do kontekstu |
-|---|---|---|
-| **AGENTS.md** (sekcja 5) | Główny plik z ogólnym kontekstem projektu i zasadami (`CLAUDE.md` w Claude Code) | Zawsze, na początku wątku |
-| **Skills** (sekcja 6) | Folder z `SKILL.md` i opcjonalnymi skryptami, opisujący jeden proces | Nazwa i opis zawsze; treść na żądanie |
-| **Memory** | Wspomnienia dostępne między wątkami (np. `MEMORY.md`), zapisywane automatycznie lub na prośbę | Zależnie od harnessu: indeks na start, reszta na żądanie |
-| **Konfiguracja** | Ustawienia harnessu dostępne dla agenta wraz z dokumentacją | Gdy agent jej potrzebuje – można „porozmawiać z agentem o nim samym” |
-| **Baza wiedzy** | Pliki o produkcie i procesach, niezwiązane z jednym harnessem | Na żądanie (agent czyta pliki); może też być stroną dla ludzi |
-| **CLI / MCP** (sekcja 7) | Rozszerzenia możliwości agenta o świat zewnętrzny | Jako narzędzia |
-| **Subagenty** (sekcja 8) | Pliki z instrukcją i ustawieniami (model, narzędzia, uprawnienia) | Nazwa i opis zawsze; uruchamiane jak narzędzie |
-| **Rozszerzenia, hooki** | Własna logika podpięta pod niemal każdy moment interakcji | Zależnie od hooka |
+| Element | Rola | Co to jest | Kiedy trafia do kontekstu |
+|---|---|---|---|
+| **AGENTS.md** (sekcja 5) | Wiedza | Główny plik z ogólnym kontekstem projektu i zasadami (`CLAUDE.md` w Claude Code) | Zawsze, na początku wątku |
+| **Skills** (sekcja 6) | Wiedza | Folder z `SKILL.md` i opcjonalnymi skryptami, opisujący jeden proces | Nazwa i opis zawsze; treść na żądanie |
+| **Memory** (sekcja 7) | Wiedza | Wspomnienia dostępne między wątkami (np. `MEMORY.md`), zapisywane automatycznie lub na prośbę | Zależnie od harnessu: indeks na start, reszta na żądanie |
+| **Baza wiedzy** (sekcja 8) | Wiedza | Pliki o produkcie i procesach, niezwiązane z jednym harnessem | Na żądanie (agent czyta pliki); może też być stroną dla ludzi |
+| **Konfiguracja** (sekcja 9) | Wiedza | Ustawienia harnessu dostępne dla agenta wraz z dokumentacją | Gdy agent jej potrzebuje – można „porozmawiać z agentem o nim samym” |
+| **CLI / MCP** (sekcja 10) | Działanie | Rozszerzenia możliwości agenta o świat zewnętrzny | Jako narzędzia |
+| **Subagenty** (sekcja 11) | Działanie | Pliki z instrukcją i ustawieniami (model, narzędzia, uprawnienia) | Nazwa i opis zawsze; uruchamiane jak narzędzie |
+| **Hooki, rozszerzenia** (sekcja 12) | Działanie | Własna logika podpięta pod niemal każdy moment interakcji | Zależnie od hooka |
 
 - **Wiedza vs działanie** – elementy dzielimy według roli, a nie budowy:
-  - **Wiedza** (sekcje 5–6) – AGENTS.md i skills mówią agentowi, co wiedzieć i jak działać.
-  - **Działanie** (sekcje 7–8) – narzędzia i subagenty pozwalają mu coś zrobić: zdobyć kontekst albo oddać pracę do osobnego wątku.
-
-- **Self-configuration** – nie każdy harness umie skonfigurować sam siebie; warto wybrać taki, który umie (np. Pi, OpenCode, Claude Code).
-- Rozszerzenia może zbudować sam agent – ale trzeba wiedzieć, **kiedy w ogóle potrzeba czegoś ponad domyślną konfigurację**.
+  - **Wiedza** (sekcje 5–9) – AGENTS.md, skills, memory, baza wiedzy, konfiguracja mówią agentowi, co wiedzieć i jak działać.
+  - **Działanie** (sekcje 10–12) – narzędzia (CLI/MCP), subagenty, hooki pozwalają mu coś zrobić: zdobyć kontekst, oddać pracę do osobnego wątku albo uruchomić własną logikę w stałym momencie.
 
 > Nasza rola: trzymać system **tak prosty, jak to możliwe**.
 
@@ -271,11 +276,119 @@ Theo is not watching. Own the work until the PR is ready to merge.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Skill tylko mówi, jak działać – sam nie zdobędzie danych ani niczego nie zrobi | **Narzędzia** (sekcja 7) |
+| AGENTS.md i skills piszemy z góry – to, czego agent dowie się w trakcie pracy, znika razem z wątkiem | **Memory** (sekcja 7) – agent sam zapisuje wiedzę na kolejne wątki |
 
 ---
 
-## 7. Personalizacja (Działanie) - Narzędzia
+## 7. Personalizacja (Wiedza) - Memory
+
+**Memory to notatki, które agent zapisuje sam, żeby wiedza z jednego wątku była dostępna w kolejnych.**
+
+- **Memory** – wspomnienia dostępne między wątkami, zapisywane automatycznie (agent sam uzna, że coś warto zapamiętać) albo na prośbę („zapamiętaj, że…”).
+- **Indeks + pliki** – częsty wzorzec: krótki indeks (`MEMORY.md`) ładowany na start, a treść wspomnień w osobnych plikach czytanych na żądanie – podobnie jak skills (sekcja 6).
+- **Wiele implementacji** – nawet jeden harness może mieć kilka rodzajów pamięci (np. o użytkowniku, o projekcie, uwagi do sposobu pracy).
+- **Co zapisywać** – to, czego nie widać w kodzie ani w historii gita: preferencje, decyzje, uwagi „nie rób tak, bo…”.
+- **Ryzyko** – wspomnienie opisuje stan z chwili zapisu i się starzeje; nieaktualne trzeba usuwać (sekcja 13).
+
+**Przykład: indeks pamięci i jedno wspomnienie** (Claude Code, uproszczony):
+
+```markdown
+# MEMORY.md
+- [Jeden kod rabatowy](discount-rules.md) – kody rabatowe w koszyku się nie łączą
+
+# discount-rules.md
+---
+name: discount-rules
+description: Kody rabatowe w koszyku się nie łączą
+type: project
+---
+Koszyk przyjmuje tylko jeden kod rabatowy naraz.
+Why: decyzja zespołu – łączenie kodów dawało ujemne ceny.
+```
+
+| | AGENTS.md (sekcja 5) | Memory | Handoff (sekcja 3) |
+|---|---|---|---|
+| Kto pisze | Zespół (lub agent na prośbę) | Agent, sam albo na prośbę | Agent na koniec pracy |
+| Zakres | Projekt, cały zespół | Zwykle jeden użytkownik | Jedno zadanie |
+| Jak długo żyje | Długo, zmieniany świadomie | Do usunięcia | Do końca zadania |
+
+> Memory to karteczki, które agent pisze sam sobie – my sprawdzamy, czy wciąż mówią prawdę.
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Memory należy do jednego harnessu i zwykle jednej osoby – zespół, inni agenci i ludzie jej nie widzą | **Baza wiedzy** (sekcja 8) – wspólne pliki o produkcie i procesach |
+
+---
+
+## 8. Personalizacja (Wiedza) - Baza wiedzy
+
+**Baza wiedzy to zwykłe pliki o produkcie i procesach – niezależne od harnessu, więc korzystają z nich wszyscy agenci i ludzie.**
+
+- **Baza wiedzy** – zbiór plików (zwykle Markdown) z wiedzą, której nie ma w kodzie: reguły biznesowe, procesy, decyzje.
+- **Niezależna od harnessu** – ten sam folder czyta Claude Code, Codex, Pi i człowiek; zmiana narzędzia niczego nie psuje.
+- **Na żądanie** – agent czyta pliki, gdy ich potrzebuje; AGENTS.md wskazuje tylko, gdzie leżą i kiedy do nich zajrzeć (sekcja 5).
+- **Dla ludzi też** – z tych samych plików można zbudować stronę (np. Astro, Next) dla zespołu, użytkowników i ich agentów.
+
+**Przykład: baza wiedzy i wskazanie w AGENTS.md:**
+
+```
+docs/
+├─ product.md      – co robi sklep i dla kogo
+├─ discounts.md    – reguły kodów rabatowych
+└─ release.md      – jak wydajemy nową wersję
+
+# AGENTS.md
+Wiedza o produkcie i procesach: docs/.
+Przed zmianą reguł koszyka przeczytaj docs/discounts.md.
+```
+
+| | Memory (sekcja 7) | Baza wiedzy |
+|---|---|---|
+| Kto pisze | Agent | Zespół (ludzie i agenci) |
+| Dla kogo | Jeden harness, zwykle jedna osoba | Agenci, zespół, użytkownicy |
+| Zawiera | Preferencje, uwagi do pracy | Produkt, procesy, reguły |
+
+> Memory to notes agenta, baza wiedzy to firmowa biblioteka.
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Baza wiedzy opisuje produkt, ale nie samego agenta – jego uprawnienia, model, ustawienia | **Konfiguracja** (sekcja 9) |
+
+---
+
+## 9. Personalizacja (Wiedza) - Konfiguracja
+
+**Ustawienia harnessu to też pliki tekstowe z dokumentacją – agent może je przeczytać, wyjaśnić i sam zmienić.**
+
+- **Konfiguracja** – pliki ustawień harnessu: uprawnienia, model, narzędzia, MCP, hooki; globalne (tylko u nas) albo projektowe (dla zespołu, sekcja 4).
+- **Self-configuration** – agent ma dostęp do swoich ustawień i dokumentacji, więc można **porozmawiać z agentem o nim samym** i wspólnie dobrać ustawienia.
+- **Dynamiczna praca** – agent może sam uznać, jakie ustawienia pasują do zadania, i je dostosować.
+- **Nie każdy harness to umie** – warto wybrać taki, który umie (np. Pi, OpenCode, Claude Code).
+- **Uprawnienia przeglądamy** – agent, który zmienia własne ustawienia, może sam sobie dać za dużo.
+
+**Przykład: agent zmienia własne ustawienia** (Claude Code):
+
+```
+User:  Czemu za każdym razem pytasz o zgodę na `npm test`? Pozwól na to w tym projekcie.
+Agent: (dopisuje regułę do .claude/settings.json)
+
+# .claude/settings.json
+{
+  "permissions": {
+    "allow": ["Bash(npm test:*)"]
+  }
+}
+```
+
+> Robot, który sam dokręca swoje śrubki – a my decydujemy, których śrubek nie wolno mu ruszać.
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Cała wiedza (sekcje 5–9) tylko mówi agentowi, jak działać – sam nie zdobędzie danych ani niczego nie zrobi | **Narzędzia** (sekcja 10) |
+
+---
+
+## 10. Personalizacja (Działanie) - Narzędzia
 
 **Narzędzia pozwalają agentowi samemu zdobyć brakujący kontekst – a wszystko, co zwrócą, staje się częścią kontekstu i wpływa na zachowanie modelu.**
 
@@ -332,11 +445,11 @@ Hint: cart code lives in src/cart/. Use `ls src/cart` to list files.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Każdy wynik narzędzia zostaje w kontekście głównego wątku i go zapycha | **Subagenty** (sekcja 8) – praca w osobnym kontekście, do głównego wraca tylko wynik |
+| Każdy wynik narzędzia zostaje w kontekście głównego wątku i go zapycha | **Subagenty** (sekcja 11) – praca w osobnym kontekście, do głównego wraca tylko wynik |
 
 ---
 
-## 8. Personalizacja (Działanie) - Subagenty
+## 11. Personalizacja (Działanie) - Subagenty
 
 **Subagent to z punktu widzenia modelu po prostu narzędzie – wywołuje się go, a jego odpowiedź trafia do kontekstu. Służy głównie do zarządzania kontekstem.**
 
@@ -392,17 +505,67 @@ Review the diff and list bugs only. Do not edit files.
 
 > Najprostszy start: poproś model, żeby sam podzielił zadanie na kroki i rozdał je subagentom.
 
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Narzędzia i subagenty uruchamia model, gdy uzna je za potrzebne – nie ma gwarancji, że zrobi to za każdym razem (sekcja 2) | **Hooki** (sekcja 12) – logika wykonywana przez harness zawsze |
+
 ---
 
-## 9. Samodoskonalenie
+## 12. Personalizacja (Działanie) - Hooki
+
+**Hook to własna logika, którą harness uruchamia sam w określonym momencie – działa zawsze, bez względu na to, czy model o niej pamięta.**
+
+- **Hook** – komenda lub skrypt podpięty pod zdarzenie w harnessie: start sesji, wiadomość użytkownika, przed i po wywołaniu narzędzia, koniec pracy agenta.
+- **Deterministycznie** – instrukcję w AGENTS.md model może pominąć (sekcja 2); hook harness wykona za każdym razem.
+- **Wpływ na kontekst** – hook może dodać tekst do kontekstu albo zablokować wywołanie narzędzia i oddać modelowi powód, jak błąd z podpowiedzią (sekcja 10).
+- **Rozszerzenia** – część harnessów pozwala budować całe rozszerzenia (np. pluginy w Claude Code), które łączą hooki, skills, subagenty i MCP w jeden pakiet.
+- **AI zbuduje je za nas** – trudniejsze jest pytanie, **kiedy w ogóle potrzeba czegoś ponad domyślną konfigurację**.
+
+| Moment | Przykład użycia |
+|---|---|
+| Start sesji | Dodaj do kontekstu stan pracy (np. `handoff.md`, sekcja 3) |
+| Przed narzędziem | Zablokuj `git push` bez zgody |
+| Po narzędziu | Uruchom testy po każdej edycji pliku |
+| Koniec pracy | Wyślij powiadomienie, że agent skończył |
+
+**Przykład: testy po każdej edycji pliku** (Claude Code, `.claude/settings.json`):
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "npm test" }]
+      }
+    ]
+  }
+}
+```
+
+| | Instrukcja (AGENTS.md, skill) | Hook |
+|---|---|---|
+| Kto wykonuje | Model, jeśli uzna za potrzebne | Harness, zawsze |
+| Gwarancja | Zwiększa szansę | Deterministyczny |
+| Elastyczność | Model dopasuje do sytuacji | Sztywna reguła |
+
+> Budzik w Dniu Świstaka dzwoni o 6:00 każdego dnia – niezależnie od tego, co bohater pamięta.
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Każdy hook, skill, wspomnienie i reguła w ustawieniach to kolejny element do utrzymania | **Samodoskonalenie** (sekcja 13) – agent proponuje poprawki, my trzymamy system prosty |
+
+---
+
+## 13. Samodoskonalenie
 
 **Agent ma dostęp do swoich ustawień i historii rozmów, więc może sam proponować, jak poprawić naszą pracę z nim – my pilnujemy prostoty.**
 
 1. Zauważ niechciane zachowanie (złe narzędzie, zły plik, za długa praca, skill nie działa albo działa za często).
 2. Zapytaj agenta: **dlaczego** tak zrobił i **co miał w kontekście**.
-3. Popraw źródło: AGENTS.md (sekcja 5), opis lub treść skilla (sekcja 6), odpowiedź narzędzia (sekcja 7).
+3. Popraw źródło: AGENTS.md (sekcja 5), opis lub treść skilla (sekcja 6), memory (sekcja 7), odpowiedź narzędzia (sekcja 10), hook (sekcja 12).
 4. Zautomatyzuj: agent **według harmonogramu** przegląda historię rozmów i proponuje poprawki lub nowe skille.
-5. Usuń to, co niepotrzebne – system ma zostać **jak najprostszy**.
+5. Usuń to, co niepotrzebne (także nieaktualne wspomnienia) – system ma zostać **jak najprostszy**.
 
 - **Self-improving system** – z czasem przechodzi w autonomię: proste mechanizmy, które działają coraz lepiej wraz z lepszymi modelami.
 - **AI coraz lepiej zarządza kontekstem** – pozwól agentom wybierać skuteczne sposoby i wspieraj je przy długich zadaniach.
@@ -412,7 +575,7 @@ Review the diff and list bugs only. Do not edit files.
 
 ---
 
-## 10. Wnioski
+## 14. Wnioski
 
 | Sekcja | Wniosek |
 |---|---|
@@ -422,15 +585,19 @@ Review the diff and list bugs only. Do not edit files.
 | 4. Personalizacja harnessu | **Pliki tekstowe** to podstawa personalizacji – agent może je czytać i **sam zmieniać**. |
 | 5. Personalizacja (Wiedza) - AGENTS.md | W AGENTS.md tylko to, czego **nie da się zdobyć jedną komendą**, plus **wartości** i **słownik pojęć**. |
 | 6. Personalizacja (Wiedza) - Skills | **Opis skilla to trigger**, a **krótki** skill z zasadami działa lepiej niż długi z regułami. |
-| 7. Personalizacja (Działanie) - Narzędzia | **Wynik narzędzia to kontekst** – dodawaj **podpowiedzi** i oddawaj **błędy** modelowi. |
-| 8. Personalizacja (Działanie) - Subagenty | **Subagent to narzędzie** do zarządzania kontekstem: skill – **ten sam wątek**, subagent – **osobny**. |
-| 8. Personalizacja (Działanie) - Subagenty | **Fork** daje subagentowi całą wiedzę wątku, ale i jego bałagan; **fresh** daje czysty kontekst, ale tylko tyle, ile zawiera **zlecenie**. |
-| 9. Samodoskonalenie | Pytaj agenta **„dlaczego?”**, poprawiaj źródło i **trzymaj system prosty**. |
+| 7. Personalizacja (Wiedza) - Memory | **Memory** przenosi wiedzę między wątkami, ale **się starzeje** – trzeba ją przeglądać. |
+| 8. Personalizacja (Wiedza) - Baza wiedzy | **Baza wiedzy** to zwykłe pliki **niezależne od harnessu** – czytają je agenci i ludzie. |
+| 9. Personalizacja (Wiedza) - Konfiguracja | Agent zna **swoje ustawienia** i może je **sam zmieniać** – można z nim rozmawiać o nim samym. |
+| 10. Personalizacja (Działanie) - Narzędzia | **Wynik narzędzia to kontekst** – dodawaj **podpowiedzi** i oddawaj **błędy** modelowi. |
+| 11. Personalizacja (Działanie) - Subagenty | **Subagent to narzędzie** do zarządzania kontekstem: skill – **ten sam wątek**, subagent – **osobny**. |
+| 11. Personalizacja (Działanie) - Subagenty | **Fork** daje subagentowi całą wiedzę wątku, ale i jego bałagan; **fresh** daje czysty kontekst, ale tylko tyle, ile zawiera **zlecenie**. |
+| 12. Personalizacja (Działanie) - Hooki | **Hook** wykonuje harness **zawsze** – tam, gdzie instrukcja tylko **zwiększa szansę**. |
+| 13. Samodoskonalenie | Pytaj agenta **„dlaczego?”**, poprawiaj źródło i **trzymaj system prosty**. |
 | Całość | Nie da się wymusić zachowania modelu – można **zwiększać szansę**, dając mu **właściwy kontekst we właściwym momencie**. |
 
 ---
 
-## 11. Pytania
+## 15. Pytania
 
 | Sekcja | Pytanie | Krótka odpowiedź |
 |---|---|---|
@@ -447,7 +614,6 @@ Review the diff and list bugs only. Do not edit files.
 | 3. Kontekst - Rozwiązania ograniczeń | Czym jest handoff? | Plik ze stanem pracy, który nowy wątek czyta zamiast odkrywać kontekst od nowa (≈ 5 000 → 500 tokenów) |
 | 4. Personalizacja harnessu | Co można personalizować w harnessie? | AGENTS.md, skills, memory, konfigurację, bazę wiedzy, CLI/MCP, rozszerzenia i hooki |
 | 4. Personalizacja harnessu | Czym różnią się skills od subagentów w personalizacji? | Oba konfigurujemy plikami, ale skill daje wiedzę w tym samym wątku, a subagent działa w osobnym |
-| 4. Personalizacja harnessu | Co znaczy, że harness jest self-configurable? | Agent ma dostęp do ustawień i dokumentacji harnessu, więc może sam go konfigurować |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Co powinno być w AGENTS.md? | Wiedza trudna do zdobycia, wartości projektu, sposób myślenia, słownik pojęć |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Czego nie wkładać do AGENTS.md? | Ścieżek do plików i wszystkiego, co agent zdobędzie jedną komendą |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Po co słownik pojęć? | Daje wspólną gramatykę – model nie nazywa jednej rzeczy na różne sposoby w różnych wątkach |
@@ -457,15 +623,25 @@ Review the diff and list bugs only. Do not edit files.
 | 6. Personalizacja (Wiedza) - Skills | Czym jest router skill? | Krótki skill, który wskazuje inne skille zamiast zawierać wszystko |
 | 6. Personalizacja (Wiedza) - Skills | Czym są semantic anchors? | Słowa z bogatymi skojarzeniami (np. „Noir”), które zastępują długi opis |
 | 6. Personalizacja (Wiedza) - Skills | Czy LLM dobrze pisze skills? | Dobrze formułuje, ale słabo kompresuje i upraszcza – wersję od agenta trzeba oczyścić |
-| 7. Personalizacja (Działanie) - Narzędzia | Jak agent poznaje narzędzia? | Przez schematy podane z góry albo przez narzędzie do wyszukiwania w katalogu |
-| 7. Personalizacja (Działanie) - Narzędzia | Czy schemat narzędzia chroni przed błędem? | Pilnuje kształtu, ale wartości model generuje sam i może je zmyślić |
-| 7. Personalizacja (Działanie) - Narzędzia | Jak obsłużyć błąd narzędzia? | Oddać szczegóły błędu modelowi zamiast wyjątku, żeby agent mógł się naprawić |
-| 7. Personalizacja (Działanie) - Narzędzia | Po co hinty w odpowiedzi narzędzia? | To model decyduje, co dalej – podpowiedź kieruje go do właściwego kroku |
-| 8. Personalizacja (Działanie) - Subagenty | Czym jest subagent dla modelu? | Narzędziem – wywołuje go, a odpowiedź trafia do kontekstu |
-| 8. Personalizacja (Działanie) - Subagenty | Czym różni się worker od subagenta? | Działa w osobnym procesie, powiadamia o końcu i może go uruchomić harmonogram lub webhook |
-| 8. Personalizacja (Działanie) - Subagenty | Skill czy subagent? | Skill w tym samym wątku, gdy potrzebny jest bieżący kontekst; subagent w osobnym, gdy zadanie da się wydzielić |
-| 8. Personalizacja (Działanie) - Subagenty | Czym różni się plik skilla od pliku subagenta? | Oba to pliki tekstowe z nazwą, opisem i instrukcją; plik subagenta zawiera też ustawienia (narzędzia, uprawnienia, model) |
-| 8. Personalizacja (Działanie) - Subagenty | Fork czy fresh? | Fork kopiuje bieżący wątek; fresh startuje z samym zleceniem i czystym kontekstem |
-| 8. Personalizacja (Działanie) - Subagenty | Jakie ryzyko niosą fork i fresh? | Fork – duży, zaśmiecony kontekst i słabsza uwaga; fresh – brakujący kontekst, jeśli zlecenie pominie coś ważnego |
-| 9. Samodoskonalenie | Jak poprawiać pracę z agentem? | Pytać, dlaczego coś zrobił, poprawiać AGENTS.md lub skills i okresowo przeglądać historię |
-| 9. Samodoskonalenie | Jaka jest rola człowieka w self-improving system? | Pilnować, żeby system był jak najprostszy |
+| 7. Personalizacja (Wiedza) - Memory | Czym jest memory w harnessie? | Notatkami agenta dostępnymi między wątkami, zapisywanymi automatycznie lub na prośbę |
+| 7. Personalizacja (Wiedza) - Memory | Czym memory różni się od AGENTS.md? | AGENTS.md pisze zespół dla całego projektu, a memory zapisuje agent, zwykle dla jednej osoby |
+| 7. Personalizacja (Wiedza) - Memory | Jakie ryzyko niesie memory? | Wspomnienia się starzeją i mogą wprowadzać w błąd, więc trzeba je przeglądać i usuwać |
+| 8. Personalizacja (Wiedza) - Baza wiedzy | Czym jest baza wiedzy? | Plikami o produkcie i procesach, niezależnymi od harnessu, czytanymi na żądanie |
+| 8. Personalizacja (Wiedza) - Baza wiedzy | Czym baza wiedzy różni się od memory? | Jest wspólna dla zespołu, agentów i ludzi, a nie prywatnymi notatkami jednego agenta |
+| 9. Personalizacja (Wiedza) - Konfiguracja | Co znaczy, że harness jest self-configurable? | Agent ma dostęp do ustawień i dokumentacji harnessu, więc może sam go konfigurować |
+| 9. Personalizacja (Wiedza) - Konfiguracja | Na co uważać, gdy agent zmienia swoje ustawienia? | Na uprawnienia – agent może sam sobie dać za dużo, więc takie zmiany trzeba przeglądać |
+| 10. Personalizacja (Działanie) - Narzędzia | Jak agent poznaje narzędzia? | Przez schematy podane z góry albo przez narzędzie do wyszukiwania w katalogu |
+| 10. Personalizacja (Działanie) - Narzędzia | Czy schemat narzędzia chroni przed błędem? | Pilnuje kształtu, ale wartości model generuje sam i może je zmyślić |
+| 10. Personalizacja (Działanie) - Narzędzia | Jak obsłużyć błąd narzędzia? | Oddać szczegóły błędu modelowi zamiast wyjątku, żeby agent mógł się naprawić |
+| 10. Personalizacja (Działanie) - Narzędzia | Po co hinty w odpowiedzi narzędzia? | To model decyduje, co dalej – podpowiedź kieruje go do właściwego kroku |
+| 11. Personalizacja (Działanie) - Subagenty | Czym jest subagent dla modelu? | Narzędziem – wywołuje go, a odpowiedź trafia do kontekstu |
+| 11. Personalizacja (Działanie) - Subagenty | Czym różni się worker od subagenta? | Działa w osobnym procesie, powiadamia o końcu i może go uruchomić harmonogram lub webhook |
+| 11. Personalizacja (Działanie) - Subagenty | Skill czy subagent? | Skill w tym samym wątku, gdy potrzebny jest bieżący kontekst; subagent w osobnym, gdy zadanie da się wydzielić |
+| 11. Personalizacja (Działanie) - Subagenty | Czym różni się plik skilla od pliku subagenta? | Oba to pliki tekstowe z nazwą, opisem i instrukcją; plik subagenta zawiera też ustawienia (narzędzia, uprawnienia, model) |
+| 11. Personalizacja (Działanie) - Subagenty | Fork czy fresh? | Fork kopiuje bieżący wątek; fresh startuje z samym zleceniem i czystym kontekstem |
+| 11. Personalizacja (Działanie) - Subagenty | Jakie ryzyko niosą fork i fresh? | Fork – duży, zaśmiecony kontekst i słabsza uwaga; fresh – brakujący kontekst, jeśli zlecenie pominie coś ważnego |
+| 12. Personalizacja (Działanie) - Hooki | Czym jest hook? | Własną logiką uruchamianą przez harness przy zdarzeniu, np. przed lub po wywołaniu narzędzia |
+| 12. Personalizacja (Działanie) - Hooki | Hook czy instrukcja w AGENTS.md? | Hook, gdy coś musi zadziałać zawsze; instrukcja, gdy model ma dopasować zachowanie do sytuacji |
+| 12. Personalizacja (Działanie) - Hooki | Czym są rozszerzenia harnessu? | Pakietami (np. pluginami), które łączą hooki, skills, subagenty i MCP |
+| 13. Samodoskonalenie | Jak poprawiać pracę z agentem? | Pytać, dlaczego coś zrobił, poprawiać AGENTS.md lub skills i okresowo przeglądać historię |
+| 13. Samodoskonalenie | Jaka jest rola człowieka w self-improving system? | Pilnować, żeby system był jak najprostszy |
