@@ -520,7 +520,7 @@ Review the diff and list bugs only. Do not edit files.
 - **Zdarzenia** – komenda lub skrypt podpięty pod moment w harnessie: start sesji, wiadomość użytkownika, przed i po wywołaniu narzędzia, koniec pracy agenta.
 - **Deterministycznie** – instrukcję w AGENTS.md model może pominąć (sekcja 2); hook harness wykona za każdym razem.
 - **Wpływ na kontekst** – hook może dodać tekst do kontekstu albo zablokować wywołanie narzędzia i oddać modelowi powód, jak błąd z podpowiedzią (sekcja 10).
-- **Rozszerzenia** – część harnessów pozwala budować całe rozszerzenia (np. pluginy w Claude Code), które łączą hooki, skills, subagenty i MCP w jeden pakiet.
+- **Rozszerzenia** – w części harnessów (np. Pi) to kod podpięty pod zdarzenia, czyli rozbudowany hook, który może też dodać narzędzia i komendy. Plugin w Claude Code to coś innego: paczka z gotowymi elementami (hooki, skills, subagenty, MCP), czyli kanał dostarczania (sekcja 4).
 - **AI zbuduje je za nas** – trudniejsze jest pytanie, **kiedy w ogóle potrzeba czegoś ponad domyślną konfigurację**.
 
 | Moment | Przykład użycia |
@@ -644,6 +644,7 @@ Review the diff and list bugs only. Do not edit files.
 | 11. Personalizacja (Działanie) - Subagenty | Jakie ryzyko niosą fork i fresh? | Fork – duży, zaśmiecony kontekst i słabsza uwaga; fresh – brakujący kontekst, jeśli zlecenie pominie coś ważnego |
 | 12. Personalizacja (Działanie) - Hooki | Czym jest hook? | Własną logiką uruchamianą przez harness przy zdarzeniu, np. przed lub po wywołaniu narzędzia |
 | 12. Personalizacja (Działanie) - Hooki | Hook czy instrukcja w AGENTS.md? | Hook, gdy coś musi zadziałać zawsze; instrukcja, gdy model ma dopasować zachowanie do sytuacji |
-| 12. Personalizacja (Działanie) - Hooki | Czym są rozszerzenia harnessu? | Pakietami (np. pluginami), które łączą hooki, skills, subagenty i MCP |
+| 12. Personalizacja (Działanie) - Hooki | Czym są rozszerzenia harnessu? | Zależy od harnessu: w Pi to kod podpięty pod zdarzenia (rozbudowany hook), a w Claude Code plugin, czyli paczka z hookami, skillami, subagentami i MCP |
+| 12. Personalizacja (Działanie) - Hooki | Czym jest plugin dla modelu? | Niczym – model widzi tylko jego zawartość (skille, narzędzia, subagenty); plugin to paczka do dystrybucji |
 | 13. Samodoskonalenie | Jak poprawiać pracę z agentem? | Pytać, dlaczego coś zrobił, poprawiać AGENTS.md lub skills i okresowo przeglądać historię |
 | 13. Samodoskonalenie | Jaka jest rola człowieka w self-improving system? | Pilnować, żeby system był jak najprostszy |
