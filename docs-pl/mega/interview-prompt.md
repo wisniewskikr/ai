@@ -90,7 +90,9 @@ Struktura dokumentu (w tej kolejności):
 6. "## N. Pytania": tabela | Sekcja | Pytanie | Krótka odpowiedź |, czyli typowe pytania z interview, z odpowiedziami w jednym zdaniu; po kilka pytań do każdej sekcji merytorycznej, w kolejności sekcji
 
 Format każdej sekcji merytorycznej:
-* Pierwsza linia to pogrubiona teza sekcji w jednym zdaniu (np. "**Agent = LLM + narzędzia w pętli.**")
+* Pierwsza linia to pogrubiona teza sekcji w jednym zdaniu, ułożona według schematu: **wyjaśnienie tytułu sekcji + ewentualnie najważniejsza informacja tej sekcji** (np. "**Personalizacja harnessu to dopasowanie harnessu do nas i projektu tak, żeby sam dawał agentowi potrzebny kontekst – podstawowym budulcem są pliki tekstowe.**", "**Ograniczenia kontekstu to powody, przez które model nie używa tego, co ma w kontekście – prompt to nie program wykonywany linia po linii.**")
+  * teza zaczyna się od nazwy z tytułu: "<Nazwa> to ..."; w sekcji "<Temat> - <Wariant>" wyjaśniamy wariant w odniesieniu do tematu (np. "## 2. Kontekst - Ograniczenia" → "Ograniczenia kontekstu to ...")
+  * definicje pod tezą nie powtarzają wyjaśnienia tytułu, tylko je rozwijają
 * Definicje zapisujemy jako "- **Pojęcie** – krótka definicja"
 * Porównania, warianty, role, ograniczenia zapisujemy w tabelach. Typowe tabele:
   * porównanie wariantów: | | Wariant A | Wariant B | z wierszami np. "W kontekście", "Koszt kontekstu", "Wdrożenie", "Ryzyko"
@@ -112,6 +114,7 @@ Separatory i styl:
 
 Na koniec sprawdźmy:
 * czy czytając same nagłówki i tezy sekcji po kolei, dostajemy spójną historię, w której każda sekcja wynika z poprzedniej. Jeśli nie, zmieniamy kolejność lub podział sekcji
+* czy teza każdej sekcji merytorycznej zaczyna się od wyjaśnienia tytułu ("<Nazwa> to ...")
 * czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy lista "Jak łączą się sekcje" obejmuje wszystkie sekcje merytoryczne i czy każde przejście ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"

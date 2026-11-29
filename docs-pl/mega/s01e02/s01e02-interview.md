@@ -46,7 +46,7 @@
 
 ## 1. Kontekst
 
-**Na starcie sesji model nie wie nic o nas, projekcie ani zadaniu – całe jego „rozumienie sytuacji” to kontekst, który złożył harness.**
+**Kontekst to wszystko, co model widzi w danym wątku, złożone dla niego przez harness – na starcie sesji model nie wie nic o nas, projekcie ani zadaniu, więc kontekst to całe jego „rozumienie sytuacji”.**
 
 - **Dzień Świstaka** – model budzi się w każdym wątku z wiedzą z treningu, ale bez wiedzy, gdzie jest, po co i co ma robić. Kontekst to karteczki, które mu zostawiamy.
 - **Zachowanie agenta zależy od kontekstu** co najmniej tak samo jak od modelu – to nasze główne narzędzie sterowania.
@@ -103,7 +103,7 @@ Kolejność bloków w Claude Code (uproszczona):
 
 ## 2. Kontekst - Ograniczenia
 
-**To, że informacja jest w kontekście, nie znaczy, że model jej użyje – prompt to nie program wykonywany linia po linii.**
+**Ograniczenia kontekstu to powody, przez które model nie używa tego, co ma w kontekście, albo nie ma w nim tego, co powinien – sama obecność informacji nie znaczy, że model jej użyje, bo prompt to nie program wykonywany linia po linii.**
 
 - **Model to nie kompilator** – reguły i warunki w prompcie zwiększają szansę, ale niczego nie gwarantują. Jak model przetwarza kontekst w środku, wciąż jest przedmiotem badań.
 
@@ -123,7 +123,7 @@ Kolejność bloków w Claude Code (uproszczona):
 
 ## 3. Kontekst - Rozwiązania ograniczeń
 
-**Mamy wpływ na to, co i kiedy trafia do kontekstu – a najprostsza zasada to: trzymaj wątki jak najkrótsze.**
+**Rozwiązania ograniczeń kontekstu to sposoby, którymi sami decydujemy, co i kiedy trafia do kontekstu – najprostsza zasada to: trzymaj wątki jak najkrótsze.**
 
 | Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja 2) |
 |---|---|---|
@@ -158,7 +158,7 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 
 ## 4. Personalizacja harnessu
 
-**Harness pozwala automatycznie dać agentowi kontekst o nas i projekcie – a system plików i pliki tekstowe są do tego podstawowym budulcem.**
+**Personalizacja harnessu to dopasowanie harnessu do nas i projektu tak, żeby sam dawał agentowi potrzebny kontekst i możliwości – podstawowym budulcem są system plików i pliki tekstowe.**
 
 - **Pliki tekstowe jako prymityw** – w plikach są sesje, ustawienia, instrukcje. Agent umie je edytować, więc **może zmieniać własne ustawienia**.
 - Elementy można definiować **globalnie** (wszystkie projekty, tylko u nas) albo **lokalnie** (projekt, dla całego zespołu).
@@ -184,9 +184,9 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 
 ## 5. Personalizacja (Wiedza) - AGENTS.md
 
-**AGENTS.md służy do wiedzy, której nie da się łatwo zdobyć, i do sterowania zachowaniem – a nie do opisywania tego, co agent sam znajdzie jedną komendą.**
+**AGENTS.md to plik, który harness ładuje na początku każdego wątku – służy do wiedzy, której nie da się łatwo zdobyć, i do sterowania zachowaniem, a nie do opisywania tego, co agent sam znajdzie jedną komendą.**
 
-- **AGENTS.md / CLAUDE.md** – plik ładowany na początku każdego wątku; może wskazywać inne dokumenty (moduły, funkcje, których nie widać z kodu).
+- **CLAUDE.md** – nazwa tego pliku w Claude Code; plik może wskazywać inne dokumenty (moduły, funkcje, których nie widać z kodu).
 - **Kieruje, ale nie gwarantuje** – agent nie zawsze zastosuje każdą regułę (sekcja 2).
 
 | Do AGENTS.md | Poza AGENTS.md |
@@ -358,9 +358,9 @@ Przed zmianą reguł koszyka przeczytaj docs/discounts.md.
 
 ## 9. Personalizacja (Wiedza) - Konfiguracja
 
-**Ustawienia harnessu to też pliki tekstowe z dokumentacją – agent może je przeczytać, wyjaśnić i sam zmienić.**
+**Konfiguracja to ustawienia harnessu zapisane w plikach tekstowych z dokumentacją – agent może je przeczytać, wyjaśnić i sam zmienić.**
 
-- **Konfiguracja** – pliki ustawień harnessu: uprawnienia, model, narzędzia, MCP, hooki; globalne (tylko u nas) albo projektowe (dla zespołu, sekcja 4).
+- **Zakres** – uprawnienia, model, narzędzia, MCP, hooki; ustawienia globalne (tylko u nas) albo projektowe (dla zespołu, sekcja 4).
 - **Self-configuration** – agent ma dostęp do swoich ustawień i dokumentacji, więc można **porozmawiać z agentem o nim samym** i wspólnie dobrać ustawienia.
 - **Dynamiczna praca** – agent może sam uznać, jakie ustawienia pasują do zadania, i je dostosować.
 - **Nie każdy harness to umie** – warto wybrać taki, który umie (np. Pi, OpenCode, Claude Code).
@@ -390,7 +390,7 @@ Agent: (dopisuje regułę do .claude/settings.json)
 
 ## 10. Personalizacja (Działanie) - Narzędzia
 
-**Narzędzia pozwalają agentowi samemu zdobyć brakujący kontekst – a wszystko, co zwrócą, staje się częścią kontekstu i wpływa na zachowanie modelu.**
+**Narzędzia to funkcje, które agent wywołuje, żeby sam zdobyć brakujący kontekst i coś zrobić – wszystko, co zwrócą, staje się częścią kontekstu i wpływa na zachowanie modelu.**
 
 - **Native vs custom** – harness ma kilka narzędzi wbudowanych; własne dodajemy przez **MCP** albo lokalne **CLI**.
 
@@ -451,9 +451,9 @@ Hint: cart code lives in src/cart/. Use `ls src/cart` to list files.
 
 ## 11. Personalizacja (Działanie) - Subagenty
 
-**Subagent to z punktu widzenia modelu po prostu narzędzie – wywołuje się go, a jego odpowiedź trafia do kontekstu. Służy głównie do zarządzania kontekstem.**
+**Subagent to agent uruchomiony przez innego agenta, a z punktu widzenia modelu po prostu narzędzie – wywołuje się go, a jego odpowiedź trafia do kontekstu; służy głównie do zarządzania kontekstem.**
 
-- **Subagent** – agent uruchomiony przez innego agenta (dynamicznie albo z gotowego szablonu); może mieć inne ustawienia (model, poziom reasoning, narzędzia, uprawnienia).
+- **Własne ustawienia** – subagent powstaje dynamicznie albo z gotowego szablonu i może mieć inny model, poziom reasoning, narzędzia, uprawnienia.
 - **Worker** – też subagent, ale w **osobnym procesie** (jak druga karta Claude Code); agent nadrzędny dostaje powiadomienie o końcu pracy. Może go też uruchomić zdarzenie: harmonogram, webhook.
 - **Fork** – subagent startuje z kopią całego bieżącego wątku (historia, wyniki narzędzi) i zleceniem.
 - **Fresh** – subagent startuje z nowym, pustym wątkiem; wie tylko to, co agent nadrzędny wpisze do zlecenia.
@@ -515,7 +515,7 @@ Review the diff and list bugs only. Do not edit files.
 
 **Hook to własna logika, którą harness uruchamia sam w określonym momencie – działa zawsze, bez względu na to, czy model o niej pamięta.**
 
-- **Hook** – komenda lub skrypt podpięty pod zdarzenie w harnessie: start sesji, wiadomość użytkownika, przed i po wywołaniu narzędzia, koniec pracy agenta.
+- **Zdarzenia** – komenda lub skrypt podpięty pod moment w harnessie: start sesji, wiadomość użytkownika, przed i po wywołaniu narzędzia, koniec pracy agenta.
 - **Deterministycznie** – instrukcję w AGENTS.md model może pominąć (sekcja 2); hook harness wykona za każdym razem.
 - **Wpływ na kontekst** – hook może dodać tekst do kontekstu albo zablokować wywołanie narzędzia i oddać modelowi powód, jak błąd z podpowiedzią (sekcja 10).
 - **Rozszerzenia** – część harnessów pozwala budować całe rozszerzenia (np. pluginy w Claude Code), które łączą hooki, skills, subagenty i MCP w jeden pakiet.
@@ -559,7 +559,7 @@ Review the diff and list bugs only. Do not edit files.
 
 ## 13. Samodoskonalenie
 
-**Agent ma dostęp do swoich ustawień i historii rozmów, więc może sam proponować, jak poprawić naszą pracę z nim – my pilnujemy prostoty.**
+**Samodoskonalenie to stałe poprawianie pracy z agentem, w którym agent na podstawie swoich ustawień i historii rozmów sam proponuje zmiany – a my pilnujemy prostoty.**
 
 1. Zauważ niechciane zachowanie (złe narzędzie, zły plik, za długa praca, skill nie działa albo działa za często).
 2. Zapytaj agenta: **dlaczego** tak zrobił i **co miał w kontekście**.
