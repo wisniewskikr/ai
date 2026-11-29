@@ -96,8 +96,10 @@ Kolejność bloków w Claude Code (uproszczona):
 
 **Liczy się nie tylko kontekst modelu, ale też ten, który my trzymamy w głowie.**
 
-- Wiele agentów naraz → ciągłe przełączanie i decyzje → zmęczenie → akceptujemy, co agent zaproponuje → **slop** (bylejakość).
-- Zrozumienie kontekstu pozwala dać agentom lepszy start i skupić się na tym, co ważne.
+- **Kontekst modelu** – wszystko, co agent widzi w wątku (cała sekcja 1).
+- **Kontekst w naszej głowie** – wszystko, co sami musimy pamiętać i pilnować podczas pracy z agentami; to **obciążenie poznawcze** (*cognitive load*).
+- Wiele agentów naraz → ciągłe przełączanie i decyzje → zmęczenie → akceptujemy wszystko, a agentom brakuje kontekstu → **slop** (bylejakość).
+- **Wyjście ze spirali** – rozumiemy kontekst modelu i dostarczamy go automatycznie (AGENTS.md, skills, hooki itd., sekcje 4–12). Wtedy nie trzymamy go w głowie i nie podajemy ręcznie w każdym wątku. Mamy mniej na głowie i możemy skupić się na tym, co ważne.
 
 ---
 
