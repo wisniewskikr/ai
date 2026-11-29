@@ -114,7 +114,7 @@ Kolejność bloków w Claude Code (uproszczona):
 | **Attention** – model nie łączy reguł, faktów i instrukcji | Słabe rozumienie relacji między pojęciami w długim kontekście | Krótkie wątki, mniej instrukcji (sekcja 3) |
 | **Instruction following** – model nie wykonuje polecenia; szczególny przypadek: **instruction drift** (z czasem przestaje) | Słabość modelu w trzymaniu się instrukcji systemu, dewelopera, użytkownika; przy drifcie – coraz dłuższy kontekst | Krótkie, jasne instrukcje; skills zamiast długich plików (sekcja 6); krótkie wątki (sekcja 3); hooki dla reguł, które muszą zadziałać zawsze (sekcja 12) |
 | **Context issues** (*silent context loss*) – myślimy, że model coś widzi, a nie widzi | Harness przycina lub kompresuje kontekst (auto-compaction), oszczędzając tokeny; błędy techniczne | Krótkie wątki; pytać agenta, co widzi (sekcja 1) |
-| **Missing context** – informacja nigdy nie trafiła do modelu | Jak człowiek: bez danych nie zrozumie zadania; zgaduje albo halucynuje | AGENTS.md, handoff, wiedza w kodzie, baza wiedzy (sekcje 3–8) |
+| **Missing context** – informacja nigdy nie trafiła do modelu | Jak człowiek: bez danych nie zrozumie zadania; zgaduje albo halucynuje | Handoff, wiedza w kodzie (sekcja 3); AGENTS.md, baza wiedzy (sekcje 5, 8) |
 | **Rozumienie ogólnego kontekstu** – model inaczej interpretuje pojęcia | Różne znaczenia słów; problemy ze szczegółami w obrazie, audio; „ciche” błędy przy czytaniu strony lub dokumentu | Słownik pojęć w AGENTS.md (sekcja 5) |
 | **Brak współdzielenia między wątkami** – poprawiony błąd wraca w innym wątku | Każdy wątek ma osobny kontekst; wątki nie wiedzą o sobie | Wiedza zapisana w kodzie i plikach (sekcja 3), memory (sekcja 7) |
 | **Limit okna** – błąd przy przepełnieniu | Okno obejmuje wejście i wyjście – przy 95% zajętego okna wystarczy, że reasoning, tool call lub odpowiedź przekroczy pozostałe 5% | Krótkie wątki, subagenty (sekcja 11) |
@@ -132,9 +132,8 @@ Kolejność bloków w Claude Code (uproszczona):
 | **Krótkie wątki** – wątek „jednorazowy”, zamykany zaraz po zadaniu | Mniej tekstu → lepsza uwaga, mniej kompresji, daleko od limitu okna | Attention, context issues, limit okna |
 | **Handoff** – plik z opisem stanu pracy dla kolejnego wątku | Agent zapisuje, co zrobił i co zostało; nowy wątek czyta plik zamiast odkrywać wszystko od nowa | Brak współdzielenia między wątkami, missing context |
 | **Wiedza w kodzie** – kod i pliki jako wspólna pamięć wątków | Najlepsze źródło dla modelu to sam kod; dobry układ plików ułatwia znalezienie | Brak współdzielenia między wątkami |
-| **Kontekst na starcie** – AGENTS.md, skills, memory, baza wiedzy (sekcje 4–9) | Harness sam wkłada wiedzę na start albo na żądanie | Missing context, rozumienie ogólnego kontekstu |
 | **Pytanie agenta** – „co widzisz?”, „dlaczego tak zrobiłeś?” | Agent pokazuje swój kontekst i powód decyzji; poprawiamy źródło problemu (sekcja 13) | Context issues, missing context |
-| **Subagenty** – osobne konteksty na części zadania (sekcja 11) | Główny wątek dostaje tylko krótki wynik | Attention, limit okna |
+| **Personalizacja harnessu** – wiedza (AGENTS.md, skills, memory, baza wiedzy, konfiguracja) i działanie (narzędzia, subagenty, hooki), sekcje 4–12 | Harness sam dostarcza wiedzę, na starcie albo na żądanie, i oddaje część pracy do osobnych kontekstów, z których wraca tylko krótki wynik | Missing context, rozumienie ogólnego kontekstu, attention, limit okna |
 
 **Przykład: handoff między dwiema sesjami:**
 
@@ -172,13 +171,14 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 | **Memory** (sekcja 7) | Wiedza | Wspomnienia dostępne między wątkami (np. `MEMORY.md`), zapisywane automatycznie lub na prośbę | Zależnie od harnessu: indeks na start, reszta na żądanie |
 | **Baza wiedzy** (sekcja 8) | Wiedza | Pliki o produkcie i procesach, niezwiązane z jednym harnessem | Na żądanie (agent czyta pliki); może też być stroną dla ludzi |
 | **Konfiguracja** (sekcja 9) | Wiedza | Ustawienia harnessu dostępne dla agenta wraz z dokumentacją | Gdy agent jej potrzebuje – można „porozmawiać z agentem o nim samym” |
-| **CLI / MCP** (sekcja 10) | Działanie | Rozszerzenia możliwości agenta o świat zewnętrzny | Jako narzędzia |
+| **Narzędzia** (sekcja 10) | Działanie | Funkcje, które agent wywołuje: wbudowane albo własne, dostarczane przez MCP lub CLI | Schematy na start albo na żądanie (wyszukiwanie narzędzi) |
 | **Subagenty** (sekcja 11) | Działanie | Pliki z instrukcją i ustawieniami (model, narzędzia, uprawnienia) | Nazwa i opis zawsze; uruchamiane jak narzędzie |
-| **Hooki, rozszerzenia** (sekcja 12) | Działanie | Własna logika podpięta pod niemal każdy moment interakcji | Zależnie od hooka |
+| **Hooki** (sekcja 12) | Działanie | Własna logika podpięta pod niemal każdy moment interakcji | Zależnie od hooka |
 
 - **Wiedza vs działanie** – elementy dzielimy według roli, a nie budowy:
   - **Wiedza** (sekcje 5–9) – AGENTS.md, skills, memory, baza wiedzy, konfiguracja mówią agentowi, co wiedzieć i jak działać.
-  - **Działanie** (sekcje 10–12) – narzędzia (CLI/MCP), subagenty, hooki pozwalają mu coś zrobić: zdobyć kontekst, oddać pracę do osobnego wątku albo uruchomić własną logikę w stałym momencie.
+  - **Działanie** (sekcje 10–12) – narzędzia, subagenty, hooki pozwalają mu coś zrobić: zdobyć kontekst, oddać pracę do osobnego wątku albo uruchomić własną logikę w stałym momencie.
+- **Kanały dostarczania** – MCP, CLI i rozszerzenia (pluginy) to sposoby dostarczenia elementów, a nie osobne elementy: MCP daje narzędzia, ale też resources i prompts; plugin może zawierać wszystko naraz (sekcje 10, 12).
 
 > Nasza rola: trzymać system **tak prosty, jak to możliwe**.
 
@@ -614,7 +614,7 @@ Review the diff and list bugs only. Do not edit files.
 | 2. Kontekst - Ograniczenia | Dlaczego poprawiony błąd wraca w innym wątku? | Wątki nie dzielą kontekstu; wiedza musi być zapisana w kodzie lub plikach |
 | 3. Kontekst - Rozwiązania ograniczeń | Dlaczego krótkie wątki? | Mniej tekstu to lepsza uwaga, mniej kompresji i daleko od limitu okna |
 | 3. Kontekst - Rozwiązania ograniczeń | Czym jest handoff? | Plik ze stanem pracy, który nowy wątek czyta zamiast odkrywać kontekst od nowa (≈ 5 000 → 500 tokenów) |
-| 4. Personalizacja harnessu | Co można personalizować w harnessie? | AGENTS.md, skills, memory, konfigurację, bazę wiedzy, CLI/MCP, rozszerzenia i hooki |
+| 4. Personalizacja harnessu | Co można personalizować w harnessie? | AGENTS.md, skills, memory, bazę wiedzy, konfigurację, narzędzia, subagenty i hooki |
 | 4. Personalizacja harnessu | Czym różnią się skills od subagentów w personalizacji? | Oba konfigurujemy plikami, ale skill daje wiedzę w tym samym wątku, a subagent działa w osobnym |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Co powinno być w AGENTS.md? | Wiedza trudna do zdobycia, wartości projektu, sposób myślenia, słownik pojęć |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Czego nie wkładać do AGENTS.md? | Ścieżek do plików i wszystkiego, co agent zdobędzie jedną komendą |
