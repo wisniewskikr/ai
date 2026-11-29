@@ -61,7 +61,7 @@ od góry do dołu: system prompt, narzędzia, skills itd.
 
 ### Co widzi agent
 
-**Harness wkłada do kontekstu dużo więcej niż naszą wiadomość – także po niej.**
+**To, co widzi agent, to bloki kontekstu złożone przez harness – dużo więcej niż nasza wiadomość, także po niej.**
 
 Kolejność bloków w Claude Code (uproszczona):
 
@@ -87,14 +87,14 @@ Kolejność bloków w Claude Code (uproszczona):
 
 ### Nie tylko tekst
 
-**Obraz to dla modelu po prostu kolejny fragment kontekstu.**
+**„Nie tylko tekst” to zasada, że w kontekście mogą być też obrazy – dla modelu obraz to po prostu kolejny fragment kontekstu.**
 
 - Zrzut ekranu ze strzałką i dopiskiem „Ugly. Get rid of it.” – bez żadnego tekstu w wiadomości – wystarczy, żeby agent znalazł ikonę w kodzie i ją usunął.
 - Agent sam może dodać obraz do kontekstu: uruchamia zmianę, otwiera przeglądarkę, robi zrzut ekranu narzędziem i ocenia wynik.
 
 ### Dwie strony kontekstu
 
-**Liczy się nie tylko kontekst modelu, ale też ten, który my trzymamy w głowie.**
+**Dwie strony kontekstu to kontekst modelu i kontekst w naszej głowie – liczy się nie tylko to, co widzi agent, ale też to, co sami musimy pamiętać.**
 
 - **Kontekst modelu** – wszystko, co agent widzi w wątku (cała sekcja 1).
 - **Kontekst w naszej głowie** – wszystko, co sami musimy pamiętać i pilnować podczas pracy z agentami; to **obciążenie poznawcze** (*cognitive load*).
@@ -257,7 +257,7 @@ Theo is not watching. Own the work until the PR is ready to merge.
 
 ### Jak pisać skills
 
-**Krótki skill z jasnym celem działa lepiej niż długi i szczegółowy.**
+**Dobrze napisany skill to krótka instrukcja z jasnym celem i zasadami zamiast szczegółowych reguł – działa lepiej niż długi i szczegółowy.**
 
 | Zamiast | Lepiej |
 |---|---|
@@ -411,14 +411,14 @@ Agent: (dopisuje regułę do .claude/settings.json)
 
 ### Request
 
-**Schemat pilnuje kształtu wywołania, ale wartości model generuje z kontekstu i wiedzy z wag.**
+**Request to wywołanie narzędzia przez model, czyli nazwa narzędzia i argumenty zgodne ze schematem – schemat pilnuje kształtu wywołania, ale wartości model generuje z kontekstu i wiedzy z wag.**
 
 - Model może się pomylić albo halucynować wartości argumentów.
 - **Prompt injection** – model można nakłonić, żeby wyciągnął dane jednym narzędziem i wysłał je innym. Problem wciąż otwarty; wszystkie modele są podatne.
 
 ### Response
 
-**Wynik narzędzia to dla modelu zwykły tekst w kontekście – projektuj go tak, jakbyś pisał prompt.**
+**Response to wynik narzędzia, który harness odsyła do kontekstu – dla modelu to zwykły tekst, więc projektuj go tak, jakbyś pisał prompt.**
 
 - **Duży wynik** – harness zapisuje go do pliku, a agent czyta tylko fragment.
 - **Hints** – odpowiedź może zawierać nie tylko dane, ale też **podpowiedź, co dalej**, bo to model decyduje, co i jak wywołać.
@@ -475,7 +475,7 @@ Hint: cart code lives in src/cart/. Use `ls src/cart` to list files.
 
 ### Skills vs subagenty
 
-**Technicznie podobne – oba to pliki tekstowe (md, toml) pokazane modelowi jako lista nazw i opisów; różnią się wątkiem, w którym działają.**
+**Skills vs subagenty to wybór, czy zadanie wykonać w bieżącym wątku (skill), czy w osobnym (subagent) – technicznie oba to podobne pliki tekstowe (md, toml) pokazane modelowi jako lista nazw i opisów.**
 
 **Przykład: skill i subagent** (Claude Code):
 
