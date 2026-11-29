@@ -11,8 +11,8 @@
 - [6. Docieranie do wiedzy](#6-docieranie-do-wiedzy)
 - [7. Docieranie do wiedzy (Wyszukiwanie) - Grep](#7-docieranie-do-wiedzy-wyszukiwanie---grep)
 - [8. Docieranie do wiedzy (Wyszukiwanie) - Semantic search](#8-docieranie-do-wiedzy-wyszukiwanie---semantic-search)
-- [9. Docieranie do wiedzy (Wyszukiwanie) - Decision models](#9-docieranie-do-wiedzy-wyszukiwanie---decision-models)
-- [10. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search](#10-docieranie-do-wiedzy-wyszukiwanie---hybrid-search)
+- [9. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search](#9-docieranie-do-wiedzy-wyszukiwanie---hybrid-search)
+- [10. Docieranie do wiedzy (Wyszukiwanie) - Decision models](#10-docieranie-do-wiedzy-wyszukiwanie---decision-models)
 - [11. Docieranie do wiedzy (Kontekst) - Kontekst globalny](#11-docieranie-do-wiedzy-kontekst---kontekst-globalny)
 - [12. Docieranie do wiedzy (Kontekst) - Kontekst projektowy](#12-docieranie-do-wiedzy-kontekst---kontekst-projektowy)
 - [13. Docieranie do wiedzy (Kontekst) - Metadane](#13-docieranie-do-wiedzy-kontekst---metadane)
@@ -38,8 +38,8 @@
 - **3. Warstwy naprawy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
 - **4. Baza wiedzy → 5. Formaty** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
 - **5. Formaty → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
-- **6. Docieranie do wiedzy → 7–10. Docieranie do wiedzy (Wyszukiwanie)** – najpierw narzędzia, którymi agent szuka: od najprostszego grepa po wyszukiwanie hybrydowe; każde kolejne łata słabość poprzedniego.
-- **10. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search → 11–14. Docieranie do wiedzy (Kontekst)** – wyszukiwanie znajdzie tylko to, czego agent szuka; szerszy obraz (system, projekt, wiarygodność notatek, plany) musi dostać z kontekstu.
+- **6. Docieranie do wiedzy → 7–10. Docieranie do wiedzy (Wyszukiwanie)** – najpierw narzędzia, którymi agent szuka: metody dopasowania od grepa po wyszukiwanie hybrydowe (sekcje 7–9), z których każda łata słabość poprzedniej, a potem decision models (sekcja 10), które obniżają koszt eksploracji, bo zawężają, gdzie szukać.
+- **10. Docieranie do wiedzy (Wyszukiwanie) - Decision models → 11–14. Docieranie do wiedzy (Kontekst)** – wyszukiwanie, nawet zawężone przez decision model, znajdzie tylko to, czego agent szuka; szerszy obraz (system, projekt, wiarygodność notatek, plany) musi dostać z kontekstu.
 - **14. Docieranie do wiedzy (Kontekst) - Tablica zadań → 15. Struktura** – mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość: robi to agent, bo to on będzie nią zarządzał.
 - **15. Struktura → 16. Utrzymanie** – struktura z czasem się psuje, a agent działa tylko na nasze polecenie, więc utrzymanie trzeba zautomatyzować.
 - **16. Utrzymanie → 17. Osobista baza wiedzy** – znamy wszystkie elementy, więc składamy je w jedną bazę wiedzy na przykładzie „drugiego mózgu”.
@@ -236,8 +236,8 @@ Przed wydaniem przejdź wszystkie kroki.
 |---|---|---|---|
 | **Grep** (sekcja 7) | Wyszukiwanie | Dopasowanie słów kluczowych komendami | Pliki tekstowe, kod |
 | **Semantic search** (sekcja 8) | Wyszukiwanie | Dopasowanie znaczenia przez embeddingi | Inne słowa niż w zapytaniu; obrazy |
-| **Decision models** (sekcja 9) | Wyszukiwanie | Szybki model wskazuje właściwe pliki | Duże repo – mniej eksploracji |
-| **Hybrid search** (sekcja 10) | Wyszukiwanie | Grep + semantic search | Najlepsze wyniki, gdy złożoność się opłaca |
+| **Hybrid search** (sekcja 9) | Wyszukiwanie | Grep + semantic search | Najlepsze wyniki, gdy złożoność się opłaca |
+| **Decision models** (sekcja 10) | Wyszukiwanie | Szybki model wskazuje właściwe pliki, zanim agent zacznie szukać | Duże repo – mniej eksploracji |
 | **Kontekst globalny** (sekcja 11) | Kontekst | System, środowisko, projekty, narzędzia, zasady | Zawsze |
 | **Kontekst projektowy** (sekcja 12) | Kontekst | Wizja, mapa funkcji, styleguide, biznes | Decyzje w projekcie |
 | **Metadane** (sekcja 13) | Kontekst | Tagi, źródło, wiarygodność, aktualność notatki | Wybór i ocena notatki |
@@ -295,33 +295,11 @@ cat docs/rollback.md               # przeczytaj powiązaną notatkę
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Agent i tak długo eksploruje repo, a każda tura kosztuje | **Decision models** (sekcja 9) – szybki model wskazuje pliki |
+| Semantic search gubi dokładne nazwy i trafność, a grep gubi synonimy – każda metoda z osobna coś gubi | **Hybrid search** (sekcja 9) – połączenie obu metod |
 
 ---
 
-## 9. Docieranie do wiedzy (Wyszukiwanie) - Decision models
-
-**Decision models w docieraniu do wiedzy to szybkie, tanie modele, które na podstawie zadania wskazują właściwe foldery, pliki lub funkcje – główny agent mniej eksploruje, więc zadanie kosztuje mniej.**
-
-- **Podział pracy** – szybki model wybiera, gdzie szukać; mocny model pracuje tylko na wskazanych miejscach.
-- **Przykład narzędzia** – `jevgrep`; w części przypadków wyraźnie obniża koszty.
-- **Ryzyko** – jeśli model wskaże źle, główny agent nie zobaczy reszty (jak w sekcji 6).
-
-**Przykład: decision model wybiera miejsca w repo:**
-
-```
-Zadanie:   Dodaj rollback do procesu wydania.
-Wskazane:  deploy/, docs/rollback.md, release()
-Pominięte: onboarding/, clean()
-```
-
-| Ograniczenie | Rozwiązanie |
-|---|---|
-| Każda metoda wyszukiwania z osobna coś gubi | **Hybrid search** (sekcja 10) – połączenie metod |
-
----
-
-## 10. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search
+## 9. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search
 
 **Hybrid search w docieraniu do wiedzy to połączenie wyszukiwania po wzorcach z wyszukiwaniem po znaczeniu – najbardziej złożone, ale zwykle najskuteczniejsze, bo to, czego nie złapie jedno, złapie drugie.**
 
@@ -338,7 +316,33 @@ Pominięte: onboarding/, clean()
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Wyszukiwanie znajdzie tylko to, czego agent szuka – nie wie, czego nie wie (np. „Why we deploy this way”) | **Kontekst globalny** (sekcja 11) i kolejne warstwy kontekstu (sekcje 12–14) |
+| Wyniki są trafniejsze, ale agent nadal długo eksploruje repo, a każda tura kosztuje | **Decision models** (sekcja 10) – szybki model wskazuje, gdzie szukać |
+
+---
+
+## 10. Docieranie do wiedzy (Wyszukiwanie) - Decision models
+
+**Decision models w docieraniu do wiedzy to szybkie, tanie modele, które na podstawie zadania wskazują właściwe foldery, pliki lub funkcje – nie dopasowują dokumentów jak sekcje 7–9, tylko zawężają, gdzie szukać, więc główny agent mniej eksploruje, a zadanie kosztuje mniej.**
+
+- **Inna oś niż sekcje 7–9** – grep, semantic search i hybrid search odpowiadają na pytanie „które dokumenty pasują?”, a decision model na pytanie „gdzie w ogóle szukać?”. Dlatego nie wchodzi w skład hybrid search, tylko może stać przed każdą z tych metod.
+- **Podział pracy** – szybki model wybiera, gdzie szukać; mocny model pracuje tylko na wskazanych miejscach.
+- **Decision model vs reranker** – reranker (sekcja 9) porządkuje wyniki **po** wyszukaniu, a decision model zawęża zakres **przed** nim.
+- **Przykład narzędzia** – `jevgrep`; w części przypadków wyraźnie obniża koszty.
+- **Ryzyko** – jeśli model wskaże źle, główny agent nie zobaczy reszty (jak w sekcji 6).
+
+**Przykład: decision model wybiera miejsca w repo:**
+
+```
+Zadanie:   Dodaj rollback do procesu wydania.
+Wskazane:  deploy/, docs/rollback.md, release()
+Pominięte: onboarding/, clean()
+```
+
+> Decision model to **recepcjonista w bibliotece** – nie czyta książek za nas, tylko mówi, w którym dziale szukać.
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Wyszukiwanie, nawet zawężone, znajdzie tylko to, czego agent szuka – nie wie, czego nie wie (np. „Why we deploy this way”) | **Kontekst globalny** (sekcja 11) i kolejne warstwy kontekstu (sekcje 12–14) |
 
 ---
 
@@ -562,7 +566,7 @@ knowledge/    czego się nauczyliśmy
 | 4. Baza wiedzy | LLM nie tylko **buduje** bazę, ale przede wszystkim ją **utrzymuje**. |
 | 5. Formaty | **mdx/svx**, **artefakty** i **skills** łączą czytelność pliku z **interaktywnością** i **spójnością**. |
 | 6. Docieranie do wiedzy | Agent łatwo zatrzymuje się na notatce, która **wygląda na kompletną** – brakujący kontekst prowadzi do **halucynacji**. |
-| 7–10. Docieranie do wiedzy (Wyszukiwanie) | **Grep** dla tekstu i kodu, **semantic search** dla znaczenia, **hybrid** dla najlepszych wyników – a **podobne ≠ trafne**. |
+| 7–10. Docieranie do wiedzy (Wyszukiwanie) | **Grep** dla tekstu i kodu, **semantic search** dla znaczenia, **hybrid** dla najlepszych wyników, a **decision models** zawężają, **gdzie szukać** – i pamiętaj: **podobne ≠ trafne**. |
 | 11–14. Docieranie do wiedzy (Kontekst) | **Kontekst globalny, projektowy, metadane i tablica zadań** mówią agentowi to, czego **nie wie, że powinien szukać**. |
 | 15. Struktura | Strukturę projektuje **agent**, a my dajemy mu **cel** i definicję **„wystarczająco dobrze”**. |
 | 16. Utrzymanie | **Inbox, harmonogramy i zdarzenia** zmieniają bazę z **reaktywnej** w **proaktywną**. |
@@ -600,8 +604,9 @@ knowledge/    czego się nauczyliśmy
 | 8. Docieranie do wiedzy (Wyszukiwanie) - Semantic search | Jak działa semantic search? | Dokumenty i zapytanie zamieniamy na wektory i szukamy najbardziej podobnych |
 | 8. Docieranie do wiedzy (Wyszukiwanie) - Semantic search | Czy podobny dokument to trafny dokument? | Nie – embedding mówi, o czym jest tekst, a nie czy odpowiada na pytanie |
 | 8. Docieranie do wiedzy (Wyszukiwanie) - Semantic search | Po co chunking? | Model embeddingowy ma limit kontekstu, więc długie dokumenty dzielimy na fragmenty |
-| 9. Docieranie do wiedzy (Wyszukiwanie) - Decision models | Czym jest decision model w wyszukiwaniu? | Szybkim modelem, który wskazuje agentowi właściwe pliki, żeby mniej eksplorował |
-| 10. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search | Czym jest hybrid search? | Połączeniem wyszukiwania po słowach i po znaczeniu – zwykle najlepsze wyniki kosztem złożoności |
+| 9. Docieranie do wiedzy (Wyszukiwanie) - Hybrid search | Czym jest hybrid search? | Połączeniem wyszukiwania po słowach i po znaczeniu – zwykle najlepsze wyniki kosztem złożoności |
+| 10. Docieranie do wiedzy (Wyszukiwanie) - Decision models | Czym jest decision model w wyszukiwaniu? | Szybkim modelem, który wskazuje agentowi właściwe pliki, żeby mniej eksplorował |
+| 10. Docieranie do wiedzy (Wyszukiwanie) - Decision models | Dlaczego decision models nie są częścią hybrid search? | Bo nie dopasowują dokumentów, tylko zawężają, gdzie szukać – mogą stać przed każdą metodą wyszukiwania |
 | 11. Docieranie do wiedzy (Kontekst) - Kontekst globalny | Co zawiera kontekst globalny? | System, środowisko, projekty, narzędzia i ogólne zasady spoza konkretnego projektu |
 | 12. Docieranie do wiedzy (Kontekst) - Kontekst projektowy | Co zawiera kontekst projektowy? | Wizję, mapę funkcji, styleguide i aspekty biznesowe projektu |
 | 13. Docieranie do wiedzy (Kontekst) - Metadane | Po co metadane w notatkach? | Mówią agentowi, skąd jest notatka, ile jej ufać i czy jest aktualna |

@@ -56,6 +56,10 @@ Logika dokumentu (NAJWAŻNIEJSZA ZASADA):
   * ograniczenie → rozwiązanie (np. Ograniczenia → Rozwiązania ograniczeń)
   * część → całość, która ją obudowuje (np. Model → Harness → Agent)
   * przegląd → warianty (np. Strategie narzędzi → Function calling, Dispatcher, Tool search, Code mode)
+* Łańcuch wariantów ("każdy kolejny łata słabość poprzedniego") tworzą tylko warianty, które działają na tej samej osi, czyli odpowiadają na to samo pytanie. Wariant z innej osi (np. decision models zawężają, gdzie szukać, a grep, semantic search i hybrid search dopasowują dokumenty) nie trafia do środka łańcucha:
+  * stawiamy go przed łańcuchem albo po nim, tak żeby przejście do niego i od niego miało prawdziwy powód (np. "Hybrid search → Decision models": wyniki są trafne, ale eksploracja nadal kosztuje)
+  * w jego sekcji jednym punktem mówimy, na czym polega inna oś i jak wariant łączy się z resztą (np. "może stać przed każdą metodą wyszukiwania")
+  * wariant łączący inne (np. hybrid search) wymienia w tezie, które warianty łączy, żeby było jasne, czego nie obejmuje
 * Przed pisaniem zaplanujmy szkielet (tylko w myślach, nie zapisujemy go w pliku docelowym):
   1. Wypiszmy kandydatów na sekcje
   2. Dla każdej sekcji odpowiedzmy: dlaczego ta sekcja jest w dokumencie? Jak pomaga zrealizować cel wykładu i czy padnie o nią pytanie na interview? Sekcję bez dobrej odpowiedzi usuwamy albo łączymy z inną
@@ -119,6 +123,7 @@ Na koniec sprawdźmy:
 * czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy lista "Jak łączą się sekcje" obejmuje wszystkie sekcje merytoryczne i czy każde przejście ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
+* czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
 * czy podział na grupy jest widoczny w nagłówkach "(<Grupa>)" i czy sekcja przeglądowa wymienia wszystkie warianty i podaje kryterium podziału
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
 * czy odnośniki w spisie treści pasują do nagłówków
