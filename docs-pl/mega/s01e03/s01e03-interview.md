@@ -510,9 +510,23 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 | **Harmonogramy** | Agenci w tle uruchamiani cyklicznie | Scalanie duplikatów (codziennie), poprawa struktury, uzupełnianie dokumentów, audyt historii wątków (sekcja 2) (co tydzień) |
 | **Zdarzenia** | Webhooki usług, urządzenia i lokalne demony powiadamiają agenta o zmianach | Zmergowany PR, nowe repozytorium |
 
-### Zdarzenia
+### Single entry point w utrzymaniu bazy wiedzy
 
-**Zdarzenia to zmiany w usługach i urządzeniach, które same uruchamiają agenta – baza wiedzy dla agentów nie musi czekać, aż człowiek coś do niej dopisze.**
+**Single entry point w utrzymaniu bazy wiedzy to jedno miejsce (inbox), do którego trafia każda nowa informacja – nie decydujemy, gdzie ją zapisać, bo agent sam układa ją w strukturze (sekcja 15) i łączy z istniejącą wiedzą.**
+
+- **Dowolna forma** – do inboxu trafia nagranie audio, tekst albo zdarzenie z usługi (podsekcja „Zdarzenia w utrzymaniu bazy wiedzy”).
+
+> Inbox to **jedne drzwi do biblioteki** – wszystko wchodzi tędy, a bibliotekarz-agent odkłada to na półki.
+
+### Harmonogramy w utrzymaniu bazy wiedzy
+
+**Harmonogramy w utrzymaniu bazy wiedzy to agenci uruchamiani cyklicznie w tle, którzy bez naszego polecenia sprzątają bazę – dzięki nim baza się nie psuje, nawet gdy nikt o nią nie dba.**
+
+- **Proste rutyny** – każda rutyna robi jedną rzecz (np. scalanie duplikatów codziennie, audyt historii wątków z sekcji 2 co tydzień), żeby ryzyko zepsucia bazy było minimalne.
+
+### Zdarzenia w utrzymaniu bazy wiedzy
+
+**Zdarzenia w utrzymaniu bazy wiedzy to zmiany w usługach i urządzeniach, które same uruchamiają agenta – baza wiedzy dla agentów nie musi czekać, aż człowiek coś do niej dopisze.**
 
 | Źródło | Co trafia do bazy wiedzy |
 |---|---|
@@ -522,8 +536,6 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 | **Issues** | Nie kopia, tylko wnioski, które poszerzają kontekst projektu (sekcja 12) |
 | **Oznaczone e-maile i wiadomości** | Tylko oznaczone (np. etykietą) – jako dokumenty |
 | **Read later** | Nowe zakładki i zaznaczenia – połączone z istniejącą wiedzą |
-
-> Inbox to **jedne drzwi do biblioteki** – wszystko wchodzi tędy, a bibliotekarz-agent odkłada to na półki.
 
 ---
 

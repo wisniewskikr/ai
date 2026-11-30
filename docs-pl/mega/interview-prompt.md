@@ -92,6 +92,7 @@ Struktura dokumentu (w tej kolejności):
    * temat i grupę nadajemy według roli w historii, a nie według cech technicznych (np. skill i subagent to podobne pliki, ale skill daje wiedzę, a subagent działa, więc trafiają do różnych grup). Sekcja przeglądowa krótko podaje kryterium podziału na grupy
    * nazwa podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji, żeby była zrozumiała bez nagłówka sekcji (np. w "## 17. Osobista baza wiedzy": "### Skill osobistej bazy wiedzy", a nie "### Skill bazy wiedzy"; "### Układ osobistej bazy wiedzy", a nie "### Układ bazy"). Ta sama zasada dotyczy nazw sekcji, które rozwijają temat poprzedniej (np. "## 3. Warstwy naprawy systemu wiedzy", a nie "## 3. Warstwy naprawy")
    * w sekcji można użyć podsekcji "### <Nazwa>", każda z własną pogrubioną tezą ułożoną według tego samego schematu co teza sekcji: "<Nazwa> to ..." + ewentualnie najważniejsza informacja podsekcji (np. "### Request" → "**Request to wywołanie narzędzia przez model ... – schemat pilnuje kształtu wywołania, ale ...**"). Gdy tytuł podsekcji nie jest nazwą pojęcia, teza wyjaśnia, co oznacza tytuł (np. "### Jak pisać skills" → "**Dobrze napisany skill to ...**", "### Skills vs subagenty" → "**Skills vs subagenty to wybór, czy ...**")
+   * spójność podsekcji: gdy choć jeden element tabeli w sekcji (np. mechanizm, źródło, zasada) ma własną podsekcję "### <Nazwa>", własną podsekcję dostają też wszystkie pozostałe elementy tej tabeli, nawet krótką (teza i jedno zdanie). Podsekcje idą w kolejności wierszy tabeli (np. tabela "Single entry point, Harmonogramy, Zdarzenia" → trzy podsekcje, a nie tylko "### Zdarzenia w utrzymaniu bazy wiedzy")
 5. "## N. Wnioski": tabela | Sekcja | Wniosek |, gdzie wniosek to jedno zdanie z pogrubionymi kluczowymi słowami; kolumna "Sekcja" ma postać "N. Nazwa", zakres "8–12. Nazwa" albo "Całość"
 6. "## N. Pytania": tabela | Sekcja | Pytanie | Krótka odpowiedź |, czyli typowe pytania z interview, z odpowiedziami w jednym zdaniu; po kilka pytań do każdej sekcji merytorycznej, w kolejności sekcji
 
@@ -127,6 +128,7 @@ Na koniec sprawdźmy:
 * czy lista "Jak łączą się sekcje" obejmuje wszystkie sekcje merytoryczne i czy każde przejście ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
 * czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
 * czy podział na grupy jest widoczny w nagłówkach "(<Grupa>)" i czy sekcja przeglądowa wymienia wszystkie warianty i podaje kryterium podziału
+* czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
 * czy odnośniki w spisie treści pasują do nagłówków
 * czy każde odwołanie "(sekcja N)" wskazuje właściwą sekcję
