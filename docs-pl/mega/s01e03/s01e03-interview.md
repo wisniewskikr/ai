@@ -52,18 +52,20 @@
 
 - **Agent jak nowy pracownik** – każdy nowy wątek to świetny inżynier, który nigdy nie widział naszego repo; jego pamięć jest wyczyszczona.
 - **Nikt nie uczy się całego kodu** – nikt nie poznał kodu Amazona czy Google, czytając każdy plik; ludzie uczą się z tego, co się zmienia i jak części ze sobą współpracują. Tego samego potrzebuje agent.
-- **Kod to główne źródło wiedzy** – w projekcie programistycznym najlepszym źródłem wiedzy dla agenta jest sam kod (sekcja 3).
 - **Agenci jako główni użytkownicy** – coraz częściej wiedza trafia do człowieka przez agenta, dokumenty czyta i prowadzi agent, a człowiek potrzebuje wyniku, a nie dokumentu (sekcja 4).
 
-| Źródło wiedzy | Co zawiera | Gdzie w dokumencie |
-|---|---|---|
-| **Kod** | Architektura, typy, testy, `package.json`, drzewo plików | Warstwy 1–2 (sekcja 3) |
-| **Pliki z instrukcjami** | AGENTS.md, skills, reguły | Warstwa 3 – proza (sekcja 3) |
-| **Baza wiedzy** | Procesy, decyzje, kontekst biznesowy, wiedza osobista | Sekcje 4–17 |
-| **Usługi zewnętrzne** | Issues, PR, zgłoszenia, Notion, Drive | Sekcje 4, 16–17 |
-| **Wiedza modelu** | Ogólna wiedza o świecie i technikach, z knowledge cutoff | Sekcje 8, 15 |
+| Źródło wiedzy | Co zawiera |
+|---|---|
+| **Wiedza modelu** | Ogólna wiedza o świecie i technikach, ograniczona przez knowledge cutoff, czyli datę, na której kończą się dane treningowe – o późniejszych zdarzeniach model nie wie |
+| **Pliki z instrukcjami** | AGENTS.md, skills, reguły |
+| **Kod** | Architektura, typy, testy, `package.json`, drzewo plików |
+| **Baza wiedzy** | Procesy, decyzje, kontekst biznesowy, wiedza osobista |
+| **Usługi zewnętrzne** | Issues, PR, zgłoszenia, Notion, Drive |
+
+- **Kolejność według odległości od „głowy” agenta** – nowy pracownik przychodzi z własnymi umiejętnościami (wiedza modelu), czyta onboarding (pliki z instrukcjami), poznaje kod, szuka w firmowej bibliotece (baza wiedzy), a na końcu pyta inne działy (usługi zewnętrzne).
 
 - **Baza wiedzy to tylko jedno z kilku źródeł** – sięgamy po nią dopiero wtedy, gdy kod i instrukcje nie wystarczą (sekcja 3).
+- **Narzędzia to droga, nie źródło** – agent sięga po każde źródło narzędziami (`rg`, MCP, `gh`, semantic search); to one są ścieżkami do wiedzy (sekcje 6–10).
 
 Z systemem wiedzy powiązane są elementy:
 
@@ -591,8 +593,7 @@ knowledge/    czego się nauczyliśmy
 |---|---|---|
 | 1. System wiedzy | Jaki jest cel systemu wiedzy dla agenta? | Zbudować ścieżki, po których agent sam znajdzie potrzebną wiedzę, a nie dać mu wszystkiego naraz |
 | 1. System wiedzy | Dlaczego agent przypomina nowego pracownika? | Każdy nowy wątek zaczyna bez pamięci i nigdy nie widział naszego repo |
-| 1. System wiedzy | Co jest głównym źródłem wiedzy w projekcie programistycznym? | Sam kod |
-| 1. System wiedzy | Z jakich źródeł agent czerpie wiedzę? | Z kodu, plików z instrukcjami, bazy wiedzy, usług zewnętrznych i wiedzy samego modelu – baza wiedzy to tylko jedno z nich |
+| 1. System wiedzy | Z jakich źródeł agent czerpie wiedzę? | Z wiedzy samego modelu, plików z instrukcjami, kodu, bazy wiedzy i usług zewnętrznych – baza wiedzy to tylko jedno z nich |
 | 2. Diagnoza | Czym jest dumb questions rule? | Zasadą, że nowy pracownik (i agent) codziennie zadaje pytanie, przy którym czuje się głupio, żeby szybciej znaleźć luki |
 | 2. Diagnoza | Co robić, gdy agent zrobi coś źle? | Zapytać, dlaczego tak zrobił, i poprawić źródło problemu |
 | 2. Diagnoza | Czy wdrażać poprawkę, którą agent sam zaproponował? | Zwykle nie wprost – jego poprawka wskazuje, co zmienić, ale właściwą zmianę robimy sami |
