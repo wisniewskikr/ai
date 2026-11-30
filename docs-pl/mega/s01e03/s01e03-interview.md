@@ -5,7 +5,7 @@
 - [Opis](#opis)
 - [1. System wiedzy](#1-system-wiedzy)
 - [2. Diagnoza systemu wiedzy](#2-diagnoza-systemu-wiedzy)
-- [3. Warstwy naprawy](#3-warstwy-naprawy)
+- [3. Warstwy naprawy systemu wiedzy](#3-warstwy-naprawy-systemu-wiedzy)
 - [4. Baza wiedzy](#4-baza-wiedzy)
 - [5. Formaty](#5-formaty)
 - [6. Docieranie do wiedzy](#6-docieranie-do-wiedzy)
@@ -34,8 +34,8 @@
 **Jak łączą się sekcje:**
 
 - **1. System wiedzy → 2. Diagnoza systemu wiedzy** – celem są ścieżki do wiedzy, a nie wiedza „w głowie” agenta, więc najpierw sprawdzamy, gdzie agent się gubi.
-- **2. Diagnoza systemu wiedzy → 3. Warstwy naprawy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
-- **3. Warstwy naprawy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
+- **2. Diagnoza systemu wiedzy → 3. Warstwy naprawy systemu wiedzy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
+- **3. Warstwy naprawy systemu wiedzy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
 - **4. Baza wiedzy → 5. Formaty** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
 - **5. Formaty → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
 - **6. Docieranie do wiedzy → 7–10. Docieranie do wiedzy (Wyszukiwanie)** – najpierw narzędzia, którymi agent szuka: metody dopasowania od grepa po wyszukiwanie hybrydowe (sekcje 7–9), z których każda łata słabość poprzedniej, a potem decision models (sekcja 10), które obniżają koszt eksploracji, bo zawężają, gdzie szukać.
@@ -70,7 +70,7 @@
 Z systemem wiedzy powiązane są elementy:
 
 1. **Diagnoza systemu wiedzy** – gdzie agent się gubi – sekcja 2.
-2. **Warstwy naprawy** – gdzie poprawić zachowanie agenta – sekcja 3.
+2. **Warstwy naprawy systemu wiedzy** – gdzie poprawić zachowanie agenta – sekcja 3.
 3. **Baza wiedzy i formaty** – wiedza spoza kodu, w plikach dla agentów – sekcje 4–5.
 4. **Docieranie do wiedzy** – jak agent znajduje notatki – sekcje 6–14.
 5. **Struktura i utrzymanie** – kto układa i porządkuje bazę – sekcje 15–16.
@@ -117,11 +117,11 @@ Przejrzyj historię: błędy, złe tool calle itd.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Wiemy, co nie działa, ale nie wiemy, gdzie to poprawić | **Warstwy naprawy** (sekcja 3) – od kodu do przeglądu człowieka |
+| Wiemy, co nie działa, ale nie wiemy, gdzie to poprawić | **Warstwy naprawy systemu wiedzy** (sekcja 3) – od kodu do przeglądu człowieka |
 
 ---
 
-## 3. Warstwy naprawy
+## 3. Warstwy naprawy systemu wiedzy
 
 **Warstwy naprawy systemu wiedzy to kolejność miejsc, w których poprawiamy zachowanie agenta: kod → analiza statyczna → proza → przegląd człowieka – każda kolejna warstwa to większa porażka, a system wiedzy w prozie to dopiero trzecia.**
 
@@ -572,8 +572,8 @@ knowledge/    czego się nauczyliśmy
 |---|---|
 | 1. System wiedzy | Każdy wątek to **nowy pracownik** – budujemy **ścieżki do wiedzy**, a nie wkładamy wszystkiego do jego głowy. |
 | 2. Diagnoza systemu wiedzy | Pytaj agenta **„dlaczego?”** i pozwól mu **zadawać głupie pytania** – ufaj mu w **problemie**, nie w **rozwiązaniu**. |
-| 3. Warstwy naprawy | Najpierw **kod**, potem **lint i CI**, dopiero potem **proza** – każda kolejna warstwa to **większa porażka**. |
-| 3. Warstwy naprawy | **Nie pisz mapy kodu** – agent znajdzie pliki sam; proza ma go tylko **odsuwać od groźnych miejsc**. |
+| 3. Warstwy naprawy systemu wiedzy | Najpierw **kod**, potem **lint i CI**, dopiero potem **proza** – każda kolejna warstwa to **większa porażka**. |
+| 3. Warstwy naprawy systemu wiedzy | **Nie pisz mapy kodu** – agent znajdzie pliki sam; proza ma go tylko **odsuwać od groźnych miejsc**. |
 | 4. Baza wiedzy | Bazę wiedzy budujemy **dla agentów** z **plików tekstowych**; narzędzia dla ludzi to tylko **mosty**. |
 | 4. Baza wiedzy | LLM nie tylko **buduje** bazę, ale przede wszystkim ją **utrzymuje**. |
 | 5. Formaty | **mdx/svx**, **artefakty** i **skills** łączą czytelność pliku z **interaktywnością** i **spójnością**. |
@@ -598,11 +598,11 @@ knowledge/    czego się nauczyliśmy
 | 2. Diagnoza systemu wiedzy | Co robić, gdy agent zrobi coś źle? | Zapytać, dlaczego tak zrobił, i poprawić źródło problemu |
 | 2. Diagnoza systemu wiedzy | Czy wdrażać poprawkę, którą agent sam zaproponował? | Zwykle nie wprost – jego poprawka wskazuje, co zmienić, ale właściwą zmianę robimy sami |
 | 2. Diagnoza systemu wiedzy | Jak znaleźć powtarzające się problemy agentów? | Kazać agentowi przejrzeć historię wątków z ostatniego tygodnia i wypisać typowe błędy |
-| 3. Warstwy naprawy | Jakie są warstwy naprawy zachowania agenta? | Kod, analiza statyczna (lint, testy, CI), proza (AGENTS.md, skills, baza wiedzy), przegląd człowieka |
-| 3. Warstwy naprawy | Dlaczego proza jest gorsza niż lint? | Nie da się jej wyegzekwować – zależy od oceny modelu, a lint działa zawsze |
-| 3. Warstwy naprawy | Czy warto dawać agentowi mapę kodu? | Nie – szybko się starzeje, a agent sam znajdzie pliki |
-| 3. Warstwy naprawy | Co zrobić, gdy agent ciągle się myli w jednym module? | Uprościć kod, zamiast dopisywać komentarze i reguły |
-| 3. Warstwy naprawy | AGENTS.md czy skill? | AGENTS.md dla prostej reguły, skill dla złożonego procesu |
+| 3. Warstwy naprawy systemu wiedzy | Jakie są warstwy naprawy zachowania agenta? | Kod, analiza statyczna (lint, testy, CI), proza (AGENTS.md, skills, baza wiedzy), przegląd człowieka |
+| 3. Warstwy naprawy systemu wiedzy | Dlaczego proza jest gorsza niż lint? | Nie da się jej wyegzekwować – zależy od oceny modelu, a lint działa zawsze |
+| 3. Warstwy naprawy systemu wiedzy | Czy warto dawać agentowi mapę kodu? | Nie – szybko się starzeje, a agent sam znajdzie pliki |
+| 3. Warstwy naprawy systemu wiedzy | Co zrobić, gdy agent ciągle się myli w jednym module? | Uprościć kod, zamiast dopisywać komentarze i reguły |
+| 3. Warstwy naprawy systemu wiedzy | AGENTS.md czy skill? | AGENTS.md dla prostej reguły, skill dla złożonego procesu |
 | 4. Baza wiedzy | Dlaczego Notion czy Google Drive słabo nadają się na rdzeń bazy dla agentów? | Agent ma w nich ograniczony dostęp do czytania i pisania (np. obrazów) |
 | 4. Baza wiedzy | Czym są mosty w bazie wiedzy? | Integracjami z narzędziami dla ludzi (Notion, Drive), które nie są rdzeniem systemu |
 | 4. Baza wiedzy | Kto powinien pisać bazę wiedzy? | LLM – człowiek głównie czyta |
