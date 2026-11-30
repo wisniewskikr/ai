@@ -4,7 +4,7 @@
 
 - [Opis](#opis)
 - [1. System wiedzy](#1-system-wiedzy)
-- [2. Diagnoza](#2-diagnoza)
+- [2. Diagnoza systemu wiedzy](#2-diagnoza-systemu-wiedzy)
 - [3. Warstwy naprawy](#3-warstwy-naprawy)
 - [4. Baza wiedzy](#4-baza-wiedzy)
 - [5. Formaty](#5-formaty)
@@ -33,8 +33,8 @@
 
 **Jak łączą się sekcje:**
 
-- **1. System wiedzy → 2. Diagnoza** – celem są ścieżki do wiedzy, a nie wiedza „w głowie” agenta, więc najpierw sprawdzamy, gdzie agent się gubi.
-- **2. Diagnoza → 3. Warstwy naprawy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
+- **1. System wiedzy → 2. Diagnoza systemu wiedzy** – celem są ścieżki do wiedzy, a nie wiedza „w głowie” agenta, więc najpierw sprawdzamy, gdzie agent się gubi.
+- **2. Diagnoza systemu wiedzy → 3. Warstwy naprawy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
 - **3. Warstwy naprawy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
 - **4. Baza wiedzy → 5. Formaty** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
 - **5. Formaty → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
@@ -69,7 +69,7 @@
 
 Z systemem wiedzy powiązane są elementy:
 
-1. **Diagnoza** – gdzie agent się gubi – sekcja 2.
+1. **Diagnoza systemu wiedzy** – gdzie agent się gubi – sekcja 2.
 2. **Warstwy naprawy** – gdzie poprawić zachowanie agenta – sekcja 3.
 3. **Baza wiedzy i formaty** – wiedza spoza kodu, w plikach dla agentów – sekcje 4–5.
 4. **Docieranie do wiedzy** – jak agent znajduje notatki – sekcje 6–14.
@@ -79,15 +79,15 @@ Z systemem wiedzy powiązane są elementy:
 
 ---
 
-## 2. Diagnoza
+## 2. Diagnoza systemu wiedzy
 
 **Diagnoza systemu wiedzy to sprawdzenie, gdzie agent się gubi (w kodzie, skillach, regułach, notatkach), zanim cokolwiek mu dopiszemy – agent dobrze mówi, dlaczego zrobił coś źle, ale słabo to naprawia.**
 
 - **Dumb questions rule** – nowy pracownik codziennie musi zadać co najmniej jedno pytanie, przy którym czuje się głupio. Agentowi pozwalamy na to samo i sami zadajemy mu „głupie” pytania.
 - **Pytanie „dlaczego?”** – gdy agent użyje złego narzędzia, edytuje zły plik albo rozdmucha zmianę, pytamy, co go do tego skłoniło. Zwykle wskaże źródło (np. skill, regułę).
 - **Problem tak, rozwiązanie nie** – jak z klientami: ufaj im w opisie problemu, ale nie w rozwiązaniu. Pozwól agentowi napisać poprawkę, ale traktuj ją jako **wskazówkę, co zmienić**, a właściwą poprawkę zrób sam.
-- **Między wątkami** – agent znajdzie inny wątek w historii, jeśli opiszemy, co w nim robiliśmy.
-- **Typowe „dziury”** – uruchamianie serwera, który zabija CPU, type check w złym momencie, PR w złym formacie (zamykany automatycznie).
+- **Diagnoza z innego wątku** – pytanie „dlaczego?” można zadać później, w nowym wątku: wystarczy opisać, co robiliśmy w tamtym, a agent sam znajdzie go w historii.
+- **Powtarzające się „dziury”** – sygnał, że trzeba zapytać „dlaczego?”: np. dev server, który zabija CPU, type check w złym momencie, PR w złym formacie (zamykany automatycznie).
 
 1. Daj agentowi zadanie bez żadnych ułatwień i zobacz, gdzie się gubi.
 2. Gdy zrobi coś dziwnego, zapytaj, **dlaczego**.
@@ -571,7 +571,7 @@ knowledge/    czego się nauczyliśmy
 | Sekcja | Wniosek |
 |---|---|
 | 1. System wiedzy | Każdy wątek to **nowy pracownik** – budujemy **ścieżki do wiedzy**, a nie wkładamy wszystkiego do jego głowy. |
-| 2. Diagnoza | Pytaj agenta **„dlaczego?”** i pozwól mu **zadawać głupie pytania** – ufaj mu w **problemie**, nie w **rozwiązaniu**. |
+| 2. Diagnoza systemu wiedzy | Pytaj agenta **„dlaczego?”** i pozwól mu **zadawać głupie pytania** – ufaj mu w **problemie**, nie w **rozwiązaniu**. |
 | 3. Warstwy naprawy | Najpierw **kod**, potem **lint i CI**, dopiero potem **proza** – każda kolejna warstwa to **większa porażka**. |
 | 3. Warstwy naprawy | **Nie pisz mapy kodu** – agent znajdzie pliki sam; proza ma go tylko **odsuwać od groźnych miejsc**. |
 | 4. Baza wiedzy | Bazę wiedzy budujemy **dla agentów** z **plików tekstowych**; narzędzia dla ludzi to tylko **mosty**. |
@@ -594,10 +594,10 @@ knowledge/    czego się nauczyliśmy
 | 1. System wiedzy | Jaki jest cel systemu wiedzy dla agenta? | Zbudować ścieżki, po których agent sam znajdzie potrzebną wiedzę, a nie dać mu wszystkiego naraz |
 | 1. System wiedzy | Dlaczego agent przypomina nowego pracownika? | Każdy nowy wątek zaczyna bez pamięci i nigdy nie widział naszego repo |
 | 1. System wiedzy | Z jakich źródeł agent czerpie wiedzę? | Z wiedzy samego modelu, plików z instrukcjami, kodu, bazy wiedzy i usług zewnętrznych – baza wiedzy to tylko jedno z nich |
-| 2. Diagnoza | Czym jest dumb questions rule? | Zasadą, że nowy pracownik (i agent) codziennie zadaje pytanie, przy którym czuje się głupio, żeby szybciej znaleźć luki |
-| 2. Diagnoza | Co robić, gdy agent zrobi coś źle? | Zapytać, dlaczego tak zrobił, i poprawić źródło problemu |
-| 2. Diagnoza | Czy wdrażać poprawkę, którą agent sam zaproponował? | Zwykle nie wprost – jego poprawka wskazuje, co zmienić, ale właściwą zmianę robimy sami |
-| 2. Diagnoza | Jak znaleźć powtarzające się problemy agentów? | Kazać agentowi przejrzeć historię wątków z ostatniego tygodnia i wypisać typowe błędy |
+| 2. Diagnoza systemu wiedzy | Czym jest dumb questions rule? | Zasadą, że nowy pracownik (i agent) codziennie zadaje pytanie, przy którym czuje się głupio, żeby szybciej znaleźć luki |
+| 2. Diagnoza systemu wiedzy | Co robić, gdy agent zrobi coś źle? | Zapytać, dlaczego tak zrobił, i poprawić źródło problemu |
+| 2. Diagnoza systemu wiedzy | Czy wdrażać poprawkę, którą agent sam zaproponował? | Zwykle nie wprost – jego poprawka wskazuje, co zmienić, ale właściwą zmianę robimy sami |
+| 2. Diagnoza systemu wiedzy | Jak znaleźć powtarzające się problemy agentów? | Kazać agentowi przejrzeć historię wątków z ostatniego tygodnia i wypisać typowe błędy |
 | 3. Warstwy naprawy | Jakie są warstwy naprawy zachowania agenta? | Kod, analiza statyczna (lint, testy, CI), proza (AGENTS.md, skills, baza wiedzy), przegląd człowieka |
 | 3. Warstwy naprawy | Dlaczego proza jest gorsza niż lint? | Nie da się jej wyegzekwować – zależy od oceny modelu, a lint działa zawsze |
 | 3. Warstwy naprawy | Czy warto dawać agentowi mapę kodu? | Nie – szybko się starzeje, a agent sam znajdzie pliki |
