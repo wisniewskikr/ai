@@ -538,9 +538,9 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 | **Samorozwój** | Baza rośnie niemal autonomicznie; nie przeglądamy plików – każdy kontakt z bazą idzie przez agenta |
 | **Prostota** | Opieramy się na rosnących możliwościach agentów i harnessów, zamiast walczyć z ich wadami |
 
-### Skill bazy wiedzy
+### Skill osobistej bazy wiedzy
 
-**Skill bazy wiedzy to skill wygenerowany przez knowledge skill (sekcja 15), który uczy agenta pracy z tą bazą – ocena w notatkach, mechanika w skryptach.**
+**Skill osobistej bazy wiedzy to skill wygenerowany przez knowledge skill (sekcja 15), który uczy agenta pracy z tą bazą – ocena w notatkach, mechanika w skryptach.**
 
 ```
 personal-agi-kb/
@@ -551,9 +551,9 @@ personal-agi-kb/
    └─ kb.ts            – ID, zapytania, przebudowa stron
 ```
 
-### Układ bazy
+### Układ osobistej bazy wiedzy
 
-**Układ bazy to jej ogólna struktura: jedno wejście i trzy warstwy – kontekst, praca i wiedza – którą agent dopasowuje w miarę napływu nowych informacji.**
+**Układ osobistej bazy wiedzy to jej ogólna struktura: jedno wejście i trzy warstwy – kontekst, praca i wiedza – którą agent dopasowuje w miarę napływu nowych informacji.**
 
 ```
 inbox/        ← wszystko wchodzi tutaj (sekcja 16)

@@ -90,6 +90,7 @@ Struktura dokumentu (w tej kolejności):
    * gdy warianty dzielą się na grupy, tabela przeglądowa ma kolumnę "Rola" z nazwą grupy, a wiersze idą według grup, w kolejności sekcji
    * spójność wariantów: każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową, nawet krótką (teza, kilka definicji, przykład, tabela przejścia do kolejnej sekcji). Nie zostawiamy wariantów opisanych tylko w tabeli. Gdy źródła mówią o wariancie mało, sekcję uzupełniamy oszczędnie pewną wiedzą (patrz "Zasady ogólne")
    * temat i grupę nadajemy według roli w historii, a nie według cech technicznych (np. skill i subagent to podobne pliki, ale skill daje wiedzę, a subagent działa, więc trafiają do różnych grup). Sekcja przeglądowa krótko podaje kryterium podziału na grupy
+   * nazwa podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji, żeby była zrozumiała bez nagłówka sekcji (np. w "## 17. Osobista baza wiedzy": "### Skill osobistej bazy wiedzy", a nie "### Skill bazy wiedzy"; "### Układ osobistej bazy wiedzy", a nie "### Układ bazy"). Ta sama zasada dotyczy nazw sekcji, które rozwijają temat poprzedniej (np. "## 3. Warstwy naprawy systemu wiedzy", a nie "## 3. Warstwy naprawy")
    * w sekcji można użyć podsekcji "### <Nazwa>", każda z własną pogrubioną tezą ułożoną według tego samego schematu co teza sekcji: "<Nazwa> to ..." + ewentualnie najważniejsza informacja podsekcji (np. "### Request" → "**Request to wywołanie narzędzia przez model ... – schemat pilnuje kształtu wywołania, ale ...**"). Gdy tytuł podsekcji nie jest nazwą pojęcia, teza wyjaśnia, co oznacza tytuł (np. "### Jak pisać skills" → "**Dobrze napisany skill to ...**", "### Skills vs subagenty" → "**Skills vs subagenty to wybór, czy ...**")
 5. "## N. Wnioski": tabela | Sekcja | Wniosek |, gdzie wniosek to jedno zdanie z pogrubionymi kluczowymi słowami; kolumna "Sekcja" ma postać "N. Nazwa", zakres "8–12. Nazwa" albo "Całość"
 6. "## N. Pytania": tabela | Sekcja | Pytanie | Krótka odpowiedź |, czyli typowe pytania z interview, z odpowiedziami w jednym zdaniu; po kilka pytań do każdej sekcji merytorycznej, w kolejności sekcji
@@ -120,6 +121,7 @@ Separatory i styl:
 Na koniec sprawdźmy:
 * czy czytając same nagłówki i tezy sekcji po kolei, dostajemy spójną historię, w której każda sekcja wynika z poprzedniej. Jeśli nie, zmieniamy kolejność lub podział sekcji
 * czy teza każdej sekcji merytorycznej i każdej podsekcji "### <Nazwa>" zaczyna się od wyjaśnienia tytułu ("<Nazwa> to ...")
+* czy nazwa każdej podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji (np. "Skill osobistej bazy wiedzy", a nie "Skill bazy wiedzy")
 * czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy lista "Jak łączą się sekcje" obejmuje wszystkie sekcje merytoryczne i czy każde przejście ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
