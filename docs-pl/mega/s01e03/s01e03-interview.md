@@ -48,12 +48,22 @@
 
 ## 1. System wiedzy
 
-**System wiedzy to wszystko, z czego agent czerpie wiedzę o nas, projekcie i świecie: kod, pliki, baza wiedzy – jego celem nie jest włożenie wszystkiego do „głowy” agenta, tylko zbudowanie ścieżek, po których agent sam dotrze do tego, czego potrzebuje.**
+**System wiedzy to wszystko, z czego agent czerpie wiedzę o nas, projekcie i świecie: kod, pliki z instrukcjami, baza wiedzy, usługi zewnętrzne i wiedza samego modelu – jego celem nie jest włożenie wszystkiego do „głowy” agenta, tylko zbudowanie ścieżek, po których agent sam dotrze do tego, czego potrzebuje.**
 
 - **Agent jak nowy pracownik** – każdy nowy wątek to świetny inżynier, który nigdy nie widział naszego repo; jego pamięć jest wyczyszczona.
 - **Nikt nie uczy się całego kodu** – nikt nie poznał kodu Amazona czy Google, czytając każdy plik; ludzie uczą się z tego, co się zmienia i jak części ze sobą współpracują. Tego samego potrzebuje agent.
-- **Kod to główny system wiedzy** – w projekcie programistycznym najlepszym źródłem wiedzy dla agenta jest sam kod (sekcja 3).
+- **Kod to główne źródło wiedzy** – w projekcie programistycznym najlepszym źródłem wiedzy dla agenta jest sam kod (sekcja 3).
 - **Agenci jako główni użytkownicy** – coraz częściej wiedza trafia do człowieka przez agenta, dokumenty czyta i prowadzi agent, a człowiek potrzebuje wyniku, a nie dokumentu (sekcja 4).
+
+| Źródło wiedzy | Co zawiera | Gdzie w dokumencie |
+|---|---|---|
+| **Kod** | Architektura, typy, testy, `package.json`, drzewo plików | Warstwy 1–2 (sekcja 3) |
+| **Pliki z instrukcjami** | AGENTS.md, skills, reguły | Warstwa 3 – proza (sekcja 3) |
+| **Baza wiedzy** | Procesy, decyzje, kontekst biznesowy, wiedza osobista | Sekcje 4–17 |
+| **Usługi zewnętrzne** | Issues, PR, zgłoszenia, Notion, Drive | Sekcje 4, 16–17 |
+| **Wiedza modelu** | Ogólna wiedza o świecie i technikach, z knowledge cutoff | Sekcje 8, 15 |
+
+- **Baza wiedzy to tylko jedno z kilku źródeł** – sięgamy po nią dopiero wtedy, gdy kod i instrukcje nie wystarczą (sekcja 3).
 
 Z systemem wiedzy powiązane są elementy:
 
@@ -69,7 +79,7 @@ Z systemem wiedzy powiązane są elementy:
 
 ## 2. Diagnoza
 
-**Diagnoza to sprawdzenie, gdzie agent się gubi, zanim cokolwiek mu dopiszemy – agent dobrze mówi, dlaczego zrobił coś źle, ale słabo to naprawia.**
+**Diagnoza systemu wiedzy to sprawdzenie, gdzie agent się gubi (w kodzie, skillach, regułach, notatkach), zanim cokolwiek mu dopiszemy – agent dobrze mówi, dlaczego zrobił coś źle, ale słabo to naprawia.**
 
 - **Dumb questions rule** – nowy pracownik codziennie musi zadać co najmniej jedno pytanie, przy którym czuje się głupio. Agentowi pozwalamy na to samo i sami zadajemy mu „głupie” pytania.
 - **Pytanie „dlaczego?”** – gdy agent użyje złego narzędzia, edytuje zły plik albo rozdmucha zmianę, pytamy, co go do tego skłoniło. Zwykle wskaże źródło (np. skill, regułę).
@@ -111,13 +121,13 @@ Przejrzyj historię: błędy, złe tool calle itd.
 
 ## 3. Warstwy naprawy
 
-**Warstwy naprawy to kolejność miejsc, w których poprawiamy zachowanie agenta: kod → analiza statyczna → proza → przegląd człowieka – każda kolejna warstwa to większa porażka, a system wiedzy w prozie to dopiero trzecia.**
+**Warstwy naprawy systemu wiedzy to kolejność miejsc, w których poprawiamy zachowanie agenta: kod → analiza statyczna → proza → przegląd człowieka – każda kolejna warstwa to większa porażka, a system wiedzy w prozie to dopiero trzecia.**
 
 | Warstwa | Przykłady | Gwarancja | Koszt |
 |---|---|---|---|
 | **1. Kod** | Prostsza architektura, mocne typy i inwarianty, jasne granice modułów | Problem znika na stałe | Jednorazowy |
 | **2. Analiza statyczna** | Lint, testy, CI, weryfikacja | Egzekwowana automatycznie | Niski – tani w tokenach |
-| **3. Proza** | Komentarze, reguły, AGENTS.md, skills, baza wiedzy | Brak – zależy od oceny modelu | Kontekst w każdym wątku |
+| **3. Proza** | Komentarze, reguły, AGENTS.md, skills, baza wiedzy (sekcja 4) | Brak – zależy od oceny modelu | Kontekst w każdym wątku |
 | **4. Przegląd człowieka** | Code review | Zależy od człowieka | Najwyższy – najbardziej spowalnia |
 
 - **Agenci kopiują to, co istnieje** i idą najkrótszą ścieżką – więc spraw, żeby **łatwa droga była właściwą drogą**.
@@ -495,7 +505,7 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 | Mechanizm | Jak działa | Przykład |
 |---|---|---|
 | **Single entry point** | Każda nowa informacja trafia do jednego miejsca (inbox); agent ją porządkuje i łączy z istniejącą wiedzą | Nagranie audio, tekst, zdarzenie |
-| **Harmonogramy** | Agenci w tle uruchamiani cyklicznie | Scalanie duplikatów (codziennie), poprawa struktury, uzupełnianie dokumentów (co tydzień) |
+| **Harmonogramy** | Agenci w tle uruchamiani cyklicznie | Scalanie duplikatów (codziennie), poprawa struktury, uzupełnianie dokumentów, audyt historii wątków (sekcja 2) (co tydzień) |
 | **Zdarzenia** | Webhooki usług, urządzenia i lokalne demony powiadamiają agenta o zmianach | Zmergowany PR, nowe repozytorium |
 
 ### Zdarzenia
@@ -581,7 +591,8 @@ knowledge/    czego się nauczyliśmy
 |---|---|---|
 | 1. System wiedzy | Jaki jest cel systemu wiedzy dla agenta? | Zbudować ścieżki, po których agent sam znajdzie potrzebną wiedzę, a nie dać mu wszystkiego naraz |
 | 1. System wiedzy | Dlaczego agent przypomina nowego pracownika? | Każdy nowy wątek zaczyna bez pamięci i nigdy nie widział naszego repo |
-| 1. System wiedzy | Co jest głównym systemem wiedzy w projekcie programistycznym? | Sam kod |
+| 1. System wiedzy | Co jest głównym źródłem wiedzy w projekcie programistycznym? | Sam kod |
+| 1. System wiedzy | Z jakich źródeł agent czerpie wiedzę? | Z kodu, plików z instrukcjami, bazy wiedzy, usług zewnętrznych i wiedzy samego modelu – baza wiedzy to tylko jedno z nich |
 | 2. Diagnoza | Czym jest dumb questions rule? | Zasadą, że nowy pracownik (i agent) codziennie zadaje pytanie, przy którym czuje się głupio, żeby szybciej znaleźć luki |
 | 2. Diagnoza | Co robić, gdy agent zrobi coś źle? | Zapytać, dlaczego tak zrobił, i poprawić źródło problemu |
 | 2. Diagnoza | Czy wdrażać poprawkę, którą agent sam zaproponował? | Zwykle nie wprost – jego poprawka wskazuje, co zmienić, ale właściwą zmianę robimy sami |
