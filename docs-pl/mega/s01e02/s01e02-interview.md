@@ -164,6 +164,20 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 - **Pliki tekstowe jako prymityw** – w plikach są sesje, ustawienia, instrukcje. Agent umie je edytować, więc **może zmieniać własne ustawienia**.
 - Elementy można definiować **globalnie** (wszystkie projekty, tylko u nas) albo **lokalnie** (projekt, dla całego zespołu).
 
+### Podział według roli vs mechanizmu vs kanału
+
+**Elementy personalizacji można podzielić na trzy sposoby: według roli (po co element jest), według mechanizmu (kto i kiedy wkłada go do kontekstu) albo według kanału (w jakiej formie i skąd przychodzi) – to trzy perspektywy na te same elementy.**
+
+| | Podział według roli | Podział według mechanizmu | Podział według kanału |
+|---|---|---|---|
+| Pytanie | Czego użyć, żeby agent coś **wiedział** albo coś **zrobił**? | Czy to **na pewno** trafi do kontekstu i kto o tym decyduje? | W jakiej **formie** i **skąd** element przychodzi? |
+| Grupy | Wiedza, działanie | Kontekst startowy, wywołanie narzędzia, wywołanie przez użytkownika, zdarzenie w harnessie | Wbudowane w harness, pliki, MCP, CLI |
+| Przydaje się przy | Projektowaniu personalizacji | Debugowaniu: „czemu agent tego nie użył?” | Wyborze, jak zbudować i rozdać element (koszt kontekstu, odkrywalność) |
+
+### Podział według roli
+
+**Podział według roli dzieli elementy na te, które dają agentowi wiedzę, i te, które pozwalają mu działać.**
+
 | Element | Rola | Co to jest | Kiedy trafia do kontekstu |
 |---|---|---|---|
 | **AGENTS.md** (sekcja 5) | Wiedza | Główny plik z ogólnym kontekstem projektu i zasadami (`CLAUDE.md` w Claude Code) | Zawsze, na początku wątku |
@@ -172,13 +186,46 @@ Agent: cat handoff.md → implementuje krok 2                            ≈ 500
 | **Baza wiedzy** (sekcja 8) | Wiedza | Pliki o produkcie i procesach, niezwiązane z jednym harnessem | Na żądanie (agent czyta pliki); może też być stroną dla ludzi |
 | **Konfiguracja** (sekcja 9) | Wiedza | Ustawienia harnessu dostępne dla agenta wraz z dokumentacją | Gdy agent jej potrzebuje – można „porozmawiać z agentem o nim samym” |
 | **Narzędzia** (sekcja 10) | Działanie | Funkcje, które agent wywołuje: wbudowane albo własne, dostarczane przez MCP lub CLI | Schematy na start albo na żądanie (wyszukiwanie narzędzi) |
-| **Subagenty** (sekcja 11) | Działanie | Pliki z instrukcją i ustawieniami (model, narzędzia, uprawnienia) | Nazwa i opis zawsze; uruchamiane jak narzędzie |
+| **Subagenty** (sekcja 11) | Działanie | Pliki z instrukcją i ustawieniami (model, narzędzia, uprawnienia); także **workery** – subagenty w osobnym procesie (sekcja 11) | Nazwa i opis zawsze; uruchamiane jak narzędzie |
 | **Hooki** (sekcja 12) | Działanie | Własna logika podpięta pod niemal każdy moment interakcji | Zależnie od hooka |
 
-- **Wiedza vs działanie** – elementy dzielimy według roli, a nie budowy:
-  - **Wiedza** (sekcje 5–9) – AGENTS.md, skills, memory, baza wiedzy, konfiguracja mówią agentowi, co wiedzieć i jak działać.
-  - **Działanie** (sekcje 10–12) – narzędzia, subagenty, hooki pozwalają mu coś zrobić: zdobyć kontekst, oddać pracę do osobnego wątku albo uruchomić własną logikę w stałym momencie.
-- **Kanały dostarczania** – MCP, CLI i rozszerzenia (pluginy) to sposoby dostarczenia elementów, a nie osobne elementy: MCP daje narzędzia, ale też resources i prompts; plugin może zawierać wszystko naraz (sekcje 10, 12).
+- **Wiedza** (sekcje 5–9) – AGENTS.md, skills, memory, baza wiedzy, konfiguracja mówią agentowi, co wiedzieć i jak działać.
+- **Działanie** (sekcje 10–12) – narzędzia, subagenty, hooki pozwalają mu coś zrobić: zdobyć kontekst, oddać pracę do osobnego wątku albo uruchomić własną logikę w stałym momencie.
+- **Konfiguracja działa też poza kontekstem** – część ustawień (uprawnienia, model) harness egzekwuje sam, bez udziału modelu; dla modelu to wiedza, dla harnessu reguła.
+- Według tego podziału ułożone są sekcje 5–12.
+
+### Podział według mechanizmu
+
+**Podział według mechanizmu dzieli elementy według tego, kto i kiedy wkłada je do kontekstu – harness na starcie, model przez wywołanie narzędzia, użytkownik albo harness przy zdarzeniu.**
+
+| Mechanizm | Kto uruchamia | Elementy | Ryzyko (sekcja 2) |
+|---|---|---|---|
+| **Kontekst startowy** – harness wkleja na początku wątku | Harness, zawsze | AGENTS.md, indeks memory (`MEMORY.md`), definicje narzędzi, **nazwy i opisy** skilli i subagentów | Jest w kontekście, ale model może to zignorować (attention, instruction following) |
+| **Wywołanie narzędzia** – model zwraca polecenie, harness je wykonuje, wynik wraca do kontekstu | Model, gdy uzna za potrzebne | Narzędzia, **treść** skilla, subagenty, workery, pliki memory, baza wiedzy, konfiguracja (zwykły odczyt i edycja plików) | Model może nie wywołać tego, co trzeba |
+| **Wywołanie przez użytkownika** – człowiek sam dołącza coś do wiadomości | Użytkownik | Slash command (skill, MCP prompt), `@plik`, wklejony obraz, dołączony MCP resource | Zależy od naszej pamięci – obciążenie poznawcze (sekcja 1) |
+| **Zdarzenie w harnessie** – model nie bierze udziału | Harness, w ustalonym momencie | Hooki, worker uruchamiany harmonogramem lub webhookiem | Zawsze się uruchomi; ryzyko tylko w samej logice |
+
+- **Prawie wszystko to wywołanie narzędzia** – baza wiedzy, konfiguracja i pliki memory to mechanicznie zwykły odczyt pliku; skill też (w Pi agent czyta `SKILL.md` narzędziem `read`).
+- **Jeden element, dwa mechanizmy** – skill ma część startową (nazwa i opis) i część na żądanie (treść); tak samo subagenty, memory i narzędzia z wyszukiwaniem.
+
+### Podział według kanału
+
+**Podział według kanału dzieli elementy według tego, w jakiej formie są dostarczone – wbudowane w harness, jako pliki, przez serwer MCP albo jako program CLI; kanał nie przesądza ani o roli, ani o mechanizmie.**
+
+| Kanał | Co dostarcza | Rola | Mechanizm | Skąd model wie, że to istnieje |
+|---|---|---|---|---|
+| **Wbudowane w harness** | System prompt, narzędzia (`Read`, `Bash`, `Edit`), subagenty (np. `Explore`, `Plan`) | Wiedza i działanie | Kontekst startowy, wywołanie narzędzia | Od startu – są w system prompcie i definicjach narzędzi |
+| **Pliki** | AGENTS.md, skills, memory, baza wiedzy, konfiguracja, definicje subagentów, konfiguracja hooków | Wiedza i działanie | Wszystkie cztery: AGENTS.md na starcie, treść skilla na żądanie modelu lub użytkownika (slash command), hook przy zdarzeniu | Harness wkleja plik albo jego nazwę i opis; resztę agent znajduje sam |
+| **MCP – tools** | Narzędzia z zewnętrznego serwera | Działanie | Wywołanie narzędzia | Schemat w kontekście od startu albo przez wyszukiwanie narzędzi |
+| **MCP – resources** | Dane: pliki, rekordy, dokumenty | Wiedza | Wywołanie przez użytkownika albo wywołanie narzędzia | Lista zasobów na żądanie |
+| **MCP – prompts** | Gotowe instrukcje, zwykle jako slash command | Wiedza | Wywołanie przez użytkownika | Lista komend |
+| **CLI** | Program uruchamiany przez `Bash` (`gh`, `npm`, własny skrypt) | Działanie | Wywołanie narzędzia (`Bash`) | **Brak schematu w kontekście** – model zna program z treningu, z AGENTS.md lub skilla; szczegóły sprawdza przez `--help` |
+
+- **MCP vs CLI** – oba dają działanie przez wywołanie narzędzia; różnią się odkrywalnością:
+  - **MCP** – schematy są w kontekście, więc model łatwo je znajdzie, ale kosztują tokeny.
+  - **CLI** – nic nie kosztuje, dopóki nie jest użyte, ale model musi skądś wiedzieć, że istnieje; dlatego CLI często łączy się ze skillem lub wpisem w AGENTS.md.
+- **Pliki obejmują wszystko** – jedyny kanał, który daje każdą rolę i każdy mechanizm; dlatego pliki tekstowe to prymityw personalizacji.
+- **Plugin to nie osobny kanał** – to paczka z plikami i serwerami MCP; model widzi tylko jej zawartość (sekcja 12).
 
 > Nasza rola: trzymać system **tak prosty, jak to możliwe**.
 
@@ -507,6 +554,22 @@ Review the diff and list bugs only. Do not edit files.
 
 > Najprostszy start: poproś model, żeby sam podzielił zadanie na kroki i rozdał je subagentom.
 
+### Narzędzie vs skill vs subagent vs worker
+
+**Narzędzie, skill, subagent i worker to cztery rzeczy, które model może wywołać jak narzędzie – różnią się tym, kto wykonuje pracę i co wraca do kontekstu.**
+
+| | Narzędzie (sekcja 10) | Skill (sekcja 6) | Subagent | Worker |
+|---|---|---|---|---|
+| Rola (sekcja 4) | Działanie | Wiedza | Działanie | Działanie |
+| Kto wykonuje pracę | Czarna skrzynka: kod, usługa, a nawet człowiek | Główny agent, sam | Inny agent | Inny agent, w osobnym procesie |
+| Wątek | Brak – nie ma własnego kontekstu | Ten sam | Osobny | Osobny |
+| Co wraca do kontekstu | Dane lub efekt | Instrukcja, jak działać | Wynik pracy agenta | Powiadomienie po zakończeniu |
+| Główny agent czeka? | Tak | Tak (krótko – tylko wczytanie) | Tak | Nie, pracuje dalej |
+| Kto uruchamia | Model | Model albo użytkownik (slash command) | Model | Model albo zdarzenie (harmonogram, webhook) |
+| Jak zdefiniować | Kod: wbudowane, MCP, CLI | `SKILL.md` + opcjonalne skrypty | Plik z instrukcją i ustawieniami | Jak subagent, uruchamiany osobno |
+- **Narzędzie to mechanizm pod spodem** – model wywołuje narzędzie `Skill` albo `Agent`, a harness wczytuje skill albo uruchamia subagenta. Role i mechanizmy rozróżnia sekcja 4.
+- **Narzędzie ≠ zawsze deterministyczny kod** – w środku może być wyszukiwarka, inny model albo człowiek (np. `AskUserQuestion`).
+
 | Ograniczenie | Rozwiązanie |
 |---|---|
 | Narzędzia i subagenty uruchamia model, gdy uzna je za potrzebne – nie ma gwarancji, że zrobi to za każdym razem (sekcja 2) | **Hooki** (sekcja 12) – logika wykonywana przez harness zawsze |
@@ -518,7 +581,7 @@ Review the diff and list bugs only. Do not edit files.
 **Hook to własna logika, którą harness uruchamia sam w określonym momencie – działa zawsze, bez względu na to, czy model o niej pamięta.**
 
 - **Zdarzenia** – komenda lub skrypt podpięty pod moment w harnessie: start sesji, wiadomość użytkownika, przed i po wywołaniu narzędzia, koniec pracy agenta.
-- **Deterministycznie** – instrukcję w AGENTS.md model może pominąć (sekcja 2); hook harness wykona za każdym razem.
+- **Zawsze się wykonuje** – instrukcję w AGENTS.md model może pominąć (sekcja 2); hook harness wykona za każdym razem. Pewne jest uruchomienie, nie wynik: hook z niestabilnym testem nadal może dać różne wyniki.
 - **Wpływ na kontekst** – hook może dodać tekst do kontekstu albo zablokować wywołanie narzędzia i oddać modelowi powód, jak błąd z podpowiedzią (sekcja 10).
 - **Rozszerzenia** – w części harnessów (np. Pi) to kod podpięty pod zdarzenia, czyli rozbudowany hook, który może też dodać narzędzia i komendy. Plugin w Claude Code to coś innego: paczka z gotowymi elementami (hooki, skills, subagenty, MCP), czyli kanał dostarczania (sekcja 4).
 - **AI zbuduje je za nas** – trudniejsze jest pytanie, **kiedy w ogóle potrzeba czegoś ponad domyślną konfigurację**.
@@ -548,7 +611,7 @@ Review the diff and list bugs only. Do not edit files.
 | | Instrukcja (AGENTS.md, skill) | Hook |
 |---|---|---|
 | Kto wykonuje | Model, jeśli uzna za potrzebne | Harness, zawsze |
-| Gwarancja | Zwiększa szansę | Deterministyczny |
+| Gwarancja | Zwiększa szansę | Zawsze się uruchomi |
 | Elastyczność | Model dopasuje do sytuacji | Sztywna reguła |
 
 > Budzik w Dniu Świstaka dzwoni o 6:00 każdego dnia – niezależnie od tego, co bohater pamięta.
@@ -615,6 +678,8 @@ Review the diff and list bugs only. Do not edit files.
 | 3. Kontekst - Rozwiązania ograniczeń | Dlaczego krótkie wątki? | Mniej tekstu to lepsza uwaga, mniej kompresji i daleko od limitu okna |
 | 3. Kontekst - Rozwiązania ograniczeń | Czym jest handoff? | Plik ze stanem pracy, który nowy wątek czyta zamiast odkrywać kontekst od nowa (≈ 5 000 → 500 tokenów) |
 | 4. Personalizacja harnessu | Co można personalizować w harnessie? | AGENTS.md, skills, memory, bazę wiedzy, konfigurację, narzędzia, subagenty i hooki |
+| 4. Personalizacja harnessu | Czym różnią się podziały według roli, mechanizmu i kanału? | Rola mówi, po co jest element (wiedza czy działanie); mechanizm – kto i kiedy wkłada go do kontekstu (harness na starcie, model przez narzędzie, użytkownik, harness przy zdarzeniu); kanał – w jakiej formie przychodzi (wbudowane w harness, pliki, MCP, CLI) |
+| 4. Personalizacja harnessu | Czym różni się MCP od CLI? | Oba dają narzędzia; schematy MCP są w kontekście (łatwo je znaleźć, ale kosztują tokeny), a o CLI model musi wiedzieć z treningu, AGENTS.md lub skilla |
 | 4. Personalizacja harnessu | Czym różnią się skills od subagentów w personalizacji? | Oba konfigurujemy plikami, ale skill daje wiedzę w tym samym wątku, a subagent działa w osobnym |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Co powinno być w AGENTS.md? | Wiedza trudna do zdobycia, wartości projektu, sposób myślenia, słownik pojęć |
 | 5. Personalizacja (Wiedza) - AGENTS.md | Czego nie wkładać do AGENTS.md? | Ścieżek do plików i wszystkiego, co agent zdobędzie jedną komendą |
@@ -640,6 +705,7 @@ Review the diff and list bugs only. Do not edit files.
 | 11. Personalizacja (Działanie) - Subagenty | Czym różni się worker od subagenta? | Działa w osobnym procesie, powiadamia o końcu i może go uruchomić harmonogram lub webhook |
 | 11. Personalizacja (Działanie) - Subagenty | Skill czy subagent? | Skill w tym samym wątku, gdy potrzebny jest bieżący kontekst; subagent w osobnym, gdy zadanie da się wydzielić |
 | 11. Personalizacja (Działanie) - Subagenty | Czym różni się plik skilla od pliku subagenta? | Oba to pliki tekstowe z nazwą, opisem i instrukcją; plik subagenta zawiera też ustawienia (narzędzia, uprawnienia, model) |
+| 11. Personalizacja (Działanie) - Subagenty | Czym różnią się narzędzie, skill, subagent i worker? | Wszystkie model może wywołać jak narzędzie; narzędzie zwraca dane, skill – instrukcję dla głównego agenta, subagent – wynik pracy w osobnym wątku, worker – powiadomienie z osobnego procesu |
 | 11. Personalizacja (Działanie) - Subagenty | Fork czy fresh? | Fork kopiuje bieżący wątek; fresh startuje z samym zleceniem i czystym kontekstem |
 | 11. Personalizacja (Działanie) - Subagenty | Jakie ryzyko niosą fork i fresh? | Fork – duży, zaśmiecony kontekst i słabsza uwaga; fresh – brakujący kontekst, jeśli zlecenie pominie coś ważnego |
 | 12. Personalizacja (Działanie) - Hooki | Czym jest hook? | Własną logiką uruchamianą przez harness przy zdarzeniu, np. przed lub po wywołaniu narzędzia |
