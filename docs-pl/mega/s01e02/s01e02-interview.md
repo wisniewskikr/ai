@@ -118,6 +118,7 @@ Kolejność bloków w Claude Code (uproszczona):
 | System reminders, data, git status | Tekst w wiadomości, owinięty w znaczniki (np. `<system-reminder>`) | Wejście |
 | Treść skilla, raport subagenta | Tekst w wyniku narzędzia (`tool_result`) | Wejście |
 
+- **Reasoning to brudnopis modelu** – model myśli, pisząc; osobny blok pozwala harnessowi oddzielić rozważania od odpowiedzi i odesłać je w pętli narzędzi.
 - **Dlatego skill i subagent potrzebują narzędzia** – lista nazw to zwykły tekst, a jedyny wbudowany sposób, żeby coś uruchomić, to tool call (sekcja 11).
 
 ### Dwie strony kontekstu
