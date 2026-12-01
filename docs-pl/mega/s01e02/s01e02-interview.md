@@ -92,6 +92,34 @@ Kolejność bloków w Claude Code (uproszczona):
 - Zrzut ekranu ze strzałką i dopiskiem „Ugly. Get rid of it.” – bez żadnego tekstu w wiadomości – wystarczy, żeby agent znalazł ikonę w kodzie i ją usunął.
 - Agent sam może dodać obraz do kontekstu: uruchamia zmianę, otwiera przeglądarkę, robi zrzut ekranu narzędziem i ocenia wynik.
 
+### Rzeczy pierwszej klasy vs zwykły tekst
+
+**Rzecz pierwszej klasy to element, który ma w API własny, wbudowany format i z którym model uczył się pracować w treningu – wszystko inne to zwykły tekst w wiadomościach, który działa tylko dlatego, że model umie czytać instrukcje.**
+
+**Rzeczy pierwszej klasy** (API Anthropic):
+
+| Element | Przykład | Kierunek |
+|---|---|---|
+| Role wiadomości | `system`, `user`, `assistant` – kto mówi | Wejście (`system`, `user`), wyjście (`assistant`) |
+| Definicje narzędzi | Pole `tools`: nazwa, opis, schemat parametrów | Wejście |
+| Tool call | Blok `tool_use` z nazwą narzędzia i argumentami | Wyjście |
+| Wynik narzędzia | Blok `tool_result` powiązany z tool callem przez `id` | Wejście |
+| Obraz, dokument PDF | Blok treści `image` lub `document` | Wejście |
+| Reasoning | Blok `thinking` | Wyjście |
+
+**Zwykły tekst:**
+
+| Element | Gdzie go widać | Kierunek |
+|---|---|---|
+| AGENTS.md / CLAUDE.md | Tekst w system prompcie lub pierwszej wiadomości | Wejście |
+| Memory (`MEMORY.md`) | Tekst obok AGENTS.md | Wejście |
+| Lista skilli | Tekst z nazwami i opisami | Wejście |
+| Lista typów subagentów | Tekst z nazwami i opisami, obok narzędzia `Agent` | Wejście |
+| System reminders, data, git status | Tekst w wiadomości, owinięty w znaczniki (np. `<system-reminder>`) | Wejście |
+| Treść skilla, raport subagenta | Tekst w wyniku narzędzia (`tool_result`) | Wejście |
+
+- **Dlatego skill i subagent potrzebują narzędzia** – lista nazw to zwykły tekst, a jedyny wbudowany sposób, żeby coś uruchomić, to tool call (sekcja 11).
+
 ### Dwie strony kontekstu
 
 **Dwie strony kontekstu to kontekst modelu i kontekst w naszej głowie – liczy się nie tylko to, co widzi agent, ale też to, co sami musimy pamiętać.**
@@ -570,6 +598,16 @@ Review the diff and list bugs only. Do not edit files.
 - **Narzędzie to mechanizm pod spodem** – model wywołuje narzędzie `Skill` albo `Agent`, a harness wczytuje skill albo uruchamia subagenta. Role i mechanizmy rozróżnia sekcja 4.
 - **Narzędzie ≠ zawsze deterministyczny kod** – w środku może być wyszukiwarka, inny model albo człowiek (np. `AskUserQuestion`).
 
+### Wywołanie narzędzi, skilli i subagentów
+
+**Model wie, co jest narzędziem, skillem albo subagentem, tylko z kontekstu – tylko narzędzie ma w API własny format (sekcja 1); skill i subagent to zwykły tekst (lista nazw i opisów) plus narzędzie, które je uruchamia** (Claude Code):
+
+| | Jak trafia do kontekstu | Jak model to wywołuje |
+|---|---|---|
+| **Narzędzie** | Schemat JSON (nazwa, opis, parametry) w osobnym polu API (`tools`) | Tool call z nazwą narzędzia, np. `Read` |
+| **Skill** | Tekst: lista nazw i opisów skilli | Tool call do narzędzia `Skill` z nazwą skilla (w Pi: `read` na `SKILL.md`) |
+| **Subagent** | Tekst: lista typów agentów z opisami | Tool call do narzędzia `Agent` z `subagent_type` i zleceniem; harness tworzy nowy wątek, a wynik odsyła jako tool result |
+
 | Ograniczenie | Rozwiązanie |
 |---|---|
 | Narzędzia i subagenty uruchamia model, gdy uzna je za potrzebne – nie ma gwarancji, że zrobi to za każdym razem (sekcja 2) | **Hooki** (sekcja 12) – logika wykonywana przez harness zawsze |
@@ -670,6 +708,7 @@ Review the diff and list bugs only. Do not edit files.
 | 1. Kontekst | Co harness wkłada do kontekstu poza wiadomością? | Narzędzia, system prompt, AGENTS.md, memory, git status, listy skilli i agentów, przypomnienia, datę |
 | 1. Kontekst | Jak sprawdzić, co widzi agent? | Zapytać go, żeby bez uruchamiania narzędzi wypisał bloki kontekstu od góry do dołu |
 | 1. Kontekst | Czy obraz to inny rodzaj danych dla agenta? | Nie – to kolejny fragment kontekstu; wystarczy nawet bez tekstu |
+| 1. Kontekst | Czym jest rzecz pierwszej klasy? | Elementem z własnym formatem w API (role, narzędzia, tool call, wynik, obraz, reasoning); AGENTS.md, skills, memory i przypomnienia to zwykły tekst |
 | 2. Kontekst - Ograniczenia | Czy instrukcja w kontekście zostanie wykonana? | Nie ma gwarancji – model może ją pominąć albo z czasem zignorować (instruction drift) |
 | 2. Kontekst - Ograniczenia | Czy instruction drift to to samo co instruction following? | Nie – drift to szczególny przypadek: model najpierw słucha, a z czasem, przy rosnącym kontekście, wraca do domyślnego zachowania |
 | 2. Kontekst - Ograniczenia | Czym jest silent context loss? | Harness po cichu przycina lub kompresuje kontekst, więc model nie widzi tego, co zakładamy |
