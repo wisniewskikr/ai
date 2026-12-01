@@ -7,7 +7,7 @@
 - [2. Diagnoza systemu wiedzy](#2-diagnoza-systemu-wiedzy)
 - [3. Warstwy naprawy systemu wiedzy](#3-warstwy-naprawy-systemu-wiedzy)
 - [4. Baza wiedzy](#4-baza-wiedzy)
-- [5. Formaty](#5-formaty)
+- [5. Formaty bazy wiedzy](#5-formaty-bazy-wiedzy)
 - [6. Docieranie do wiedzy](#6-docieranie-do-wiedzy)
 - [7. Docieranie do wiedzy (Wyszukiwanie) - Grep](#7-docieranie-do-wiedzy-wyszukiwanie---grep)
 - [8. Docieranie do wiedzy (Wyszukiwanie) - Semantic search](#8-docieranie-do-wiedzy-wyszukiwanie---semantic-search)
@@ -17,8 +17,8 @@
 - [12. Docieranie do wiedzy (Kontekst) - Kontekst projektowy](#12-docieranie-do-wiedzy-kontekst---kontekst-projektowy)
 - [13. Docieranie do wiedzy (Kontekst) - Metadane](#13-docieranie-do-wiedzy-kontekst---metadane)
 - [14. Docieranie do wiedzy (Kontekst) - Tablica zadań](#14-docieranie-do-wiedzy-kontekst---tablica-zadań)
-- [15. Struktura](#15-struktura)
-- [16. Utrzymanie](#16-utrzymanie)
+- [15. Struktura bazy wiedzy](#15-struktura-bazy-wiedzy)
+- [16. Utrzymanie bazy wiedzy](#16-utrzymanie-bazy-wiedzy)
 - [17. Osobista baza wiedzy](#17-osobista-baza-wiedzy)
 - [18. Wnioski](#18-wnioski)
 - [19. Pytania](#19-pytania)
@@ -36,13 +36,13 @@
 - **1. System wiedzy → 2. Diagnoza systemu wiedzy** – celem są ścieżki do wiedzy, a nie wiedza „w głowie” agenta, więc najpierw sprawdzamy, gdzie agent się gubi.
 - **2. Diagnoza systemu wiedzy → 3. Warstwy naprawy systemu wiedzy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
 - **3. Warstwy naprawy systemu wiedzy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
-- **4. Baza wiedzy → 5. Formaty** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
-- **5. Formaty → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
+- **4. Baza wiedzy → 5. Formaty bazy wiedzy** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
+- **5. Formaty bazy wiedzy → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
 - **6. Docieranie do wiedzy → 7–10. Docieranie do wiedzy (Wyszukiwanie)** – najpierw narzędzia, którymi agent szuka: metody dopasowania od grepa po wyszukiwanie hybrydowe (sekcje 7–9), z których każda łata słabość poprzedniej, a potem decision models (sekcja 10), które obniżają koszt eksploracji, bo zawężają, gdzie szukać.
 - **10. Docieranie do wiedzy (Wyszukiwanie) - Decision models → 11–14. Docieranie do wiedzy (Kontekst)** – wyszukiwanie, nawet zawężone przez decision model, znajdzie tylko to, czego agent szuka; szerszy obraz (system, projekt, wiarygodność notatek, plany) musi dostać z kontekstu.
-- **14. Docieranie do wiedzy (Kontekst) - Tablica zadań → 15. Struktura** – mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość: robi to agent, bo to on będzie nią zarządzał.
-- **15. Struktura → 16. Utrzymanie** – struktura z czasem się psuje, a agent działa tylko na nasze polecenie, więc utrzymanie trzeba zautomatyzować.
-- **16. Utrzymanie → 17. Osobista baza wiedzy** – znamy wszystkie elementy, więc składamy je w jedną bazę wiedzy na przykładzie „drugiego mózgu”.
+- **14. Docieranie do wiedzy (Kontekst) - Tablica zadań → 15. Struktura bazy wiedzy** – mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość: robi to agent, bo to on będzie nią zarządzał.
+- **15. Struktura bazy wiedzy → 16. Utrzymanie bazy wiedzy** – struktura z czasem się psuje, a agent działa tylko na nasze polecenie, więc utrzymanie trzeba zautomatyzować.
+- **16. Utrzymanie bazy wiedzy → 17. Osobista baza wiedzy** – znamy wszystkie elementy, więc składamy je w jedną bazę wiedzy na przykładzie „drugiego mózgu”.
 
 ---
 
@@ -189,11 +189,11 @@ raw/ (źródła) ──► LLM ──► wiki/ (artykuły, podsumowania, indeksy
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Markdown nie ma interaktywności, a HTML trudno czytać w źródle | **Formaty** (sekcja 5) – mdx, svx, artefakty i skills |
+| Markdown nie ma interaktywności, a HTML trudno czytać w źródle | **Formaty bazy wiedzy** (sekcja 5) – mdx, svx, artefakty i skills |
 
 ---
 
-## 5. Formaty
+## 5. Formaty bazy wiedzy
 
 **Formaty bazy wiedzy to rodzaje plików, w których agent zapisuje wiedzę – tekst jest bazą, a komponenty, artefakty i skills dodają interaktywność i spójność bez utraty czytelności.**
 
@@ -454,11 +454,11 @@ tasks/
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość | **Struktura** (sekcja 15) – projektuje ją agent |
+| Mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość | **Struktura bazy wiedzy** (sekcja 15) – projektuje ją agent |
 
 ---
 
-## 15. Struktura
+## 15. Struktura bazy wiedzy
 
 **Struktura bazy wiedzy to układ folderów, kategorii, tagów, szablonów i powiązań – projektuje ją agent, bo to on będzie nią zarządzał, a my kształtujemy środowisko i mówimy, co znaczy „wystarczająco dobrze”.**
 
@@ -492,11 +492,11 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Baza rośnie i się psuje, a agent działa tylko na nasze polecenie (reaktywnie) | **Utrzymanie** (sekcja 16) – agenci działają proaktywnie |
+| Baza rośnie i się psuje, a agent działa tylko na nasze polecenie (reaktywnie) | **Utrzymanie bazy wiedzy** (sekcja 16) – agenci działają proaktywnie |
 
 ---
 
-## 16. Utrzymanie
+## 16. Utrzymanie bazy wiedzy
 
 **Utrzymanie bazy wiedzy (self-management) to praca agentów, które same przyjmują, porządkują i aktualizują wiedzę – zamiast czekać na nasze polecenia, działają proaktywnie.**
 
@@ -536,6 +536,10 @@ Jakie są znane, opiniotwórcze techniki budowania i utrzymywania bazy wiedzy?
 | **Issues** | Nie kopia, tylko wnioski, które poszerzają kontekst projektu (sekcja 12) |
 | **Oznaczone e-maile i wiadomości** | Tylko oznaczone (np. etykietą) – jako dokumenty |
 | **Read later** | Nowe zakładki i zaznaczenia – połączone z istniejącą wiedzą |
+
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Znamy wszystkie elementy osobno, ale nie widzieliśmy ich razem w jednej bazie | **Osobista baza wiedzy** (sekcja 17) – wszystkie elementy w praktyce |
 
 ---
 
@@ -588,12 +592,12 @@ knowledge/    czego się nauczyliśmy
 | 3. Warstwy naprawy systemu wiedzy | **Nie pisz mapy kodu** – agent znajdzie pliki sam; proza ma go tylko **odsuwać od groźnych miejsc**. |
 | 4. Baza wiedzy | Bazę wiedzy budujemy **dla agentów** z **plików tekstowych**; narzędzia dla ludzi to tylko **mosty**. |
 | 4. Baza wiedzy | LLM nie tylko **buduje** bazę, ale przede wszystkim ją **utrzymuje**. |
-| 5. Formaty | **mdx/svx**, **artefakty** i **skills** łączą czytelność pliku z **interaktywnością** i **spójnością**. |
+| 5. Formaty bazy wiedzy | **mdx/svx**, **artefakty** i **skills** łączą czytelność pliku z **interaktywnością** i **spójnością**. |
 | 6. Docieranie do wiedzy | Agent łatwo zatrzymuje się na notatce, która **wygląda na kompletną** – brakujący kontekst prowadzi do **halucynacji**. |
 | 7–10. Docieranie do wiedzy (Wyszukiwanie) | **Grep** dla tekstu i kodu, **semantic search** dla znaczenia, **hybrid** dla najlepszych wyników, a **decision models** zawężają, **gdzie szukać** – i pamiętaj: **podobne ≠ trafne**. |
 | 11–14. Docieranie do wiedzy (Kontekst) | **Kontekst globalny, projektowy, metadane i tablica zadań** mówią agentowi to, czego **nie wie, że powinien szukać**. |
-| 15. Struktura | Strukturę projektuje **agent**, a my dajemy mu **cel** i definicję **„wystarczająco dobrze”**. |
-| 16. Utrzymanie | **Inbox, harmonogramy i zdarzenia** zmieniają bazę z **reaktywnej** w **proaktywną**. |
+| 15. Struktura bazy wiedzy | Strukturę projektuje **agent**, a my dajemy mu **cel** i definicję **„wystarczająco dobrze”**. |
+| 16. Utrzymanie bazy wiedzy | **Inbox, harmonogramy i zdarzenia** zmieniają bazę z **reaktywnej** w **proaktywną**. |
 | 17. Osobista baza wiedzy | **Dostępność, źródło prawdy, samorozwój, prostota** – ocena w **notatkach**, mechanika w **skryptach**. |
 | Całość | Nie budujemy bazy wiedzy – **kształtujemy środowisko**, w którym agenci ją **budują, przeszukują i utrzymują**. |
 
@@ -619,8 +623,8 @@ knowledge/    czego się nauczyliśmy
 | 4. Baza wiedzy | Czym są mosty w bazie wiedzy? | Integracjami z narzędziami dla ludzi (Notion, Drive), które nie są rdzeniem systemu |
 | 4. Baza wiedzy | Kto powinien pisać bazę wiedzy? | LLM – człowiek głównie czyta |
 | 4. Baza wiedzy | Czy mała baza potrzebuje wyszukiwarki? | Zwykle nie – wystarczą indeksy i podsumowania pisane przez LLM |
-| 5. Formaty | Czym są mdx i svx? | Markdown z komponentami – czytelne źródło i interaktywny wynik |
-| 5. Formaty | Po co artefakty i skills w bazie wiedzy? | Prowadzą model do spójnych wyników, nie ograniczając go |
+| 5. Formaty bazy wiedzy | Czym są mdx i svx? | Markdown z komponentami – czytelne źródło i interaktywny wynik |
+| 5. Formaty bazy wiedzy | Po co artefakty i skills w bazie wiedzy? | Prowadzą model do spójnych wyników, nie ograniczając go |
 | 6. Docieranie do wiedzy | Dlaczego agent daje złą odpowiedź mimo dobrej bazy? | Zatrzymuje się na notatce, która wygląda na kompletną, i nie dociera do brakującego kontekstu |
 | 6. Docieranie do wiedzy | Jakie są dwie grupy sposobów docierania do wiedzy? | Wyszukiwanie (jak agent szuka) i kontekst (szerszy obraz przed szukaniem) |
 | 7. Docieranie do wiedzy (Wyszukiwanie) - Grep | Kiedy grep wystarcza? | Przy plikach tekstowych i kodzie; zawodzi przy obrazach i PDF |
@@ -635,11 +639,11 @@ knowledge/    czego się nauczyliśmy
 | 12. Docieranie do wiedzy (Kontekst) - Kontekst projektowy | Co zawiera kontekst projektowy? | Wizję, mapę funkcji, styleguide i aspekty biznesowe projektu |
 | 13. Docieranie do wiedzy (Kontekst) - Metadane | Po co metadane w notatkach? | Mówią agentowi, skąd jest notatka, ile jej ufać i czy jest aktualna |
 | 14. Docieranie do wiedzy (Kontekst) - Tablica zadań | Po co agentowi tablica zadań? | Widzi funkcje wdrożone, aktywne, planowane i zarchiwizowane, więc podejmuje lepsze decyzje |
-| 15. Struktura | Kto powinien zaprojektować strukturę bazy wiedzy? | Agent, bo to on będzie nią zarządzał; my dajemy cel i kryteria |
-| 15. Struktura | Jak działa knowledge skill? | Cel → kontekst → struktura → szablony → instrukcje → test, w pętli aż model uzna bazę za gotową |
-| 15. Struktura | Czego potrzebuje agent w pętli feedbacku bez ścisłej weryfikacji? | Jasnej definicji „wystarczająco dobrze” |
-| 16. Utrzymanie | Czym jest single entry point? | Jednym miejscem (inbox), przez które wchodzi każda nowa informacja, a agent ją porządkuje |
-| 16. Utrzymanie | Jak zrobić bazę wiedzy proaktywną? | Harmonogramy (sprzątanie, scalanie) i zdarzenia (webhooki, demony) uruchamiające agentów |
-| 16. Utrzymanie | Czy kopiować issues i zgłoszenia do bazy wiedzy? | Nie – zapisujemy tylko wnioski i ogólny stan produktu |
+| 15. Struktura bazy wiedzy | Kto powinien zaprojektować strukturę bazy wiedzy? | Agent, bo to on będzie nią zarządzał; my dajemy cel i kryteria |
+| 15. Struktura bazy wiedzy | Jak działa knowledge skill? | Cel → kontekst → struktura → szablony → instrukcje → test, w pętli aż model uzna bazę za gotową |
+| 15. Struktura bazy wiedzy | Czego potrzebuje agent w pętli feedbacku bez ścisłej weryfikacji? | Jasnej definicji „wystarczająco dobrze” |
+| 16. Utrzymanie bazy wiedzy | Czym jest single entry point? | Jednym miejscem (inbox), przez które wchodzi każda nowa informacja, a agent ją porządkuje |
+| 16. Utrzymanie bazy wiedzy | Jak zrobić bazę wiedzy proaktywną? | Harmonogramy (sprzątanie, scalanie) i zdarzenia (webhooki, demony) uruchamiające agentów |
+| 16. Utrzymanie bazy wiedzy | Czy kopiować issues i zgłoszenia do bazy wiedzy? | Nie – zapisujemy tylko wnioski i ogólny stan produktu |
 | 17. Osobista baza wiedzy | Jakie zasady ma osobista baza wiedzy? | Dostępność, źródło prawdy, samorozwój, prostota |
 | 17. Osobista baza wiedzy | Co trafia do notatek, a co do skryptów skilla? | Do notatek ocena i zasady, do skryptów mechanika (linki, ID, zapytania) |
