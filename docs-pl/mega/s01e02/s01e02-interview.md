@@ -96,7 +96,7 @@ Kolejność bloków w Claude Code (uproszczona):
 
 **Rzecz pierwszej klasy to element, który ma w API własny, wbudowany format i z którym model uczył się pracować w treningu – wszystko inne to zwykły tekst w wiadomościach, który działa tylko dlatego, że model umie czytać instrukcje.**
 
-**Rzeczy pierwszej klasy** (API Anthropic):
+**Rzeczy pierwszej klasy** (*first-class citizens*; API Anthropic):
 
 | Element | Przykład | Kierunek |
 |---|---|---|
