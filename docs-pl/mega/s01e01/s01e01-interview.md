@@ -214,6 +214,24 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 └─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
 ```
 
+**Elementy harnessu na wyjściu:**
+
+| Element | Twórca | Dokąd trafia z harnessu |
+|---|---|---|
+| Odpowiedź tekstowa | Model (blok `text`) | UI – wiadomość w czacie; historia wątku |
+| Reasoning | Model (blok `thinking`) | UI – pokazany, streszczony albo ukryty; historia wątku |
+| Skills | Model (tool call do narzędzia `Skill`) albo użytkownik (slash command) | Treść `SKILL.md` wraca na wejście jako `tool_result` |
+| Memory | Model (tool call, np. `Write`) | Pliki – nowe wspomnienie i wpis w indeksie (`MEMORY.md`) na kolejne wątki |
+| Narzędzia | Model wybiera (blok `tool_use`), harness wykonuje | Wynik wraca na wejście jako `tool_result` (sekcja 2); efekt – pliki, system, usługi (MCP) |
+| Subagenty | Model (tool call do narzędzia `Agent`) | Nowy wątek z własnym kontekstem; raport wraca na wejście jako `tool_result` |
+| Workery | Model (tool call) albo zdarzenie (harmonogram, webhook) | Osobny proces; powiadomienie o końcu pracy wraca na wejście |
+| Hooki | Harness – przy zdarzeniu (np. po tool callu, koniec pracy) | Komenda w systemie; jej wynik może wrócić do kontekstu albo zablokować tool call |
+| Konfiguracja | Harness (uprawnienia z ustawień) | UI – prośba o zgodę przed tool callem; agent może też zmienić ustawienia narzędziem |
+| Historia wątku | Harness | Pliki sesji na dysku – podstawa kolejnego requestu i wznowienia wątku |
+
+- AGENTS.md i baza wiedzy nie mają własnej drogi na wyjściu – agent zmienia je narzędziem, jak każdy plik.
+- Większość elementów nie trafia do Ciebie, tylko wraca na wejście – to pętla agenta (sekcja 19).
+
 **Elementy JSON na wyjściu:**
 
 | Element | Pole w JSON-ie (API Anthropic) | Co robi z nim harness |
