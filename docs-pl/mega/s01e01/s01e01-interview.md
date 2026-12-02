@@ -85,19 +85,6 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 └─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
 ```
 
-| Element | Gdzie | Co robi |
-|---|---|---|
-| **UI** | Harness (terminal, IDE, okno czatu) | Przyjmuje wiadomość, pokazuje odpowiedź, tool calle, reasoning |
-| **Harness** | Zwykle u Ciebie | Składa JSON, wykonuje narzędzia, prowadzi pętlę (sekcja 6) |
-| **Serwer API** | U dostawcy | Zamienia JSON na ChatML (sekcja 2); w odpowiedzi wyłapuje `<tool_call>`, `<think>` i oddaje je jako JSON |
-| **Tokenizer** | U dostawcy | Tekst → ID tokenów (encode) i z powrotem (decode, sekcja 3) |
-| **Model** | U dostawcy | Widzi tylko ID tokenów |
-
-- **UI to tylko „okno” harnessu** – ten sam harness bywa w kilku UI (Claude Code: terminal, IDE, desktop).
-- **Komunikacja bezpośrednia** (np. llama.cpp) – nie ma harnessu ani serwera API; ChatML piszesz sam (sekcja 2).
-
-> Restauracja: UI to kelner, harness to kuchnia, serwer API pakuje danie, a tokenizer kroi je na kęsy, które model „połyka”.
-
 ---
 
 ## 2. Model - Wejście
