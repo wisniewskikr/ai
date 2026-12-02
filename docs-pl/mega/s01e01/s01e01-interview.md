@@ -56,17 +56,6 @@ Z LLM powiązane są elementy:
 4. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 5.
 5. **Obudowa** – harness – sekcja 6.
 
-### Dostawcy
-
-| Dostawca | Mocna strona |
-|---|---|
-| OpenAI | Prawie pełna multimodalność (ChatGPT, Codex) |
-| Anthropic | Generowanie tekstu, rozumienie obrazów (Claude, Claude Code) |
-| Google DeepMind | Multimodalność, w tym wideo (Gemini) |
-| xAI | Cel: pełna multimodalność (Grok) |
-| Open-source | Modele do uruchomienia u siebie: Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) |
-| OpenRouter | Dostęp do modeli wszystkich labów i open-source |
-
 ### Przepływ danych modelu
 
 **Twoja wiadomość przechodzi przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy), zanim dotrze do modelu – a odpowiedź wraca tą samą drogą.**
@@ -84,6 +73,37 @@ Response:
 Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
 └─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
 ```
+
+### Dostawcy UI
+
+| UI | Przykłady | Harness pod spodem |
+|---|---|---|
+| Czat w przeglądarce | ChatGPT, claude.ai, Gemini | Własny, po stronie dostawcy |
+| Terminal | Claude Code, Codex, Pi, OpenCode | Własny, w paczce z UI |
+| Rozszerzenie IDE | Claude Code i Codex w VS Code | Własny, w paczce z UI |
+| Edytor (IDE) | Cursor | Własny, w paczce z UI |
+| UI nad cudzymi harnessami | T3 Code | Codex, Claude Code |
+
+### Dostawcy harnessu
+
+| Harness | Dostawca | Modele |
+|---|---|---|
+| Claude Code | Anthropic | Claude |
+| Codex | OpenAI | GPT |
+| Gemini CLI | Google | Gemini |
+| Cursor | Anysphere | Wielu dostawców |
+| OpenCode, Pi | Open-source | Wielu dostawców |
+
+### Dostawcy modeli
+
+| Dostawca | Mocna strona |
+|---|---|
+| OpenAI | Prawie pełna multimodalność (ChatGPT, Codex) |
+| Anthropic | Generowanie tekstu, rozumienie obrazów (Claude, Claude Code) |
+| Google DeepMind | Multimodalność, w tym wideo (Gemini) |
+| xAI | Cel: pełna multimodalność (Grok) |
+| Open-source | Modele do uruchomienia u siebie: Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) |
+| OpenRouter | Dostęp do modeli wszystkich labów i open-source |
 
 ---
 
@@ -321,7 +341,7 @@ User ↔ Harness ↔ Serwer API ↔ Model
 
 - Model nie widzi żadnego serwera – widzi tylko tekst w kontekście.
 
-- Wybierz harness, który działa z modelami wielu dostawców (np. Pi, OpenCode, T3 Code) – wtedy łatwo zmienisz model na lepszy.
+- Wybierz harness, który działa z modelami wielu dostawców (np. Pi, OpenCode) – wtedy łatwo zmienisz model na lepszy.
 
 > Bez harnessa **Ty jesteś harnessem**.
 
