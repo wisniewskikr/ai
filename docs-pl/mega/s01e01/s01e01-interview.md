@@ -148,6 +148,24 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 | Obraz, dokument PDF | Blok `image` lub `document` w wiadomości `user` | Użytkownik (UI) albo narzędzie |
 
 - AGENTS.md, skills i memory nie mają własnego pola – harness wkłada je jako zwykły tekst do `system` albo do wiadomości `user`.
+- **Pole** – klucz requestu (`system`, `tools`, `messages`); **blok** – element `content` wiadomości (`text`, `image`, `tool_result`).
+
+```json
+{
+  "system": "...",                ← pole
+  "tools": [...],                 ← pole
+  "messages": [                   ← pole
+    {
+      "role": "user",
+      "content": [                ← lista bloków tej wiadomości
+        { "type": "text", "text": "Co jest na obrazku?" },     ← blok
+        { "type": "image", "source": {...} },                  ← blok
+        { "type": "tool_result", "tool_use_id": "...", ... }   ← blok
+      ]
+    }
+  ]
+}
+```
 
 ---
 
