@@ -67,7 +67,7 @@ Z LLM powiązane są elementy:
 | Open-source | Modele do uruchomienia u siebie: Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) |
 | OpenRouter | Dostęp do modeli wszystkich labów i open-source |
 
-### Przepływ: od wiadomości do modelu i z powrotem
+### Przepływ danych modelu
 
 **Twoja wiadomość przechodzi przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy), zanim dotrze do modelu – a odpowiedź wraca tą samą drogą.**
 
