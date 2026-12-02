@@ -119,6 +119,18 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 | Hooki | Użytkownik | Pliki – ustawienia harnessu (np. `.claude/settings.json`) |
 | Konfiguracja | Harness (ustawienia domyślne) i użytkownik (własne ustawienia) | Pliki (np. `settings.json`); część także przez UI (np. `/model`) |
 
+**Elementy JSON na wejściu:**
+
+| Element | Pole w JSON-ie (API Anthropic) | Skąd pochodzi |
+|---|---|---|
+| Role wiadomości | `system` – osobne pole requestu; `user` – rola w tablicy `messages` | Harness |
+| Wiadomość użytkownika | Wiadomość w roli `user` z blokiem `text` | Użytkownik (UI) |
+| Definicje narzędzi | Pole `tools`: nazwa, opis, schemat parametrów | Harness (wbudowane, MCP) |
+| Wynik narzędzia | Blok `tool_result` w wiadomości `user`, powiązany z tool callem przez `tool_use_id` | Harness (wykonane narzędzie) |
+| Obraz, dokument PDF | Blok `image` lub `document` w wiadomości `user` | Użytkownik (UI) albo narzędzie |
+
+- AGENTS.md, skills i memory nie mają własnego pola – harness wkłada je jako zwykły tekst do `system` albo do wiadomości `user`.
+
 ---
 
 ## 3. Przepływ danych modelu - Wyjście
@@ -131,6 +143,16 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
 └─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
 ```
+
+**Elementy JSON na wyjściu:**
+
+| Element | Pole w JSON-ie (API Anthropic) | Co robi z nim harness |
+|---|---|---|
+| Rola wiadomości | `assistant` – odpowiedź modelu | Dopisuje odpowiedź do historii |
+| Tool call | Blok `tool_use` – nazwa narzędzia, argumenty i `id` | Wykonuje narzędzie i odsyła wynik jako `tool_result` (sekcja 2) |
+| Reasoning | Blok `thinking` | Pokazuje lub ukrywa w UI; odsyła w historii w pętli narzędzi |
+
+- Elementy wyjścia w kolejnym requeście wracają na wejście jako historia (wiadomość `assistant`) – API jest bezstanowe (sekcja 6).
 
 ---
 
