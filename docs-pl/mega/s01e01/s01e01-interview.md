@@ -96,14 +96,14 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 
 ### Dostawcy modeli
 
-| Dostawca | Mocna strona |
-|---|---|
-| OpenAI | Prawie pełna multimodalność (ChatGPT, Codex) |
-| Anthropic | Generowanie tekstu, rozumienie obrazów (Claude, Claude Code) |
-| Google DeepMind | Multimodalność, w tym wideo (Gemini) |
-| xAI | Cel: pełna multimodalność (Grok) |
-| Open-source | Modele do uruchomienia u siebie: Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) |
-| OpenRouter | Dostęp do modeli wszystkich labów i open-source |
+| Dostawca | Modele | Mocna strona |
+|---|---|---|
+| OpenAI | GPT | Prawie pełna multimodalność |
+| Anthropic | Claude | Generowanie tekstu, rozumienie obrazów |
+| Google DeepMind | Gemini | Multimodalność, w tym wideo |
+| xAI | Grok | Cel: pełna multimodalność |
+| Open-source | Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) | Do uruchomienia u siebie |
+| OpenRouter | Wszystkich labów i open-source | Jeden dostęp do wielu modeli |
 
 ---
 
