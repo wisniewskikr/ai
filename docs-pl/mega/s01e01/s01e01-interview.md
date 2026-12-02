@@ -67,6 +67,37 @@ Z LLM powiązane są elementy:
 | Open-source | Modele do uruchomienia u siebie: Qwen (Alibaba), DeepSeek, Llama (Meta), Mistral, gpt-oss (OpenAI) |
 | OpenRouter | Dostęp do modeli wszystkich labów i open-source |
 
+### Przepływ: od wiadomości do modelu i z powrotem
+
+**Twoja wiadomość przechodzi przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy), zanim dotrze do modelu – a odpowiedź wraca tą samą drogą.**
+
+Request:
+
+```
+Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
+       └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
+```
+
+Response:
+
+```
+Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
+└─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
+```
+
+| Element | Gdzie | Co robi |
+|---|---|---|
+| **UI** | Harness (terminal, IDE, okno czatu) | Przyjmuje wiadomość, pokazuje odpowiedź, tool calle, reasoning |
+| **Harness** | Zwykle u Ciebie | Składa JSON, wykonuje narzędzia, prowadzi pętlę (sekcja 6) |
+| **Serwer API** | U dostawcy | Zamienia JSON na ChatML (sekcja 2); w odpowiedzi wyłapuje `<tool_call>`, `<think>` i oddaje je jako JSON |
+| **Tokenizer** | U dostawcy | Tekst → ID tokenów (encode) i z powrotem (decode, sekcja 3) |
+| **Model** | U dostawcy | Widzi tylko ID tokenów |
+
+- **UI to tylko „okno” harnessu** – ten sam harness bywa w kilku UI (Claude Code: terminal, IDE, desktop).
+- **Komunikacja bezpośrednia** (np. llama.cpp) – nie ma harnessu ani serwera API; ChatML piszesz sam (sekcja 2).
+
+> Restauracja: UI to kelner, harness to kuchnia, serwer API pakuje danie, a tokenizer kroi je na kęsy, które model „połyka”.
+
 ---
 
 ## 2. Model - Wejście
@@ -165,6 +196,23 @@ Write a JavaScript function that checks if a number is even.<|im_end|>
 ```
 
 > **Kluczowy trik:** na końcu dopisuje się na sztywno `<|im_start|>assistant` – dzięki temu autocomplete „wie”, że teraz pisze odpowiedź asystenta.
+
+**Element JSON-a → tekst w ChatML** (format Qwen):
+
+| Element JSON-a (API) | Co widzi model | Kierunek |
+|---|---|---|
+| Role (`system`, `user`, `assistant`) | `<\|im_start\|>rola` … `<\|im_end\|>` | Wejście / wyjście |
+| Definicje narzędzi (`tools`) | Blok `<tools>…</tools>` w system prompcie | Wejście |
+| Tool call | `<tool_call>…</tool_call>` – serwer wyłapuje go i oddaje jako JSON | Wyjście |
+| Wynik narzędzia | `<tool_response>…</tool_response>` w turze `user` | Wejście |
+| Obraz | `<\|vision_start\|>` + tokeny obrazu + `<\|vision_end\|>` | Wejście |
+| Reasoning | `<think>…</think>` | Wyjście |
+| Zwykły tekst (np. `CLAUDE.md`) | Bez znacznika – po prostu treść wiadomości | Wejście |
+
+- **Wyuczony znacznik ≠ zawsze token specjalny** – w Qwen `<|im_start|>`, `<tool_call>`, `<think>` to tokeny specjalne, a `<tools>` to zwykły tekst wstawiany przez szablon. Model zna obie struktury z treningu.
+- Każdy dostawca ma własne znaczniki; format Claude'a nie jest publiczny.
+
+> Jak przegródki w pudełku na lunch: każdy element ma swoją przegródkę, a zwykły tekst leży luzem w środku wiadomości.
 
 ---
 

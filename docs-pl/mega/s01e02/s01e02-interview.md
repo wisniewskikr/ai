@@ -96,6 +96,8 @@ Kolejność bloków w Claude Code (uproszczona):
 
 **Rzecz pierwszej klasy to element, który ma w API własny, wbudowany format i z którym model uczył się pracować w treningu – wszystko inne to zwykły tekst w wiadomościach, który działa tylko dlatego, że model umie czytać instrukcje.**
 
+- **Związek z formatem treningowym** – rzecz pierwszej klasy ma w formacie treningowym własny, wyuczony znacznik (np. `<tool_call>`, `<think>` w ChatML – S01E01, sekcja 2, „ChatML”); zwykły tekst leży w treści wiadomości bez znacznika.
+
 **Rzeczy pierwszej klasy** (*first-class citizens*; API Anthropic):
 
 | Element | Przykład | Kierunek |
