@@ -104,7 +104,7 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
        └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
 ```
 
-**Elementy harnessu:**
+**Elementy harnessu na wejściu:**
 
 | Element | Twórca | Jak trafia do harnessu |
 |---|---|---|
