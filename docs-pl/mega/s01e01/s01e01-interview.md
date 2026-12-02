@@ -189,6 +189,20 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 | Reasoning | Blok `thinking` | Pokazuje lub ukrywa w UI; odsyła w historii w pętli narzędzi |
 
 - Elementy wyjścia w kolejnym requeście wracają na wejście jako historia (wiadomość `assistant`) – API jest bezstanowe (sekcja 6).
+- **Pole** – klucz odpowiedzi (`role`, `content`, `stop_reason`, `usage`); **blok** – element `content` odpowiedzi (`thinking`, `text`, `tool_use`).
+
+```json
+{
+  "role": "assistant",            ← pole
+  "content": [                    ← pole – lista bloków odpowiedzi
+    { "type": "thinking", "thinking": "Muszę sprawdzić pliki..." },              ← blok
+    { "type": "text", "text": "Sprawdzę pliki w projekcie." },                    ← blok
+    { "type": "tool_use", "id": "toolu_01", "name": "bash", "input": { "command": "ls" } }  ← blok
+  ],
+  "stop_reason": "tool_use",      ← pole – dlaczego model skończył
+  "usage": { "input_tokens": 1200, "output_tokens": 80 }   ← pole – zużyte tokeny
+}
+```
 
 ---
 
