@@ -104,6 +104,21 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
        └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
 ```
 
+**Elementy harnessu:**
+
+| Element | Twórca | Jak trafia do harnessu |
+|---|---|---|
+| Wiadomość użytkownika | Użytkownik | UI – pole czatu, załączony obraz lub plik |
+| AGENTS.md | Użytkownik | Pliki – harness czyta je z dysku na starcie wątku |
+| Skills | Użytkownik | Pliki – harness czyta foldery skilli (np. `.claude/skills`) |
+| Memory | Harness – agent zapisuje sam (także na prośbę użytkownika) | Pliki – agent zapisuje je narzędziem, harness czyta indeks na starcie |
+| Baza wiedzy | Użytkownik | Pliki – agent czyta je narzędziem, gdy ich potrzebuje |
+| Narzędzia | Harness (wbudowane) i użytkownik (MCP, CLI) | Wbudowane w harness; MCP – serwer z konfiguracji podaje schematy; CLI – programy w systemie, przez `bash` |
+| Subagenty | Harness (wbudowane typy) i użytkownik (własne pliki) | Wbudowane w harness; pliki z definicjami (np. `.claude/agents`) |
+| Workery | Harness | Wbudowane w harness – uruchamia je narzędzie albo zdarzenie (harmonogram, webhook) |
+| Hooki | Użytkownik | Pliki – ustawienia harnessu (np. `.claude/settings.json`) |
+| Konfiguracja | Harness (ustawienia domyślne) i użytkownik (własne ustawienia) | Pliki (np. `settings.json`); część także przez UI (np. `/model`) |
+
 ---
 
 ## 3. Przepływ danych modelu - Wyjście
