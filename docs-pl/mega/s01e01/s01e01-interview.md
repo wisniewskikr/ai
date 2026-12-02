@@ -167,6 +167,40 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 }
 ```
 
+**Elementy ChatML na wejściu:**
+
+| Element | Znacznik w ChatML (format Qwen) | Z jakiego elementu JSON-a |
+|---|---|---|
+| Role wiadomości | `<\|im_start\|>rola` … `<\|im_end\|>` – jedna tura na wiadomość | Pole `system`, role w `messages` |
+| Wiadomość użytkownika | Zwykły tekst w turze `user`, bez znacznika | Blok `text` |
+| Definicje narzędzi | `<tools>…</tools>` w turze `system` | Pole `tools` |
+| Wynik narzędzia | `<tool_response>…</tool_response>` w turze `user` | Blok `tool_result` |
+| Obraz | `<\|vision_start\|>` + tokeny obrazu + `<\|vision_end\|>` w turze `user` | Blok `image` |
+| Początek odpowiedzi | `<\|im_start\|>assistant` dopisany na końcu | Brak – dopisuje go serwer API |
+
+- Tekst ChatML składa serwer API z JSON-a według szablonu czatu modelu (format treningowy, sekcja 4); AGENTS.md, skills i memory nadal są zwykłym tekstem w turze `system` lub `user`.
+- **Tura** – wiadomość jednej roli między `<|im_start|>` a `<|im_end|>`; **znacznik** – wyuczona struktura w treści tury (`<tools>`, `<tool_response>`, `<|vision_start|>`).
+
+```
+<|im_start|>system                              ← tura (pole `system`)
+You are a helpful assistant.
+<tools>                                         ← znacznik (pole `tools`)
+{"name": "bash", "description": "...", "parameters": {...}}
+</tools><|im_end|>
+<|im_start|>user                                ← tura (wiadomość `user`)
+<|vision_start|>...<|vision_end|>               ← znacznik (blok `image`)
+Co jest na obrazku?<|im_end|>                   ← zwykły tekst (blok `text`)
+<|im_start|>assistant                           ← tura z historii (sekcja 3)
+<tool_call>
+{"name": "bash", "arguments": {"command": "ls"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>                                 ← znacznik (blok `tool_result`)
+cart.js
+</tool_response><|im_end|>
+<|im_start|>assistant                           ← dopisane na sztywno – start odpowiedzi
+```
+
 ---
 
 ## 3. Przepływ danych modelu - Wyjście
@@ -202,6 +236,31 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
   "stop_reason": "tool_use",      ← pole – dlaczego model skończył
   "usage": { "input_tokens": 1200, "output_tokens": 80 }   ← pole – zużyte tokeny
 }
+```
+
+**Elementy ChatML na wyjściu:**
+
+| Element | Znacznik w ChatML (format Qwen) | Na jaki element JSON-a zamienia go serwer API |
+|---|---|---|
+| Rola wiadomości | Brak – `<\|im_start\|>assistant` jest już na wejściu, model tylko pisze dalej | Pole `role: "assistant"` |
+| Reasoning | `<think>…</think>` | Blok `thinking` |
+| Tekst odpowiedzi | Zwykły tekst, bez znacznika | Blok `text` |
+| Tool call | `<tool_call>…</tool_call>` z nazwą i argumentami | Blok `tool_use` (serwer dodaje `id`) |
+| Koniec tury | `<\|im_end\|>` – model sam kończy generowanie | Pole `stop_reason` (`tool_use`, gdy był tool call; inaczej `end_turn`) |
+
+- Model generuje jeden ciągły tekst – serwer API wyłapuje w nim znaczniki i dzieli go na bloki JSON-a.
+- `id` tool calla i `usage` nie pochodzą od modelu – dodaje je serwer API.
+
+```
+<|im_start|>assistant                           ← dopisane na wejściu – model tylko kontynuuje
+<think>
+Muszę sprawdzić pliki...
+</think>                                        ← znacznik → blok `thinking`
+Sprawdzę pliki w projekcie.                     ← zwykły tekst → blok `text`
+<tool_call>
+{"name": "bash", "arguments": {"command": "ls"}}
+</tool_call>                                    ← znacznik → blok `tool_use`
+<|im_end|>                                      ← koniec tury → `stop_reason: "tool_use"`
 ```
 
 ---
