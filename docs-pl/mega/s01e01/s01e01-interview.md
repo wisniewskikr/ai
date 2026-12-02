@@ -60,6 +60,24 @@ Z LLM powiązane są elementy:
 5. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 7.
 6. **Obudowa** – harness – sekcja 8.
 
+### Przepływ danych modelu
+
+**Przepływ danych modelu to droga wiadomości od Ciebie do modelu i odpowiedzi z powrotem – przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy).**
+
+**Request:**
+
+```
+Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
+       └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
+```
+
+**Response:**
+
+```
+Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
+└─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
+```
+
 ### Dostawcy UI
 
 | UI | Przykłady | Harness pod spodem |
@@ -877,6 +895,7 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | Sekcja | Pytanie | Krótka odpowiedź |
 |---|---|---|
 | 1. Model | Czym jest LLM? | Siecią z wagami, która dopisuje dalszy ciąg tekstu, zgadując kolejne tokeny |
+| 1. Model | Którędy płyną dane między Tobą a modelem? | Przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy) – w obie strony tą samą trasą |
 | 2. Przepływ danych modelu - Wejście | Jaką drogę przechodzi wiadomość do modelu? | UI → harness → JSON → serwer API → ChatML → tokenizer (encode) → tokeny → model |
 | 3. Przepływ danych modelu - Wyjście | Jak odpowiedź wraca do użytkownika? | Tokeny → tokenizer (decode) → tekst → serwer API → JSON → harness → UI |
 | 4. Model - Wejście | Jakie są role w rozmowie? | `system`, `user`, `assistant`, często `tool`; zestaw zależy od formatu treningowego |
