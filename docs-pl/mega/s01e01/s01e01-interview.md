@@ -51,11 +51,17 @@
 
 Z LLM powiązane są elementy:
 
-1. **Wejście** – droga requestu: JSON i format treningowy (ChatML) – sekcja 2.
-2. **Wyjście** – droga response: tokeny, ChatML i JSON – sekcja 3.
-3. **Ograniczenia** – czego model nie potrafi – sekcja 4.
-4. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 5.
-5. **Obudowa** – harness – sekcja 6.
+1. **Tokeny** – fragmenty tekstu (słowo, część słowa, znak), które model widzi jako ID liczbowe; generuje je po jednym i tylko w jedną stronę – do przodu, więc wybranego tokenu nie cofnie; koniec generowania model sygnalizuje sam tokenem stopu.
+2. **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcje 2–3).
+3. **Temperature** – ustawienie, jak „odważnie” model losuje kolejny token: `0` = prawie zawsze najbardziej prawdopodobny, wyżej = więcej różnorodności (i błędów).
+4. **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem ze znacznikami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 2).
+5. **Role** – autor wiadomości w historii: `system` (instrukcje), `user`, `assistant`, często `tool` (wynik narzędzia); model rozumie tylko role, które zna z formatu treningowego.
+6. **Kontekst** – cały tekst, który model widzi w jednym requeście: system prompt, historia rozmowy, wyniki narzędzi i definicje narzędzi; to „pamięć robocza” modelu, a jego limit to context window (sekcja 4).
+7. **Wejście** – droga requestu: JSON i format treningowy (ChatML) – sekcja 2.
+8. **Wyjście** – droga response: tokeny, ChatML i JSON – sekcja 3.
+9. **Ograniczenia** – czego model nie potrafi – sekcja 4.
+10. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 5.
+11. **Obudowa** – harness – sekcja 6.
 
 ### Przepływ danych modelu
 
@@ -79,9 +85,6 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 └────────────────────────────┬───────────────────────────┘           └──────┬─────┘
                      dostawca (serwer)                              harness (klient)
 ```
-
-- **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem ze znacznikami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 2).
-- **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcje 2–3).
 
 ### Dostawcy UI
 
@@ -345,6 +348,16 @@ Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
 | **Słabość tokenizacji** – myli się przy liczeniu liter i w arytmetyce (np. ile „r” w „strawberry”) | Widzi ID tokenów, nie pojedyncze litery czy cyfry (sekcja 1) | Narzędzie (kod) |
 | **Przytakiwanie** (*sycophancy*) – zgadza się z użytkownikiem, nawet gdy ten nie ma racji | Trening na ocenach ludzi, którzy wolą zgodę | Neutralne pytania, prośba o krytykę |
 | **Koszt i czas** – każdy request kosztuje i trwa, a z długością rozmowy rośnie | Płacisz za tokeny wejścia i wyjścia; cała historia leci w każdym requeście (np. „say hi” ≈ 21k tokenów) | Prompt caching, krótki kontekst, mniejszy model (sekcja 5) |
+
+- **Rozkład prawdopodobieństwa** – dla każdego kolejnego tokenu model liczy szansę wszystkich tokenów ze słownika, a silnik losuje jeden z nich.
+- **Temperature** – jak „odważnie” losować: `0` = prawie zawsze najbardziej prawdopodobny token, wyżej = więcej różnorodności (i błędów).
+- **Top_p** – losowanie tylko spośród tokenów, które razem mają np. 90% prawdopodobieństwa; reszta odpada.
+- **Context window** – limit tokenów, które model obsłuży w jednym requeście: zwykle **128k–1M**.
+- **Auto-compaction** – harness kompresuje lub przycina historię, gdy zbliża się do limitu; model traci z oczu część danych (np. pierwotne polecenie).
+- **Context understanding** – jakość rozumowania spada przy długim kontekście; reguła: poniżej **30–40%** okna.
+- **„Say hi” ≈ 21k tokenów** – większość kontekstu nie pochodzi od użytkownika: system prompt harnessu, opisy narzędzi, `CLAUDE.md`, dane typu `git status`.
+
+> To, że model obsłuży 1M tokenów, nie znaczy, że warto ich tyle używać.
 
 ---
 
