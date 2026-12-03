@@ -68,15 +68,20 @@ Z LLM powiązane są elementy:
 
 ```
 Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
-       └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
+       └──────┬─────┘           └────────────────────────────────┬────────────────────────────────┘
+      harness (klient)                                   dostawca (serwer)
 ```
 
 **Response:**
 
 ```
 Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
-└─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
+└────────────────────────────┬───────────────────────────┘           └──────┬─────┘
+                     dostawca (serwer)                              harness (klient)
 ```
+
+- **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem ze znacznikami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 4).
+- **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcja 5).
 
 ### Dostawcy UI
 
@@ -119,7 +124,8 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 
 ```
 Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
-       └─ harness ──┘           └─────────────────────────── dostawca ────────────────────────────┘
+       └──────┬─────┘           └────────────────────────────────┬────────────────────────────────┘
+      harness (klient)                                   dostawca (serwer)
 ```
 
 **Elementy harnessu na wejściu:**
@@ -211,7 +217,8 @@ cart.js
 
 ```
 Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API ──JSON──► Harness ──► UI ──► Ty
-└─────────────────────── dostawca ───────────────────────┘           └─ harness ──┘
+└────────────────────────────┬───────────────────────────┘           └──────┬─────┘
+                     dostawca (serwer)                              harness (klient)
 ```
 
 **Elementy harnessu na wyjściu:**
