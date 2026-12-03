@@ -196,6 +196,10 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 
 ```json
 {
+  "model": "claude-sonnet-5-5",   ← pole (ustawienie)
+  "max_tokens": 1024,             ← pole (ustawienie)
+  "temperature": 0.7,             ← pole (ustawienie)
+  "thinking": {...},              ← pole (ustawienie)
   "system": "...",                ← pole
   "tools": [...],                 ← pole
   "messages": [                   ← pole
@@ -223,6 +227,7 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 | Początek odpowiedzi | `<\|im_start\|>assistant` dopisany na końcu | Brak – dopisuje go serwer API |
 
 - Tekst ChatML składa serwer API z JSON-a według szablonu czatu modelu (format treningowy); AGENTS.md, skills i memory nadal są zwykłym tekstem w turze `system` lub `user`.
+- Ustawienia (`model`, `temperature`, `max_tokens`) nie trafiają do ChatML – używa ich serwer API do wyboru modelu i sterowania generowaniem. Wyjątek: poziom reasoning, który szablon czatu może zamienić na tekst (np. pusty `<think></think>` w Qwen3).
 - **Tura** – wiadomość jednej roli między `<|im_start|>` a `<|im_end|>`; **znacznik** – wyuczona struktura w treści tury (`<tools>`, `<tool_response>`, `<|vision_start|>`).
 
 ```
