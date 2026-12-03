@@ -4,26 +4,24 @@
 
 - [Opis](#opis)
 - [1. Model](#1-model)
-- [2. Przepływ danych modelu - Wejście](#2-przepływ-danych-modelu---wejście)
-- [3. Przepływ danych modelu - Wyjście](#3-przepływ-danych-modelu---wyjście)
-- [4. Model - Wejście](#4-model---wejście)
-- [5. Model - Wyjście](#5-model---wyjście)
-- [6. Model - Ograniczenia](#6-model---ograniczenia)
-- [7. Model - Rozwiązania ograniczeń](#7-model---rozwiązania-ograniczeń)
-- [8. Harness](#8-harness)
-- [9. Narzędzia](#9-narzędzia)
-- [10. Strategie narzędzi](#10-strategie-narzędzi)
-- [11. Strategie narzędzi - Function calling](#11-strategie-narzędzi---function-calling)
-- [12. Strategie narzędzi - Dispatcher](#12-strategie-narzędzi---dispatcher)
-- [13. Strategie narzędzi - Tool search](#13-strategie-narzędzi---tool-search)
-- [14. Strategie narzędzi - Code mode](#14-strategie-narzędzi---code-mode)
-- [15. Źródła narzędzi](#15-źródła-narzędzi)
-- [16. Źródła narzędzi - Własne narzędzia](#16-źródła-narzędzi---własne-narzędzia)
-- [17. Źródła narzędzi - CLI](#17-źródła-narzędzi---cli)
-- [18. Źródła narzędzi - Serwery MCP](#18-źródła-narzędzi---serwery-mcp)
-- [19. Agent](#19-agent)
-- [20. Wnioski](#20-wnioski)
-- [21. Pytania](#21-pytania)
+- [2. Model - Wejście](#2-model---wejście)
+- [3. Model - Wyjście](#3-model---wyjście)
+- [4. Model - Ograniczenia](#4-model---ograniczenia)
+- [5. Model - Rozwiązania ograniczeń](#5-model---rozwiązania-ograniczeń)
+- [6. Harness](#6-harness)
+- [7. Narzędzia](#7-narzędzia)
+- [8. Strategie narzędzi](#8-strategie-narzędzi)
+- [9. Strategie narzędzi - Function calling](#9-strategie-narzędzi---function-calling)
+- [10. Strategie narzędzi - Dispatcher](#10-strategie-narzędzi---dispatcher)
+- [11. Strategie narzędzi - Tool search](#11-strategie-narzędzi---tool-search)
+- [12. Strategie narzędzi - Code mode](#12-strategie-narzędzi---code-mode)
+- [13. Źródła narzędzi](#13-źródła-narzędzi)
+- [14. Źródła narzędzi - Własne narzędzia](#14-źródła-narzędzi---własne-narzędzia)
+- [15. Źródła narzędzi - CLI](#15-źródła-narzędzi---cli)
+- [16. Źródła narzędzi - Serwery MCP](#16-źródła-narzędzi---serwery-mcp)
+- [17. Agent](#17-agent)
+- [18. Wnioski](#18-wnioski)
+- [19. Pytania](#19-pytania)
 
 ---
 
@@ -31,19 +29,19 @@
 
 **Cel wykładu:** zrozumieć, jak LLM faktycznie generuje tekst, żeby świadomie wykorzystywać mocne strony modeli, omijać ich słabości i skutecznie budować agentów AI.
 
-> Najpierw **silnik** (model, sekcje 1–7), potem **samochód** (harness, sekcja 8), na końcu **kierowca w trasie** (agent z narzędziami, sekcje 9–19).
+> Najpierw **silnik** (model, sekcje 1–5), potem **samochód** (harness, sekcja 6), na końcu **kierowca w trasie** (agent z narzędziami, sekcje 7–17).
 
 **Jak łączą się sekcje:**
 
-- **1. Model → 2–3. Przepływ danych modelu - Wejście, Wyjście** – model działa zwykle u dostawcy, więc najpierw pytamy, jaką drogą trafia do niego wiadomość i jak wraca odpowiedź.
-- **2–3. Przepływ danych modelu → 4–5. Model - Wejście, Wyjście** – wiemy już, którędy płyną dane, więc pytamy, co dokładnie model dostaje i co oddaje.
-- **5. Model - Wyjście → 6. Model - Ograniczenia** – model zgaduje token po tokenie i nie sprawdza faktów, stąd jego słabości.
-- **6. Model - Ograniczenia → 7. Model - Rozwiązania ograniczeń** – ograniczeń nie da się usunąć, więc szukamy sposobów, żeby je obejść.
-- **7. Model - Rozwiązania ograniczeń → 8. Harness** – większość rozwiązań (historia, memory, sprawdzanie wyniku, narzędzia) musi wykonać ktoś poza modelem, czyli harness.
-- **8. Harness → 9. Narzędzia** – harness wykonuje tool calle, a narzędzia rozwiązują najważniejsze ograniczenie: brak dostępu do świata.
-- **9. Narzędzia → 10–14. Strategie narzędzi** – schematy narzędzi zajmują kontekst, więc pytamy, jak pokazać narzędzia modelowi.
-- **10–14. Strategie narzędzi → 15–18. Źródła narzędzi** – wiemy już, jak pokazać narzędzia, więc pytamy, skąd harness je bierze.
-- **15–18. Źródła narzędzi → 19. Agent** – gdy model ma narzędzia, a harness wywołuje je w pętli, powstaje agent.
+- **1. Model → 2. Model - Wejście** – model działa zwykle u dostawcy, więc najpierw pytamy, jaką drogą i w jakiej postaci trafia do niego wiadomość.
+- **2. Model - Wejście → 3. Model - Wyjście** – wiemy już, co model dostaje, więc pytamy, co oddaje i jak odpowiedź wraca do Ciebie.
+- **3. Model - Wyjście → 4. Model - Ograniczenia** – model tylko dokańcza tekst token po tokenie i nie sprawdza faktów, stąd jego słabości.
+- **4. Model - Ograniczenia → 5. Model - Rozwiązania ograniczeń** – ograniczeń nie da się usunąć, więc szukamy sposobów, żeby je obejść.
+- **5. Model - Rozwiązania ograniczeń → 6. Harness** – większość rozwiązań (historia, memory, sprawdzanie wyniku, narzędzia) musi wykonać ktoś poza modelem, czyli harness.
+- **6. Harness → 7. Narzędzia** – harness wykonuje tool calle, a narzędzia rozwiązują najważniejsze ograniczenie: brak dostępu do świata.
+- **7. Narzędzia → 8–12. Strategie narzędzi** – schematy narzędzi zajmują kontekst, więc pytamy, jak pokazać narzędzia modelowi.
+- **8–12. Strategie narzędzi → 13–16. Źródła narzędzi** – wiemy już, jak pokazać narzędzia, więc pytamy, skąd harness je bierze.
+- **13–16. Źródła narzędzi → 17. Agent** – gdy model ma narzędzia, a harness wywołuje je w pętli, powstaje agent.
 
 ---
 
@@ -53,12 +51,11 @@
 
 Z LLM powiązane są elementy:
 
-1. **Przepływ danych** – droga requestu i response – sekcje 2–3.
-2. **Wejście** – format treningowy (ChatML) – sekcja 4.
-3. **Wyjście** – tokeny – sekcja 5.
-4. **Ograniczenia** – czego model nie potrafi – sekcja 6.
-5. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 7.
-6. **Obudowa** – harness – sekcja 8.
+1. **Wejście** – droga requestu: JSON i format treningowy (ChatML) – sekcja 2.
+2. **Wyjście** – droga response: tokeny, ChatML i JSON – sekcja 3.
+3. **Ograniczenia** – czego model nie potrafi – sekcja 4.
+4. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 5.
+5. **Obudowa** – harness – sekcja 6.
 
 ### Przepływ danych modelu
 
@@ -83,8 +80,8 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
                      dostawca (serwer)                              harness (klient)
 ```
 
-- **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem ze znacznikami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 4).
-- **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcja 5).
+- **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem ze znacznikami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 2).
+- **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcje 2–3).
 
 ### Dostawcy UI
 
@@ -119,9 +116,9 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 
 ---
 
-## 2. Przepływ danych modelu - Wejście
+## 2. Model - Wejście
 
-**Wejściowy przepływ danych modelu to droga Twojej wiadomości do modelu – przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy).**
+**Wejście modelu to wszystko, co trafia do modelu, i droga, którą tam trafia – przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy).**
 
 **Request:**
 
@@ -198,7 +195,7 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 | Obraz | `<\|vision_start\|>` + tokeny obrazu + `<\|vision_end\|>` w turze `user` | Blok `image` |
 | Początek odpowiedzi | `<\|im_start\|>assistant` dopisany na końcu | Brak – dopisuje go serwer API |
 
-- Tekst ChatML składa serwer API z JSON-a według szablonu czatu modelu (format treningowy, sekcja 4); AGENTS.md, skills i memory nadal są zwykłym tekstem w turze `system` lub `user`.
+- Tekst ChatML składa serwer API z JSON-a według szablonu czatu modelu (format treningowy); AGENTS.md, skills i memory nadal są zwykłym tekstem w turze `system` lub `user`.
 - **Tura** – wiadomość jednej roli między `<|im_start|>` a `<|im_end|>`; **znacznik** – wyuczona struktura w treści tury (`<tools>`, `<tool_response>`, `<|vision_start|>`).
 
 ```
@@ -223,9 +220,9 @@ cart.js
 
 ---
 
-## 3. Przepływ danych modelu - Wyjście
+## 3. Model - Wyjście
 
-**Wyjściowy przepływ danych modelu to droga odpowiedzi od modelu z powrotem do Ciebie – tą samą trasą co wejście, w odwrotnej kolejności.**
+**Wyjście modelu to to, co model generuje, i droga odpowiedzi z powrotem do Ciebie – tą samą trasą co wejście, w odwrotnej kolejności.**
 
 **Response:**
 
@@ -251,7 +248,7 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 | Historia wątku | Harness | Pliki sesji na dysku – podstawa kolejnego requestu i wznowienia wątku |
 
 - AGENTS.md i baza wiedzy nie mają własnej drogi na wyjściu – agent zmienia je narzędziem, jak każdy plik.
-- Większość elementów nie trafia do Ciebie, tylko wraca na wejście – to pętla agenta (sekcja 19).
+- Większość elementów nie trafia do Ciebie, tylko wraca na wejście – to pętla agenta (sekcja 17).
 
 **Elementy JSON na wyjściu:**
 
@@ -261,7 +258,7 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 | Tool call | Blok `tool_use` – nazwa narzędzia, argumenty i `id` | Wykonuje narzędzie i odsyła wynik jako `tool_result` (sekcja 2) |
 | Reasoning | Blok `thinking` | Pokazuje lub ukrywa w UI; odsyła w historii w pętli narzędzi |
 
-- Elementy wyjścia w kolejnym requeście wracają na wejście jako historia (wiadomość `assistant`) – API jest bezstanowe (sekcja 6).
+- Elementy wyjścia w kolejnym requeście wracają na wejście jako historia (wiadomość `assistant`) – API jest bezstanowe (sekcja 4).
 - **Pole** – klucz odpowiedzi (`role`, `content`, `stop_reason`, `usage`); **blok** – element `content` odpowiedzi (`thinking`, `text`, `tool_use`).
 
 ```json
@@ -308,7 +305,7 @@ Sprawdzę pliki w projekcie.                     ← zwykły tekst → blok `tex
 
 - Structured output to sposób, żeby odpowiedź modelu mógł przeczytać **program**, a nie człowiek.
 - Pozwala **wyciągać dane** z dokumentów i używać LLM **w logice aplikacji**.
-- Cały **function calling** (sekcja 11) stoi na tym samym mechanizmie: model ma wygenerować JSON pasujący do schematu.
+- Cały **function calling** (sekcja 9) stoi na tym samym mechanizmie: model ma wygenerować JSON pasujący do schematu.
 
 | Sposób | Jak działa | Gwarancja kształtu |
 |---|---|---|
@@ -331,168 +328,37 @@ Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
 
 ---
 
-## 4. Model - Wejście
-
-**Wejście do modelu to wszystko, co wysyłasz do LLM, żeby dostać odpowiedź – model dostaje je jako tekst w formacie treningowym (np. ChatML) do „dokończenia”.**
-
-### Komunikacja bezpośrednia i pośrednia
-
-**Z LLM można komunikować się na dwa sposoby: bezpośrednio i pośrednio. Model zawsze dostaje tekst w formacie treningowym – różnica jest tylko w tym, kto ten tekst składa.**
-
-| Komunikacja | Przykład | Co wysyłasz | Kto składa format treningowy |
-|---|---|---|---|
-| **Bezpośrednia** | Lokalny model, surowe completion (np. llama.cpp) | Gotowy tekst z `<\|im_start\|>`, `<\|im_end\|>` | Ty |
-| **Pośrednia** | API (OpenAI, Anthropic, OpenRouter) | JSON: wiadomości z rolami + ustawienia | Serwer API dostawcy |
-
-```
-Bezpośrednia: Ty ─────────────────────────────tekst ChatML──────────► tokenizer ──► model
-Pośrednia:    Ty ──JSON (role + ustawienia)──► serwer API ──ChatML──► tokenizer ──► model
-```
-
-### Elementy wejścia LLM
-
-**Elementy wejścia LLM to wiadomości z rolami + część ustawień.**
-
-| Element | Zawartość |
-|---|---|
-| Wiadomości | Tablica wiadomości z rolami do „dokończenia” odpowiedzią AI |
-| Część ustawień | Dostępne narzędzia, poziom reasoning – zamienione na tekst (pełna lista w podsekcji „Ustawienia”) |
-
-### Kontekst
-
-**Kontekst to cały tekst, który model widzi w jednym requeście: wiadomości z rolami (system prompt, historia rozmowy, wyniki narzędzi) + ustawienia zamienione na tekst (np. definicje narzędzi) – jego „pamięć robocza”. Kontekst tworzysz Ty sam (komunikacja bezpośrednia) albo serwer API (komunikacja pośrednia).**
-
-Kontekst jest ograniczony, a większość z niego nie pochodzi od użytkownika.
-
-- **System prompt** – treść wiadomości z rolą `system`; steruje zachowaniem modelu.
-- Proste „say hi” w Claude Code ≈ **21 000 tokenów**: system prompt harnessu, opisy narzędzi, `CLAUDE.md`, dane typu `git status`.
-- **Multimodalność** – obraz (czy dźwięk) też zamienia się na tokeny w kontekście i zajmuje miejsce jak tekst.
-- **Context window** – limit tokenów naraz: zwykle **128k–1M**.
-- **Auto-compaction** – harness kompresuje lub przycina historię; model traci z oczu część danych (np. pierwotne polecenie) i jakość **po cichu** spada.
-- **Context understanding** – jakość rozumowania spada przy długim kontekście; reguła: poniżej **30–40%** limitu.
-
-> To, że model obsłuży 1M tokenów, nie znaczy, że warto ich tyle używać.
-
-### Ustawienia
-
-**Ustawienia to parametry requestu, które mówią, jak ma przebiec generowanie – a nie, co model ma przeczytać.**
-
-| Ustawienie | Kto je czyta | Czy trafia do formatu treningowego? |
-|---|---|---|
-| `model` | Serwer API – wybiera model | Nie |
-| `temperature`, `max_tokens` | Silnik – losowanie i długość odpowiedzi | Nie |
-| `tools` | Serwer API – wpisuje je do `<tools>` | Tak, jako tekst |
-| Poziom reasoning | Serwer API – np. włącza lub wyłącza myślenie | Często tak, jako tekst |
-
-- Część ustawień **występuje też w formacie treningowym** – serwer API zamienia je na zwykły tekst w kontekście.
-- Przy komunikacji bezpośredniej takie ustawienia **wpisujesz sam** do tekstu.
-
-### Role
-
-**Rola mówi, kto jest autorem danej wiadomości w historii.**
-
-| Rola | Gdzie występuje | Znaczenie |
-|---|---|---|
-| `system` | Prawie wszędzie | Instrukcje i kontekst (kim jest model, co ma do dyspozycji) |
-| `user` | Wszędzie | Wiadomość użytkownika |
-| `assistant` | Wszędzie | Odpowiedź modelu |
-| `tool` | OpenAI, Harmony, wiele modeli open-source (np. Qwen) | Wynik wywołania narzędzia |
-| `developer` | OpenAI (nowsze modele), Harmony | Następca `system` przy niektórych modelach |
-
-- Zestaw ról zależy od **formatu treningowego** – model rozumie tylko role, które widział w treningu.
-- **API różnią się rolami:**
-
-| API | Różnica |
-|---|---|
-| Anthropic | `system` to osobne pole requestu, nie wiadomość; wynik narzędzia idzie w roli `user` jako blok `tool_result` |
-| Gemini | Zamiast `assistant` jest rola `model` |
-| Qwen | W JSON-ie rola `tool`; szablon zamienia ją w ChatML na `user` + `<tool_response>` (stąd `user` w przykładach poniżej) |
-
-### ChatML
-
-**Do modelu trafia nie JSON z wiadomościami, tylko tekst w formacie treningowym.**
-
-- **Formaty treningowe:** **ChatML**, **Harmony** (open-source od OpenAI). Serwer API zamienia JSON z requestu na taki tekst.
-- **Tokeny specjalne** (`<|im_start|>`, `<|im_end|>`) – oddzielają wiadomości; rola to zwykły tekst zaraz po `<|im_start|>`.
-- `<|im_end|>` wpisany przez użytkownika to **kilka zwykłych tokenów** (liczba zależy od tokenizera) – użytkownik nie zamknie sam swojej tury, o ile serwer nie przepuści tego tekstu jako tokenu specjalnego.
-
-**Przykład** (format ChatML – to, co faktycznie widzi model):
-
-```
-<|im_start|>system
-You are Qwen, a helpful assistant.<|im_end|>
-<|im_start|>user
-Write a JavaScript function that checks if a number is even.<|im_end|>
-<|im_start|>assistant
-```
-
-> **Kluczowy trik:** na końcu dopisuje się na sztywno `<|im_start|>assistant` – dzięki temu autocomplete „wie”, że teraz pisze odpowiedź asystenta.
-
-**Element JSON-a → tekst w ChatML** (format Qwen):
-
-| Element JSON-a (API) | Co widzi model | Kierunek |
-|---|---|---|
-| Role (`system`, `user`, `assistant`) | `<\|im_start\|>rola` … `<\|im_end\|>` | Wejście / wyjście |
-| Definicje narzędzi (`tools`) | Blok `<tools>…</tools>` w system prompcie | Wejście |
-| Tool call | `<tool_call>…</tool_call>` – serwer wyłapuje go i oddaje jako JSON | Wyjście |
-| Wynik narzędzia | `<tool_response>…</tool_response>` w turze `user` | Wejście |
-| Obraz | `<\|vision_start\|>` + tokeny obrazu + `<\|vision_end\|>` | Wejście |
-| Reasoning | `<think>…</think>` | Wyjście |
-| Zwykły tekst (np. `CLAUDE.md`) | Bez znacznika – po prostu treść wiadomości | Wejście |
-
-- **Wyuczony znacznik ≠ zawsze token specjalny** – w Qwen `<|im_start|>`, `<tool_call>`, `<think>` to tokeny specjalne, a `<tools>` to zwykły tekst wstawiany przez szablon. Model zna obie struktury z treningu.
-- Każdy dostawca ma własne znaczniki; format Claude'a nie jest publiczny.
-
-> Jak przegródki w pudełku na lunch: każdy element ma swoją przegródkę, a zwykły tekst leży luzem w środku wiadomości.
-
----
-
-## 5. Model - Wyjście
-
-**LLM to probabilistyczne autouzupełnianie: dopisuje token po tokenie, a każdy wybiera z rozkładu prawdopodobieństwa, nie przez sprawdzanie faktów.**
-
-- **Token** – fragment tekstu (słowo, część słowa, znak); sieć widzi tylko jego ID liczbowe.
-- **Tokenizer** – słownik zamieniający tekst na ID (encode) i z powrotem (decode); każdy model ma swój, a tekst nieangielski lub emoji = więcej tokenów.
-- **Token stopu** – model sam sygnalizuje koniec generowania.
-- **Temperature** – jak „odważnie” losować: `0` = prawie zawsze najbardziej prawdopodobny token, wyżej = więcej różnorodności (i błędów).
-- **Top_p** – losuj tylko spośród tokenów, które razem mają np. 90% prawdopodobieństwa; reszta odpada.
-- **Niedeterminizm** – ten sam prompt ≠ ta sama odpowiedź; nawet `temperature: 0` nie gwarantuje powtarzalności.
-
-> Wybranego tokenu **nie da się cofnąć** – błąd się kumuluje. Pracujemy na zwiększaniu szansy, a nie na pewności.
-
----
-
-## 6. Model - Ograniczenia
+## 4. Model - Ograniczenia
 
 **Model zna tylko to, co jest w wagach albo w kontekście, nie ma dostępu do świata zewnętrznego i zgaduje – więc nie gwarantuje ani poprawnego, ani powtarzalnego wyniku.**
 
 | Ograniczenie | Przyczyna | Rozwiązanie |
 |---|---|---|
 | **Kumulacja błędów** – nie cofnie złego tokenu (np. `isEven(7) → true`) | Zgaduje pasujący token zamiast liczyć; generuje tylko do przodu | Reasoning, uruchomienie testów narzędziem |
-| **Niedeterminizm** – ten sam prompt daje różne odpowiedzi (sekcja 5) | Token losowany z rozkładu; nawet `temperature: 0` nie gwarantuje powtarzalności (sprzęt, batching) | Sprawdzanie wyniku (structured outputs – sekcja 3, testy), ponowienie próby, ocena na wielu przebiegach |
+| **Niedeterminizm** – ten sam prompt daje różne odpowiedzi | Token losowany z rozkładu; nawet `temperature: 0` nie gwarantuje powtarzalności (sprzęt, batching) | Sprawdzanie wyniku (structured outputs – sekcja 3, testy), ponowienie próby, ocena na wielu przebiegach |
 | **Konfabulacja** – wymyślona, wiarygodnie brzmiąca odpowiedź | Prawdopodobieństwo zamiast faktów; dziś głównie **brak lub błędny kontekst** („Tell me about Alice.”) | Dostarczyć właściwy kontekst; całkiem wyeliminować się nie da |
 | **Brak dostępu do świata zewnętrznego** – nie zna aktualnych informacji (data, wersje pakietów), nie widzi Twoich plików | **Knowledge cutoff** – wiedza zamrożona w treningu; model tylko generuje tekst | Narzędzia |
 | **Premise order** – zawodzi przy innej kolejności informacji | Słabość zwłaszcza mniejszych modeli | Większy model, przemyślana kolejność |
-| **Brak pamięci** – każdy request startuje od zera | API jest bezstanowe; model widzi tylko to, co dostał w requeście | Harness wysyła całą historię; memory (sekcja 7) |
-| **Ograniczony kontekst** – przy długiej historii jakość po cichu spada (sekcja 4) | Context window, auto-compaction, gorsze rozumienie długiego tekstu | Poniżej 30–40% okna, subagenty (sekcja 7) |
+| **Brak pamięci** – każdy request startuje od zera | API jest bezstanowe; model widzi tylko to, co dostał w requeście | Harness wysyła całą historię; memory (sekcja 5) |
+| **Ograniczony kontekst** – przy długiej historii jakość po cichu spada | Context window, auto-compaction, gorsze rozumienie długiego tekstu | Poniżej 30–40% okna, subagenty (sekcja 5) |
 | **Prompt injection** – wykona polecenie ukryte w danych | Dla modelu instrukcja i dane to ten sam tekst w kontekście | Uprawnienia, sandbox, zaufane źródła |
-| **Słabość tokenizacji** – myli się przy liczeniu liter i w arytmetyce (np. ile „r” w „strawberry”) | Widzi ID tokenów, nie pojedyncze litery czy cyfry (sekcja 5) | Narzędzie (kod) |
+| **Słabość tokenizacji** – myli się przy liczeniu liter i w arytmetyce (np. ile „r” w „strawberry”) | Widzi ID tokenów, nie pojedyncze litery czy cyfry (sekcja 1) | Narzędzie (kod) |
 | **Przytakiwanie** (*sycophancy*) – zgadza się z użytkownikiem, nawet gdy ten nie ma racji | Trening na ocenach ludzi, którzy wolą zgodę | Neutralne pytania, prośba o krytykę |
-| **Koszt i czas** – każdy request kosztuje i trwa, a z długością rozmowy rośnie | Płacisz za tokeny wejścia i wyjścia; cała historia leci w każdym requeście (np. „say hi” ≈ 21k tokenów) | Prompt caching, krótki kontekst, mniejszy model (sekcja 7) |
+| **Koszt i czas** – każdy request kosztuje i trwa, a z długością rozmowy rośnie | Płacisz za tokeny wejścia i wyjścia; cała historia leci w każdym requeście (np. „say hi” ≈ 21k tokenów) | Prompt caching, krótki kontekst, mniejszy model (sekcja 5) |
 
 ---
 
-## 7. Model - Rozwiązania ograniczeń
+## 5. Model - Rozwiązania ograniczeń
 
 **Ograniczeń modelu nie da się usunąć – można tylko zwiększyć szansę na dobry wynik: daj modelowi lepszy kontekst i sprawdzaj, co oddaje.**
 
-| Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja 6) |
+| Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja 4) |
 |---|---|---|
 | **Reasoning** – model najpierw „myśli” w tokenach, potem odpowiada | Thinking tokens to zwykłe tokeny w kontekście – model sam buduje sobie lepszy kontekst i może się poprawić („nie, to źle, spróbuję inaczej”); dziś raczej tryb (`thinking`, *adaptive*) niż rodzaj modelu; koszt: tokeny, czas, kontekst → wybierz najniższy poziom, który daje poprawny wynik | Kumulacja błędów |
 | **Self-querying** – model sam wydobywa wiedzę z wag | Model zadaje sobie pytania pomocnicze i odpowiada na nie, zanim odpowie na właściwe pytanie – wiedza z wag trafia do kontekstu | Konfabulacja, kumulacja błędów |
 | **Właściwy kontekst** – fakty zamiast zgadywania | Wklej dane, dokumentację, przykłady (*few-shot*); pozwól odpowiedzieć „nie wiem”; długie dane na początku, pytanie na końcu | Konfabulacja, brak pamięci, premise order |
 | **Memory** – pamięć poza modelem | Każdy wątek startuje od zera, więc harness zapisuje ważne informacje (np. pliki, baza) i wkłada je do kontekstu, gdy są potrzebne | Brak pamięci |
-| **Narzędzia** – program robi to, czego model nie wie albo nie policzy | Aktualne dane (data, wersje pakietów) i Twoje pliki → narzędzie; liczenie liter i arytmetyka → kod (sekcje 9–18) | Brak dostępu do świata zewnętrznego, słabość tokenizacji |
+| **Narzędzia** – program robi to, czego model nie wie albo nie policzy | Aktualne dane (data, wersje pakietów) i Twoje pliki → narzędzie; liczenie liter i arytmetyka → kod (sekcje 7–16) | Brak dostępu do świata zewnętrznego, słabość tokenizacji |
 | **Sprawdzanie wyniku** – nie ufaj, sprawdzaj | Structured outputs (sekcja 3) sprawdzają kształt; testy, kompilator, linter – czy kod działa; kilka przebiegów lub ponowienie próby; drugi model jako sędzia | Niedeterminizm, kumulacja błędów |
 | **Krótki kontekst** – mniej tekstu, lepsze rozumienie | Poniżej 30–40% okna; nowy wątek na nowe zadanie; podsumowania zamiast pełnej historii | Ograniczony kontekst |
 | **Subagenty** – osobne konteksty na części zadania | Każdy subagent dostaje tylko swój fragment (np. 1 subagent na umowę: 79–80/80 pól vs 75–79 dla jednego agenta) i oddaje krótki wynik | Ograniczony kontekst |
@@ -503,7 +369,7 @@ Write a JavaScript function that checks if a number is even.<|im_end|>
 
 ---
 
-## 8. Harness
+## 6. Harness
 
 **Model tylko generuje tokeny – wszystko inne robi harness (np. Claude Code, Codex, Cursor).**
 
@@ -524,7 +390,7 @@ Write a JavaScript function that checks if a number is even.<|im_end|>
 
 **Harness to nie serwer – to klient, który rozmawia z dwoma rodzajami serwerów.**
 
-| | Harness | Serwer API dostawcy | Serwer MCP (sekcja 18) |
+| | Harness | Serwer API dostawcy | Serwer MCP (sekcja 16) |
 |---|---|---|---|
 | Gdzie działa | Zwykle na Twoim komputerze | U dostawcy (OpenAI, Anthropic) | Lokalnie albo zdalnie, jako osobny program |
 | Co robi | Składa kontekst, wysyła requesty, wykonuje tool calle, prowadzi pętlę | Zamienia JSON z requestu na format treningowy (np. ChatML), uruchamia model, oddaje tokeny | Wystawia narzędzia (`tools/list`, `tools/call`) |
@@ -544,14 +410,14 @@ User ↔ Harness ↔ Serwer API ↔ Model
 
 ---
 
-## 9. Narzędzia
+## 7. Narzędzia
 
 **Narzędzia to jedyny sposób kontaktu modelu ze światem – model prosi o nie tool callem, a harness je wykonuje.**
 
 | | Na jakie pytanie odpowiada | Przykłady |
 |---|---|---|
-| **Strategie narzędzi** (sekcje 10–14) | **Jak** pokazać narzędzia modelowi? | Function calling, dispatcher, tool search, code mode |
-| **Źródła narzędzi** (sekcje 15–18) | **Skąd** harness bierze narzędzia? | Własne narzędzia, CLI, serwery MCP |
+| **Strategie narzędzi** (sekcje 8–12) | **Jak** pokazać narzędzia modelowi? | Function calling, dispatcher, tool search, code mode |
+| **Źródła narzędzi** (sekcje 13–16) | **Skąd** harness bierze narzędzia? | Własne narzędzia, CLI, serwery MCP |
 
 ```
 MODEL
@@ -566,13 +432,13 @@ HARNESS
 
 ---
 
-## 10. Strategie narzędzi
+## 8. Strategie narzędzi
 
 **Strategia decyduje, ile model wie o narzędziach z góry – im mniej w kontekście, tym taniej, ale tym więcej model musi zgadnąć lub doczytać.**
 
 Co model widzi w każdym podejściu (dla jednego narzędzia):
 
-| | Function calling (sekcja 11) | Dispatcher (sekcja 12) | Tool search (sekcja 13) | Code mode (sekcja 14) |
+| | Function calling (sekcja 9) | Dispatcher (sekcja 10) | Tool search (sekcja 11) | Code mode (sekcja 12) |
 |---|---|---|---|---|
 | Schematy w `<tools>` | Wszystkie narzędzia | 1 (`call_tool`) | 1 (`tool_search`) + już pobrane | 2 (`find`, `execute`) |
 | Nazwa | ✅ | ✅ | ✅ | 🔍 po `find` |
@@ -607,14 +473,14 @@ api.getUser(id: string): {name, email}
 
 ---
 
-## 11. Strategie narzędzi - Function calling
+## 9. Strategie narzędzi - Function calling
 
 **Model w ustrukturyzowanej formie prosi o narzędzie – harness je wykonuje (function calling).**
 
 1. Użytkownik zadaje pytanie, które wymaga narzędzia (np. „Jakie pliki są w projekcie?”).
 2. Harness wysyła request: historia + lista dostępnych narzędzi (nazwa, opis, schemat argumentów).
 3. Serwer API wpisuje narzędzia do system promptu (`<tools>`) – model je widzi.
-4. Model pisze `<tool_call>…</tool_call>` i kończy turę tokenem stopu (`<|im_end|>`, sekcja 5).
+4. Model pisze `<tool_call>…</tool_call>` i kończy turę tokenem stopu (`<|im_end|>`, sekcja 3).
 5. Serwer API wyłapuje tool call z tekstu i oddaje go harnessowi jako JSON (pole `tool_calls`).
 6. Harness wykonuje narzędzie i dopisuje wynik do historii.
 7. Nowy request → kolejny tool call albo odpowiedź.
@@ -649,12 +515,12 @@ package.json
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Wszystkie schematy narzędzi zajmują kontekst | **Tool search** (sekcja 13) – model widzi tylko wzmianki o narzędziach, pełną definicję pobiera na żądanie; albo **dispatcher** (sekcja 12), albo **code mode** (sekcja 14) |
-| Przy wielu narzędziach model częściej wybiera złe narzędzie | Mniej narzędzi naraz (tool search, tool RAG, grupy narzędzi – sekcja 10), jasne nazwy i opisy |
+| Wszystkie schematy narzędzi zajmują kontekst | **Tool search** (sekcja 11) – model widzi tylko wzmianki o narzędziach, pełną definicję pobiera na żądanie; albo **dispatcher** (sekcja 10), albo **code mode** (sekcja 12) |
+| Przy wielu narzędziach model częściej wybiera złe narzędzie | Mniej narzędzi naraz (tool search, tool RAG, grupy narzędzi – sekcja 8), jasne nazwy i opisy |
 
 ---
 
-## 12. Strategie narzędzi - Dispatcher
+## 10. Strategie narzędzi - Dispatcher
 
 **Zamiast wielu narzędzi model dostaje jedno (`call_tool`) i podaje w nim nazwę narzędzia do wywołania.**
 
@@ -696,7 +562,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 13. Strategie narzędzi - Tool search
+## 11. Strategie narzędzi - Tool search
 
 **Zamiast wszystkich schematów model dostaje listę nazw i jedno narzędzie (`tool_search`), którym pobiera pełny schemat, gdy go potrzebuje.**
 
@@ -708,7 +574,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 | Ryzyko | Mniejsze – model widzi wszystko od razu | Model może źle wyszukać i nie znaleźć narzędzia; dodatkowy krok przed wywołaniem |
 
 - W `<tools>` jest tylko 1 schemat, a nie 30. Nazwy pozostałych narzędzi są zwykłym tekstem w system prompcie.
-- Po wyszukaniu model woła narzędzie **normalnie**, z pełnym schematem – jak w function calling (sekcja 11).
+- Po wyszukaniu model woła narzędzie **normalnie**, z pełnym schematem – jak w function calling (sekcja 9).
 - Pobrany schemat zostaje w historii – przy kolejnym wywołaniu nie trzeba szukać ponownie.
 - Różnica względem dispatchera i code mode: model **zna pełny schemat** przed wywołaniem, więc rzadziej myli argumenty.
 
@@ -747,7 +613,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 14. Strategie narzędzi - Code mode
+## 12. Strategie narzędzi - Code mode
 
 **Zamiast wielu narzędzi model dostaje dwa (`find`, `execute`) i pisze kod.**
 
@@ -798,11 +664,11 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 15. Źródła narzędzi
+## 13. Źródła narzędzi
 
 **Źródło decyduje, skąd harness bierze narzędzia – model widzi je tak samo, bez względu na źródło.**
 
-| | Własne narzędzia (sekcja 16) | CLI (sekcja 17) | Serwery MCP (sekcja 18) |
+| | Własne narzędzia (sekcja 14) | CLI (sekcja 15) | Serwery MCP (sekcja 16) |
 |---|---|---|---|
 | Kto pisze kod narzędzia | Ty, w kodzie harnessu | Autor programu (`git`, `gh`, `curl`) | Autor serwera MCP |
 | Gdzie działa | W procesie harnessu | W terminalu (przez `bash`) | W osobnym programie (lokalnie lub zdalnie) |
@@ -811,7 +677,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 | Kontrola | Pełna | Średnia – `bash` może wszystko | Mała – kod jest cudzy |
 | Gdzie najlepiej | Logika aplikacji | Lokalnie | Produkcja, wiele harnessów |
 
-- **Źródło ≠ strategia** – narzędzia z każdego źródła można pokazać dowolną strategią (sekcje 10–14).
+- **Źródło ≠ strategia** – narzędzia z każdego źródła można pokazać dowolną strategią (sekcje 8–12).
 - Dla modelu tool call to zawsze ten sam JSON – różnicę widzi tylko harness.
 
 **Przykład: to samo pytanie „Jaki jest mój e-mail?” z każdego źródła:**
@@ -829,7 +695,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 16. Źródła narzędzi - Własne narzędzia
+## 14. Źródła narzędzi - Własne narzędzia
 
 **Własne narzędzie to funkcja w kodzie harnessu + schemat, który opisuje ją modelowi.**
 
@@ -868,19 +734,19 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Każde narzędzie trzeba napisać i utrzymać | **CLI** (sekcja 17) – gotowe programy |
-| Narzędzie działa tylko w jednym harnessie | **Serwer MCP** (sekcja 18) – jedno narzędzie dla wielu harnessów |
+| Każde narzędzie trzeba napisać i utrzymać | **CLI** (sekcja 15) – gotowe programy |
+| Narzędzie działa tylko w jednym harnessie | **Serwer MCP** (sekcja 16) – jedno narzędzie dla wielu harnessów |
 
 ---
 
-## 17. Źródła narzędzi - CLI
+## 15. Źródła narzędzi - CLI
 
 **Zamiast wielu narzędzi model dostaje `bash` i sam używa gotowych programów wiersza poleceń (`git`, `gh`, `curl`, `npm`).**
 
 | | Własne narzędzia | CLI |
 |---|---|---|
 | W kontekście | Schemat każdego narzędzia | 1 schemat (`bash`) |
-| Koszt kontekstu | Rośnie z liczbą narzędzi | Niski – model zna popularne CLI z wag (sekcja 6) |
+| Koszt kontekstu | Rośnie z liczbą narzędzi | Niski – model zna popularne CLI z wag (sekcja 4) |
 | Wdrożenie | Trzeba napisać kod | Gotowe – wystarczy zainstalowany program |
 | Ryzyko | Mniejsze – funkcja robi tylko to, co napisano | Większe – `bash` może wszystko (np. usunąć pliki); potrzebne uprawnienia lub sandbox |
 
@@ -914,7 +780,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 18. Źródła narzędzi - Serwery MCP
+## 16. Źródła narzędzi - Serwery MCP
 
 **MCP (Model Context Protocol) to standard, w którym osobny program (serwer) wystawia narzędzia, a harness (klient) je pobiera i pokazuje modelowi.**
 
@@ -927,7 +793,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 | | Własne narzędzia | Serwer MCP |
 |---|---|---|
 | W kontekście | Tylko Twoje schematy | Wszystkie narzędzia serwera (często dziesiątki) |
-| Koszt kontekstu | Pod Twoją kontrolą | Wysoki – dlatego warto użyć innej strategii niż function calling: dispatcher (sekcja 12), tool search (sekcja 13) lub code mode (sekcja 14) |
+| Koszt kontekstu | Pod Twoją kontrolą | Wysoki – dlatego warto użyć innej strategii niż function calling: dispatcher (sekcja 10), tool search (sekcja 11) lub code mode (sekcja 12) |
 | Wdrożenie | Kod w harnessie | Konfiguracja serwera; jeden serwer działa w wielu harnessach (Claude Code, Codex, Cursor) |
 | Ryzyko | Mniejsze – kod jest Twój | Kod serwera jest cudzy – trzeba mu ufać; jego opisy trafiają do kontekstu (prompt injection) |
 
@@ -968,13 +834,13 @@ Twój e-mail to jan@example.com.<|im_end|>
 
 ---
 
-## 19. Agent
+## 17. Agent
 
 **Agent = LLM + narzędzia w pętli.**
 
 - Tool call → pętla trwa; odpowiedź tekstem → pętla się kończy.
 - **Serce harnessu** to pętla `while` z limitem kroków (np. 40); za niski limit zatrzyma agenta przed odpowiedzią.
-- Narzędzia mogą pochodzić z dowolnego źródła (sekcje 15–18): **CLI lokalnie, MCP na produkcji**.
+- Narzędzia mogą pochodzić z dowolnego źródła (sekcje 13–16): **CLI lokalnie, MCP na produkcji**.
 - Minimalny agent jest prosty, **trwałe agenty do długich zadań** – dużo bardziej złożone.
 - **Self-management** – agent sam zarządza swoimi ustawieniami (np. Pi, OpenCode 2).
 - **Ambient, durable agents** – zdalne agenty działające wg harmonogramu i zdarzeń; wymagają bezpiecznych narzędzi (sandbox, dedykowane konta).
@@ -999,70 +865,70 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 
 ---
 
-## 20. Wnioski
+## 18. Wnioski
 
 | Sekcja | Wniosek |
 |---|---|
-| 2–3. Przepływ danych modelu | Wiadomość idzie przez **harness** (u Ciebie) i **serwer API z tokenizerem** (u dostawcy) – model widzi tylko **tokeny**, a odpowiedź wraca tą samą drogą. |
-| 3. Przepływ danych modelu - Wyjście | **Schemat kontroluje kształt, nie prawdę.** |
-| 4. Model - Wejście | Dla modelu **czat to tekst** z tokenami specjalnymi (ChatML). |
-| 4. Model - Wejście | **Długie konteksty są stratne** – trzymaj się poniżej 30–40% okna. |
-| 5. Model - Wyjście | Model **nie odpowiada na wiadomość** – dopisuje token po tokenie do historii i nie cofnie wybranego. |
-| 6. Model - Ograniczenia | Wyniki są **niedeterministyczne** – pracujemy na prawdopodobieństwie, nie na pewności. |
-| 6. Model - Ograniczenia | Czego nie ma w **wagach** ani w **kontekście**, tego model nie użyje; **konfabulacja** wynika dziś głównie z braku kontekstu. |
-| 7. Model - Rozwiązania ograniczeń | Ograniczeń **nie da się usunąć** – daj modelowi lepszy kontekst (reasoning, fakty, memory, subagenty) i **sprawdzaj wynik**. |
-| 8. Harness | Model **tylko generuje tokeny** – resztę robi **harness**. |
-| 9. Narzędzia | **Narzędzia** dają dane spoza treningu i działanie w świecie. |
-| 10–14. Strategie narzędzi | **Im mniej o narzędziach w kontekście, tym taniej** – ale tym więcej model musi zgadnąć lub doczytać. |
-| 15–18. Źródła narzędzi | **Źródło narzędzia** (własne, CLI, MCP) zmienia pracę harnessu, nie to, co widzi model. |
-| 19. Agent | **Pętla + narzędzia = agent.** |
+| 2. Model - Wejście | Dla modelu **czat to tekst** z tokenami specjalnymi (ChatML). |
+| 2–3. Model - Wejście, Wyjście | Wiadomość idzie przez **harness** (u Ciebie) i **serwer API z tokenizerem** (u dostawcy) – model widzi tylko **tokeny**, a odpowiedź wraca tą samą drogą. |
+| 3. Model - Wyjście | **Schemat kontroluje kształt, nie prawdę.** |
+| 3. Model - Wyjście | Model **nie odpowiada na wiadomość** – dopisuje token po tokenie do historii i nie cofnie wybranego. |
+| 4. Model - Ograniczenia | Wyniki są **niedeterministyczne** – pracujemy na prawdopodobieństwie, nie na pewności. |
+| 4. Model - Ograniczenia | Czego nie ma w **wagach** ani w **kontekście**, tego model nie użyje; **konfabulacja** wynika dziś głównie z braku kontekstu. |
+| 4. Model - Ograniczenia | **Długie konteksty są stratne** – trzymaj się poniżej 30–40% okna. |
+| 5. Model - Rozwiązania ograniczeń | Ograniczeń **nie da się usunąć** – daj modelowi lepszy kontekst (reasoning, fakty, memory, subagenty) i **sprawdzaj wynik**. |
+| 6. Harness | Model **tylko generuje tokeny** – resztę robi **harness**. |
+| 7. Narzędzia | **Narzędzia** dają dane spoza treningu i działanie w świecie. |
+| 8–12. Strategie narzędzi | **Im mniej o narzędziach w kontekście, tym taniej** – ale tym więcej model musi zgadnąć lub doczytać. |
+| 13–16. Źródła narzędzi | **Źródło narzędzia** (własne, CLI, MCP) zmienia pracę harnessu, nie to, co widzi model. |
+| 17. Agent | **Pętla + narzędzia = agent.** |
 | Całość | **Harness ukrywa mechanikę**, a mechanika jest stabilna od 2022 – pozwala **rozumować od pierwszych zasad**. |
 
 ---
 
-## 21. Pytania
+## 19. Pytania
 
 | Sekcja | Pytanie | Krótka odpowiedź |
 |---|---|---|
 | 1. Model | Czym jest LLM? | Siecią z wagami, która dopisuje dalszy ciąg tekstu, zgadując kolejne tokeny |
 | 1. Model | Którędy płyną dane między Tobą a modelem? | Przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy) – w obie strony tą samą trasą |
-| 2. Przepływ danych modelu - Wejście | Jaką drogę przechodzi wiadomość do modelu? | UI → harness → JSON → serwer API → ChatML → tokenizer (encode) → tokeny → model |
-| 3. Przepływ danych modelu - Wyjście | Jak odpowiedź wraca do użytkownika? | Tokeny → tokenizer (decode) → tekst → serwer API → JSON → harness → UI |
-| 3. Przepływ danych modelu - Wyjście | Co gwarantuje structured output? | Tylko kształt odpowiedzi, nie prawdziwość |
-| 3. Przepływ danych modelu - Wyjście | Czym jest constrained decoding? | Silnik dopuszcza tylko tokeny zgodne ze schematem, więc JSON zawsze ma właściwy kształt |
-| 4. Model - Wejście | Jakie są role w rozmowie? | `system`, `user`, `assistant`, często `tool`; zestaw zależy od formatu treningowego |
-| 4. Model - Wejście | Czym jest ChatML? | Formatem, który tokenami specjalnymi zamienia rozmowę w tekst do dokończenia |
-| 4. Model - Wejście | Skąd ≈ 21k tokenów przy „say hi”? | System prompt, opisy narzędzi, `CLAUDE.md`, `git status` itd. |
-| 4. Model - Wejście | Dlaczego nie warto zapełniać 1M tokenów? | Jakość rozumowania spada; najlepiej poniżej 30–40% okna |
-| 5. Model - Wyjście | Jak LLM generuje tekst? | Token po tokenie, aż wybierze token stopu; wybranego tokenu nie cofnie |
-| 5. Model - Wyjście | Czym jest tokenizer? | Słownikiem zamieniającym tekst na ID tokenów i z powrotem |
-| 5. Model - Wyjście | Czy `temperature: 0` gwarantuje powtarzalność? | Nie – wpływ mają też m.in. sprzęt i infrastruktura |
-| 5. Model - Wyjście | Co robi `temperature`? | Steruje losowaniem: niżej – przewidywalniej, wyżej – bardziej różnorodnie |
-| 6. Model - Ograniczenia | Czy API pamięta rozmowę? | Nie – każdy request wysyła całą historię |
-| 6. Model - Ograniczenia | Skąd dziś biorą się halucynacje? | Głównie z brakującego lub błędnego kontekstu |
-| 6. Model - Ograniczenia | Dlaczego model nie zna daty? | Knowledge cutoff; aktualne dane tylko przez narzędzia |
-| 6. Model - Ograniczenia | Czym jest prompt injection? | Model wykonuje polecenie ukryte w danych, bo instrukcja i dane to dla niego ten sam tekst |
-| 6. Model - Ograniczenia | Dlaczego model przytakuje? | Trenowano go na ocenach ludzi, którzy wolą zgodę |
-| 7. Model - Rozwiązania ograniczeń | Jak radzić sobie z ograniczeniami modelu? | Nie da się ich usunąć – dawaj lepszy kontekst i sprawdzaj wynik |
-| 7. Model - Rozwiązania ograniczeń | Po co reasoning? | Model buduje lepszy kontekst i poprawia się przed odpowiedzią |
-| 7. Model - Rozwiązania ograniczeń | Czym jest self-querying? | Model zadaje sobie pytania pomocnicze, by wydobyć wiedzę z wag do kontekstu |
-| 7. Model - Rozwiązania ograniczeń | Jak sprawdzić wynik modelu? | Structured outputs, testy, kilka przebiegów, drugi model jako sędzia |
-| 7. Model - Rozwiązania ograniczeń | Jak dać agentowi pamięć? | Harness zapisuje ważne informacje poza modelem i wkłada je do kontekstu, gdy są potrzebne |
-| 7. Model - Rozwiązania ograniczeń | Po co subagenty? | Osobne konteksty na części zadania poprawiają jakość dużych zadań |
-| 7. Model - Rozwiązania ograniczeń | Czym jest prompt caching? | Dostawca zapamiętuje niezmienny początek kontekstu, więc kolejne requesty są tańsze i szybsze |
-| 8. Harness | Czym różni się model od harnessa? | Model tylko generuje tokeny (silnik); harness robi resztę (samochód) |
-| 9. Narzędzia | Po co modelowi narzędzia? | To jedyny kontakt ze światem – model prosi tool callem, harness wykonuje |
-| 10. Strategie narzędzi | Czym różnią się strategie narzędzi? | Tym, ile model wie z góry: function calling – pełne schematy, dispatcher – same sygnatury, tool search – same nazwy, schemat pobiera na żądanie, code mode – nic, doczytuje przez `find` |
-| 11. Strategie narzędzi - Function calling | Jak działa tool call? | Model pisze wywołanie → stop → harness wykonuje → wynik do historii → kolejny request |
-| 12. Strategie narzędzi - Dispatcher | Czym jest dispatcher? | Jedno narzędzie `call_tool(name, args)` – model podaje nazwę, harness wywołuje właściwe narzędzie |
-| 13. Strategie narzędzi - Tool search | Czym jest tool search? | Model widzi nazwy narzędzi i pełny schemat pobiera przez `tool_search` dopiero, gdy go potrzebuje |
-| 14. Strategie narzędzi - Code mode | Czym jest code mode? | Model dostaje `find` i `execute` i pisze kod zamiast wołać wiele narzędzi |
-| 14. Strategie narzędzi - Code mode | Jaka jest największa zaleta code mode? | Wiele wywołań w jednym kodzie; wyniki pośrednie zostają w sandboxie, a nie w kontekście |
-| 15. Źródła narzędzi | Czym różnią się źródła narzędzi? | Tym, kto pisze i gdzie działa kod: własne – w harnessie, CLI – gotowe programy przez `bash`, MCP – osobny serwer |
-| 16. Źródła narzędzi - Własne narzędzia | Jak dodać własne narzędzie? | Napisać funkcję i schemat; harness wkłada schemat do `<tools>` i woła funkcję po nazwie |
-| 17. Źródła narzędzi - CLI | Dlaczego CLI jest tanie w kontekście? | Wystarczy 1 schemat (`bash`); popularne CLI model zna z wag |
-| 18. Źródła narzędzi - Serwery MCP | Czym jest serwer MCP? | Osobnym programem, który wystawia narzędzia (`tools/list`, `tools/call`) dla wielu harnessów |
-| 18. Źródła narzędzi - Serwery MCP | CLI czy MCP? | CLI lokalnie, MCP na produkcji |
-| 18. Źródła narzędzi - Serwery MCP | Co poza narzędziami wystawia serwer MCP? | Resources (dane do przeczytania) i prompts (szablony poleceń) |
-| 19. Agent | Czym jest agent? | LLM w pętli: tool call kontynuuje, odpowiedź tekstowa kończy |
-| 19. Agent | Czym są ambient, durable agents? | Zdalne agenty działające wg harmonogramu i zdarzeń, z bezpiecznymi narzędziami |
+| 1. Model | Czym jest tokenizer? | Słownikiem zamieniającym tekst na ID tokenów i z powrotem |
+| 2. Model - Wejście | Jaką drogę przechodzi wiadomość do modelu? | UI → harness → JSON → serwer API → ChatML → tokenizer (encode) → tokeny → model |
+| 2. Model - Wejście | Jakie są role w rozmowie? | `system`, `user`, `assistant`, często `tool`; zestaw zależy od formatu treningowego |
+| 2. Model - Wejście | Czym jest ChatML? | Formatem, który tokenami specjalnymi zamienia rozmowę w tekst do dokończenia |
+| 2. Model - Wejście | Co robi `temperature`? | Steruje losowaniem: niżej – przewidywalniej, wyżej – bardziej różnorodnie |
+| 3. Model - Wyjście | Jak odpowiedź wraca do użytkownika? | Tokeny → tokenizer (decode) → tekst → serwer API → JSON → harness → UI |
+| 3. Model - Wyjście | Jak LLM generuje tekst? | Token po tokenie, aż wybierze token stopu; wybranego tokenu nie cofnie |
+| 3. Model - Wyjście | Co gwarantuje structured output? | Tylko kształt odpowiedzi, nie prawdziwość |
+| 3. Model - Wyjście | Czym jest constrained decoding? | Silnik dopuszcza tylko tokeny zgodne ze schematem, więc JSON zawsze ma właściwy kształt |
+| 4. Model - Ograniczenia | Czy API pamięta rozmowę? | Nie – każdy request wysyła całą historię |
+| 4. Model - Ograniczenia | Skąd dziś biorą się halucynacje? | Głównie z brakującego lub błędnego kontekstu |
+| 4. Model - Ograniczenia | Dlaczego model nie zna daty? | Knowledge cutoff; aktualne dane tylko przez narzędzia |
+| 4. Model - Ograniczenia | Czym jest prompt injection? | Model wykonuje polecenie ukryte w danych, bo instrukcja i dane to dla niego ten sam tekst |
+| 4. Model - Ograniczenia | Dlaczego model przytakuje? | Trenowano go na ocenach ludzi, którzy wolą zgodę |
+| 4. Model - Ograniczenia | Skąd ≈ 21k tokenów przy „say hi”? | System prompt, opisy narzędzi, `CLAUDE.md`, `git status` itd. |
+| 4. Model - Ograniczenia | Dlaczego nie warto zapełniać 1M tokenów? | Jakość rozumowania spada; najlepiej poniżej 30–40% okna |
+| 4. Model - Ograniczenia | Czy `temperature: 0` gwarantuje powtarzalność? | Nie – wpływ mają też m.in. sprzęt i infrastruktura |
+| 5. Model - Rozwiązania ograniczeń | Jak radzić sobie z ograniczeniami modelu? | Nie da się ich usunąć – dawaj lepszy kontekst i sprawdzaj wynik |
+| 5. Model - Rozwiązania ograniczeń | Po co reasoning? | Model buduje lepszy kontekst i poprawia się przed odpowiedzią |
+| 5. Model - Rozwiązania ograniczeń | Czym jest self-querying? | Model zadaje sobie pytania pomocnicze, by wydobyć wiedzę z wag do kontekstu |
+| 5. Model - Rozwiązania ograniczeń | Jak sprawdzić wynik modelu? | Structured outputs, testy, kilka przebiegów, drugi model jako sędzia |
+| 5. Model - Rozwiązania ograniczeń | Jak dać agentowi pamięć? | Harness zapisuje ważne informacje poza modelem i wkłada je do kontekstu, gdy są potrzebne |
+| 5. Model - Rozwiązania ograniczeń | Po co subagenty? | Osobne konteksty na części zadania poprawiają jakość dużych zadań |
+| 5. Model - Rozwiązania ograniczeń | Czym jest prompt caching? | Dostawca zapamiętuje niezmienny początek kontekstu, więc kolejne requesty są tańsze i szybsze |
+| 6. Harness | Czym różni się model od harnessa? | Model tylko generuje tokeny (silnik); harness robi resztę (samochód) |
+| 7. Narzędzia | Po co modelowi narzędzia? | To jedyny kontakt ze światem – model prosi tool callem, harness wykonuje |
+| 8. Strategie narzędzi | Czym różnią się strategie narzędzi? | Tym, ile model wie z góry: function calling – pełne schematy, dispatcher – same sygnatury, tool search – same nazwy, schemat pobiera na żądanie, code mode – nic, doczytuje przez `find` |
+| 9. Strategie narzędzi - Function calling | Jak działa tool call? | Model pisze wywołanie → stop → harness wykonuje → wynik do historii → kolejny request |
+| 10. Strategie narzędzi - Dispatcher | Czym jest dispatcher? | Jedno narzędzie `call_tool(name, args)` – model podaje nazwę, harness wywołuje właściwe narzędzie |
+| 11. Strategie narzędzi - Tool search | Czym jest tool search? | Model widzi nazwy narzędzi i pełny schemat pobiera przez `tool_search` dopiero, gdy go potrzebuje |
+| 12. Strategie narzędzi - Code mode | Czym jest code mode? | Model dostaje `find` i `execute` i pisze kod zamiast wołać wiele narzędzi |
+| 12. Strategie narzędzi - Code mode | Jaka jest największa zaleta code mode? | Wiele wywołań w jednym kodzie; wyniki pośrednie zostają w sandboxie, a nie w kontekście |
+| 13. Źródła narzędzi | Czym różnią się źródła narzędzi? | Tym, kto pisze i gdzie działa kod: własne – w harnessie, CLI – gotowe programy przez `bash`, MCP – osobny serwer |
+| 14. Źródła narzędzi - Własne narzędzia | Jak dodać własne narzędzie? | Napisać funkcję i schemat; harness wkłada schemat do `<tools>` i woła funkcję po nazwie |
+| 15. Źródła narzędzi - CLI | Dlaczego CLI jest tanie w kontekście? | Wystarczy 1 schemat (`bash`); popularne CLI model zna z wag |
+| 16. Źródła narzędzi - Serwery MCP | Czym jest serwer MCP? | Osobnym programem, który wystawia narzędzia (`tools/list`, `tools/call`) dla wielu harnessów |
+| 16. Źródła narzędzi - Serwery MCP | CLI czy MCP? | CLI lokalnie, MCP na produkcji |
+| 16. Źródła narzędzi - Serwery MCP | Co poza narzędziami wystawia serwer MCP? | Resources (dane do przeczytania) i prompts (szablony poleceń) |
+| 17. Agent | Czym jest agent? | LLM w pętli: tool call kontynuuje, odpowiedź tekstowa kończy |
+| 17. Agent | Czym są ambient, durable agents? | Zdalne agenty działające wg harmonogramu i zdarzeń, z bezpiecznymi narzędziami |
