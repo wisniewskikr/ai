@@ -134,6 +134,13 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
       harness (klient)                                   dostawca (serwer)
 ```
 
+**Harness wysyła do serwera API JSON: tekst + ustawienia.**
+
+| Część JSON-a | Co to jest | Przykłady | Kto ustala |
+|---|---|---|---|
+| Tekst | Treść do przeczytania przez model – wiadomości z rolami | System prompt, wiadomość użytkownika, historia rozmowy, wyniki narzędzi | Harness (system prompt, historia) i użytkownik (wiadomość) |
+| Ustawienia | Parametry, jak ma przebiec generowanie – a nie, co model ma przeczytać | `model`, `tools`, `max_tokens`, `temperature`, poziom reasoning | Harness (wartości domyślne); część zmienia użytkownik (np. `model`, poziom reasoning, własne narzędzia) |
+
 **Elementy harnessu na wejściu:**
 
 | Element | Twórca | Jak trafia do harnessu |
