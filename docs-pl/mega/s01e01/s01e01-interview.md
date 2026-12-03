@@ -67,6 +67,9 @@ Z LLM powiązane są elementy:
 **Request:**
 
 ```
+       Harmonogram / Webhook
+                 │
+                 ▼
 Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
        └──────┬─────┘           └────────────────────────────────┬────────────────────────────────┘
       harness (klient)                                   dostawca (serwer)
@@ -123,6 +126,9 @@ Model ──Tokeny──► Tokenizer (decode) ──tekst──► Serwer API �
 **Request:**
 
 ```
+       Harmonogram / Webhook
+                 │
+                 ▼
 Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (tekst)──► Tokenizer (encode) ──Tokeny──► Model
        └──────┬─────┘           └────────────────────────────────┬────────────────────────────────┘
       harness (klient)                                   dostawca (serwer)
@@ -133,6 +139,7 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 | Element | Twórca | Jak trafia do harnessu |
 |---|---|---|
 | Wiadomość użytkownika | Użytkownik | UI – pole czatu, załączony obraz lub plik |
+| Wiadomość ze zdarzenia | Harmonogram albo webhook – w harnessie (`/loop`) lub poza nim (cron, serwer HTTP) | Bez UI – prompt zapisany w zadaniu albo treść webhooka, wysłane jako wiadomość `user` |
 | AGENTS.md | Użytkownik | Pliki – harness czyta je z dysku na starcie wątku |
 | Skills | Użytkownik | Pliki – harness czyta foldery skilli (np. `.claude/skills`) |
 | Memory | Harness – agent zapisuje sam (także na prośbę użytkownika) | Pliki – agent zapisuje je narzędziem, harness czyta indeks na starcie |
