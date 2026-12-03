@@ -302,6 +302,33 @@ Sprawdzę pliki w projekcie.                     ← zwykły tekst → blok `tex
 <|im_end|>                                      ← koniec tury → `stop_reason: "tool_use"`
 ```
 
+### Structured outputs
+
+**Model może zwrócić JSON zgodny ze schematem, który łatwo przetworzyć w kodzie.**
+
+- Structured output to sposób, żeby odpowiedź modelu mógł przeczytać **program**, a nie człowiek.
+- Pozwala **wyciągać dane** z dokumentów i używać LLM **w logice aplikacji**.
+- Cały **function calling** (sekcja 11) stoi na tym samym mechanizmie: model ma wygenerować JSON pasujący do schematu.
+
+| Sposób | Jak działa | Gwarancja kształtu |
+|---|---|---|
+| **Prośba w prompcie** (JSON mode „na słowo”) | Schemat to zwykły tekst w kontekście (przykład poniżej) | Brak – model może się pomylić |
+| **Constrained decoding** (structured outputs w API) | Silnik przy każdym tokenie dopuszcza tylko tokeny zgodne ze schematem | Tak – JSON zawsze pasuje do schematu |
+
+> Schemat kontroluje kształt odpowiedzi, a nie jej prawdziwość – jak foremka do ciastek: pilnuje kształtu, nie smaku.
+
+**Przykład** (format Qwen, ChatML – schemat i odpowiedź to zwykły tekst, czyli prośba w prompcie):
+
+```
+<|im_start|>system
+Wyciągnij dane. Odpowiedz tylko JSON-em:
+{"city": string, "population": number}<|im_end|>
+<|im_start|>user
+Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
+<|im_start|>assistant
+{"city": "Kyoto", "population": 1400000}<|im_end|>
+```
+
 ---
 
 ## 4. Model - Wejście
@@ -433,33 +460,6 @@ Write a JavaScript function that checks if a number is even.<|im_end|>
 
 > Wybranego tokenu **nie da się cofnąć** – błąd się kumuluje. Pracujemy na zwiększaniu szansy, a nie na pewności.
 
-### Structured outputs
-
-**Model może zwrócić JSON zgodny ze schematem, który łatwo przetworzyć w kodzie.**
-
-- Structured output to sposób, żeby odpowiedź modelu mógł przeczytać **program**, a nie człowiek.
-- Pozwala **wyciągać dane** z dokumentów i używać LLM **w logice aplikacji**.
-- Cały **function calling** (sekcja 11) stoi na tym samym mechanizmie: model ma wygenerować JSON pasujący do schematu.
-
-| Sposób | Jak działa | Gwarancja kształtu |
-|---|---|---|
-| **Prośba w prompcie** (JSON mode „na słowo”) | Schemat to zwykły tekst w kontekście (przykład poniżej) | Brak – model może się pomylić |
-| **Constrained decoding** (structured outputs w API) | Silnik przy każdym tokenie dopuszcza tylko tokeny zgodne ze schematem | Tak – JSON zawsze pasuje do schematu |
-
-> Schemat kontroluje kształt odpowiedzi, a nie jej prawdziwość – jak foremka do ciastek: pilnuje kształtu, nie smaku.
-
-**Przykład** (format Qwen, ChatML – schemat i odpowiedź to zwykły tekst, czyli prośba w prompcie):
-
-```
-<|im_start|>system
-Wyciągnij dane. Odpowiedz tylko JSON-em:
-{"city": string, "population": number}<|im_end|>
-<|im_start|>user
-Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
-<|im_start|>assistant
-{"city": "Kyoto", "population": 1400000}<|im_end|>
-```
-
 ---
 
 ## 6. Model - Ograniczenia
@@ -469,7 +469,7 @@ Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
 | Ograniczenie | Przyczyna | Rozwiązanie |
 |---|---|---|
 | **Kumulacja błędów** – nie cofnie złego tokenu (np. `isEven(7) → true`) | Zgaduje pasujący token zamiast liczyć; generuje tylko do przodu | Reasoning, uruchomienie testów narzędziem |
-| **Niedeterminizm** – ten sam prompt daje różne odpowiedzi (sekcja 5) | Token losowany z rozkładu; nawet `temperature: 0` nie gwarantuje powtarzalności (sprzęt, batching) | Sprawdzanie wyniku (structured outputs, testy), ponowienie próby, ocena na wielu przebiegach |
+| **Niedeterminizm** – ten sam prompt daje różne odpowiedzi (sekcja 5) | Token losowany z rozkładu; nawet `temperature: 0` nie gwarantuje powtarzalności (sprzęt, batching) | Sprawdzanie wyniku (structured outputs – sekcja 3, testy), ponowienie próby, ocena na wielu przebiegach |
 | **Konfabulacja** – wymyślona, wiarygodnie brzmiąca odpowiedź | Prawdopodobieństwo zamiast faktów; dziś głównie **brak lub błędny kontekst** („Tell me about Alice.”) | Dostarczyć właściwy kontekst; całkiem wyeliminować się nie da |
 | **Brak dostępu do świata zewnętrznego** – nie zna aktualnych informacji (data, wersje pakietów), nie widzi Twoich plików | **Knowledge cutoff** – wiedza zamrożona w treningu; model tylko generuje tekst | Narzędzia |
 | **Premise order** – zawodzi przy innej kolejności informacji | Słabość zwłaszcza mniejszych modeli | Większy model, przemyślana kolejność |
@@ -493,7 +493,7 @@ Kyoto liczy ok. 1,4 mln mieszkańców.<|im_end|>
 | **Właściwy kontekst** – fakty zamiast zgadywania | Wklej dane, dokumentację, przykłady (*few-shot*); pozwól odpowiedzieć „nie wiem”; długie dane na początku, pytanie na końcu | Konfabulacja, brak pamięci, premise order |
 | **Memory** – pamięć poza modelem | Każdy wątek startuje od zera, więc harness zapisuje ważne informacje (np. pliki, baza) i wkłada je do kontekstu, gdy są potrzebne | Brak pamięci |
 | **Narzędzia** – program robi to, czego model nie wie albo nie policzy | Aktualne dane (data, wersje pakietów) i Twoje pliki → narzędzie; liczenie liter i arytmetyka → kod (sekcje 9–18) | Brak dostępu do świata zewnętrznego, słabość tokenizacji |
-| **Sprawdzanie wyniku** – nie ufaj, sprawdzaj | Structured outputs (sekcja 5) sprawdzają kształt; testy, kompilator, linter – czy kod działa; kilka przebiegów lub ponowienie próby; drugi model jako sędzia | Niedeterminizm, kumulacja błędów |
+| **Sprawdzanie wyniku** – nie ufaj, sprawdzaj | Structured outputs (sekcja 3) sprawdzają kształt; testy, kompilator, linter – czy kod działa; kilka przebiegów lub ponowienie próby; drugi model jako sędzia | Niedeterminizm, kumulacja błędów |
 | **Krótki kontekst** – mniej tekstu, lepsze rozumienie | Poniżej 30–40% okna; nowy wątek na nowe zadanie; podsumowania zamiast pełnej historii | Ograniczony kontekst |
 | **Subagenty** – osobne konteksty na części zadania | Każdy subagent dostaje tylko swój fragment (np. 1 subagent na umowę: 79–80/80 pól vs 75–79 dla jednego agenta) i oddaje krótki wynik | Ograniczony kontekst |
 | **Dobór modelu** – większy do trudnych zadań, mniejszy taniej i szybciej | Zacznij od mocnego modelu, potem sprawdź, czy słabszy też da radę | Premise order, trudne zadania |
@@ -1004,10 +1004,10 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | Sekcja | Wniosek |
 |---|---|
 | 2–3. Przepływ danych modelu | Wiadomość idzie przez **harness** (u Ciebie) i **serwer API z tokenizerem** (u dostawcy) – model widzi tylko **tokeny**, a odpowiedź wraca tą samą drogą. |
+| 3. Przepływ danych modelu - Wyjście | **Schemat kontroluje kształt, nie prawdę.** |
 | 4. Model - Wejście | Dla modelu **czat to tekst** z tokenami specjalnymi (ChatML). |
 | 4. Model - Wejście | **Długie konteksty są stratne** – trzymaj się poniżej 30–40% okna. |
 | 5. Model - Wyjście | Model **nie odpowiada na wiadomość** – dopisuje token po tokenie do historii i nie cofnie wybranego. |
-| 5. Model - Wyjście | **Schemat kontroluje kształt, nie prawdę.** |
 | 6. Model - Ograniczenia | Wyniki są **niedeterministyczne** – pracujemy na prawdopodobieństwie, nie na pewności. |
 | 6. Model - Ograniczenia | Czego nie ma w **wagach** ani w **kontekście**, tego model nie użyje; **konfabulacja** wynika dziś głównie z braku kontekstu. |
 | 7. Model - Rozwiązania ograniczeń | Ograniczeń **nie da się usunąć** – daj modelowi lepszy kontekst (reasoning, fakty, memory, subagenty) i **sprawdzaj wynik**. |
@@ -1028,6 +1028,8 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | 1. Model | Którędy płyną dane między Tobą a modelem? | Przez harness (u Ciebie) i serwer API z tokenizerem (u dostawcy) – w obie strony tą samą trasą |
 | 2. Przepływ danych modelu - Wejście | Jaką drogę przechodzi wiadomość do modelu? | UI → harness → JSON → serwer API → ChatML → tokenizer (encode) → tokeny → model |
 | 3. Przepływ danych modelu - Wyjście | Jak odpowiedź wraca do użytkownika? | Tokeny → tokenizer (decode) → tekst → serwer API → JSON → harness → UI |
+| 3. Przepływ danych modelu - Wyjście | Co gwarantuje structured output? | Tylko kształt odpowiedzi, nie prawdziwość |
+| 3. Przepływ danych modelu - Wyjście | Czym jest constrained decoding? | Silnik dopuszcza tylko tokeny zgodne ze schematem, więc JSON zawsze ma właściwy kształt |
 | 4. Model - Wejście | Jakie są role w rozmowie? | `system`, `user`, `assistant`, często `tool`; zestaw zależy od formatu treningowego |
 | 4. Model - Wejście | Czym jest ChatML? | Formatem, który tokenami specjalnymi zamienia rozmowę w tekst do dokończenia |
 | 4. Model - Wejście | Skąd ≈ 21k tokenów przy „say hi”? | System prompt, opisy narzędzi, `CLAUDE.md`, `git status` itd. |
@@ -1035,8 +1037,6 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | 5. Model - Wyjście | Jak LLM generuje tekst? | Token po tokenie, aż wybierze token stopu; wybranego tokenu nie cofnie |
 | 5. Model - Wyjście | Czym jest tokenizer? | Słownikiem zamieniającym tekst na ID tokenów i z powrotem |
 | 5. Model - Wyjście | Czy `temperature: 0` gwarantuje powtarzalność? | Nie – wpływ mają też m.in. sprzęt i infrastruktura |
-| 5. Model - Wyjście | Co gwarantuje structured output? | Tylko kształt odpowiedzi, nie prawdziwość |
-| 5. Model - Wyjście | Czym jest constrained decoding? | Silnik dopuszcza tylko tokeny zgodne ze schematem, więc JSON zawsze ma właściwy kształt |
 | 5. Model - Wyjście | Co robi `temperature`? | Steruje losowaniem: niżej – przewidywalniej, wyżej – bardziej różnorodnie |
 | 6. Model - Ograniczenia | Czy API pamięta rozmowę? | Nie – każdy request wysyła całą historię |
 | 6. Model - Ograniczenia | Skąd dziś biorą się halucynacje? | Głównie z brakującego lub błędnego kontekstu |
