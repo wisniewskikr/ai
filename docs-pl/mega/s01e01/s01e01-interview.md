@@ -55,7 +55,9 @@ Z LLM powiązane są elementy:
 
 1. **Tokeny** – fragmenty tekstu (słowo, część słowa, znak), które model widzi jako ID liczbowe; generuje je po jednym i tylko w jedną stronę – do przodu, więc wybranego tokenu nie cofnie; koniec generowania model sygnalizuje sam tokenem stopu.
 2. **Tokenizer** – słownik zamieniający tekst na ID tokenów (encode) i ID z powrotem na tekst (decode); każdy model ma własny, więc model nigdy nie widzi liter, tylko liczby (sekcje 3–4).
-3. **Temperature** – ustawienie, jak „odważnie” model losuje kolejny token: `0` = prawie zawsze najbardziej prawdopodobny, wyżej = więcej różnorodności (i błędów).
+3. **Temperature** – ustawienie, jak „odważnie” model losuje kolejny token, zwykle w przedziale **0–1** (np. Anthropic; OpenAI do 2): `0` = prawie zawsze najbardziej prawdopodobny, wyżej = więcej różnorodności (i błędów). To pokrętło między **powtarzalnością a różnorodnością**, a nie między błędem a prawdą – na trafność odpowiedzi wpływa kontekst (sekcja 6), a nie temperatura.
+   - **Niska (0–0.3)** – gdy liczy się jedna przewidywalna odpowiedź: ekstrakcja danych do JSON-a, klasyfikacja (np. kategoria zgłoszenia), evale i testy.
+   - **Wysoka (0.7–1)** – gdy liczy się różnorodność: burza mózgów, teksty kreatywne, kilka prób tego samego zadania z wyborem najlepszej.
 4. **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem z tokenami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 3).
 5. **Role** – autor wiadomości w historii: `system` (instrukcje), `user`, `assistant`, często `tool` (wynik narzędzia); model rozumie tylko role, które zna z formatu treningowego.
 6. **Kontekst** – cały tekst, który model widzi w jednym requeście: system prompt, historia rozmowy, wyniki narzędzi i definicje narzędzi; to „pamięć robocza” modelu, a jego limit to context window (sekcja 5).
