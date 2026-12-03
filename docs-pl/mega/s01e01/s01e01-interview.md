@@ -148,19 +148,36 @@ Ty ──► UI ──► Harness ──JSON──► Serwer API ──ChatML (t
 
 **Elementy harnessu na wejściu:**
 
-| Element | Twórca | Jak trafia do harnessu |
+| Element | Twórca | Sposób dostarczania |
 |---|---|---|
-| Wiadomość użytkownika | Użytkownik | UI – pole czatu, załączony obraz lub plik |
-| Wiadomość ze zdarzenia | Harmonogram albo webhook – w harnessie (`/loop`) lub poza nim (cron, serwer HTTP) | Bez UI – prompt zapisany w zadaniu albo treść webhooka, wysłane jako wiadomość `user` |
-| AGENTS.md | Użytkownik | Pliki – harness czyta je z dysku na starcie wątku |
-| Skills | Użytkownik | Pliki – harness czyta foldery skilli (np. `.claude/skills`) |
-| Memory | Harness – agent zapisuje sam (także na prośbę użytkownika) | Pliki – agent zapisuje je narzędziem, harness czyta indeks na starcie |
-| Baza wiedzy | Użytkownik | Pliki – agent czyta je narzędziem, gdy ich potrzebuje |
-| Narzędzia | Harness (wbudowane) i użytkownik (MCP, CLI) | Wbudowane w harness; MCP – serwer z konfiguracji podaje schematy; CLI – programy w systemie, przez `bash` |
-| Subagenty | Harness (wbudowane typy) i użytkownik (własne pliki) | Wbudowane w harness; pliki z definicjami (np. `.claude/agents`) |
-| Workery | Harness | Wbudowane w harness – uruchamia je narzędzie albo zdarzenie (harmonogram, webhook) |
-| Hooki | Użytkownik | Pliki – ustawienia harnessu (np. `.claude/settings.json`) |
-| Konfiguracja | Harness (ustawienia domyślne) i użytkownik (własne ustawienia) | Pliki (np. `settings.json`); część także przez UI (np. `/model`) |
+| Wiadomość użytkownika | Użytkownik | UI |
+| Wiadomość ze zdarzenia | Harmonogram albo webhook – w harnessie (`/loop`) lub poza nim (cron, serwer HTTP) | Zdarzenie |
+| AGENTS.md | Użytkownik | Pliki |
+| Skills | Użytkownik | Pliki, MCP - skills, pluginy |
+| Memory | Harness – agent zapisuje sam (także na prośbę użytkownika) | Pliki |
+| Baza wiedzy | Użytkownik | Pliki, MCP - resources |
+| Narzędzia | Harness (wbudowane) i użytkownik (MCP, CLI) | Wbudowane, MCP - tools, CLI, pluginy |
+| Subagenty | Harness (wbudowane typy) i użytkownik (własne pliki) | Wbudowane, pliki, pluginy |
+| Workery | Harness | Wbudowane |
+| Hooki | Użytkownik | Pliki, pluginy |
+| Konfiguracja | Harness (ustawienia domyślne) i użytkownik (własne ustawienia) | Pliki, UI |
+
+**Sposoby dostarczania elementów harnessu na wejściu:**
+
+| Sposób dostarczania | Co dostarcza | Jak działa |
+|---|---|---|
+| Wbudowane | Narzędzia, subagenty, workery | Są w kodzie harnessu |
+| UI | Wiadomość użytkownika, obraz, plik, część konfiguracji | Pole czatu, załącznik, komendy (np. `/model`) |
+| Zdarzenie | Wiadomość ze zdarzenia | Harmonogram lub webhook wysyła prompt zapisany w zadaniu albo treść webhooka jako wiadomość `user`, bez UI |
+| Pliki | AGENTS.md, skills, memory, baza wiedzy, subagenty, hooki, konfiguracja | Harness czyta je z dysku – na starcie wątku (np. AGENTS.md, `.claude/skills`, `.claude/agents`, `settings.json`) albo przez narzędzie, gdy agent ich potrzebuje (baza wiedzy) |
+| MCP - tools | Narzędzia | Serwer z konfiguracji podaje schematy (`tools/list`) → pole `tools` (sekcja 17) |
+| MCP - resources | Dane, np. pliki, rekordy | Harness lub użytkownik dołącza je jako tekst (sekcja 17) |
+| MCP - prompts | Gotowe szablony poleceń | Użytkownik wywołuje je, np. jako slash command (sekcja 17) |
+| MCP - skills | Skills | Rozszerzenie MCP (nie część rdzenia) – serwer wystawia skille jako resources; harness pobiera listę (`skills/list`), a treść czyta jak resource |
+| CLI | Narzędzia – programy w systemie | Jedno narzędzie `bash`; popularne komendy model zna z wag, nieznane czyta z `--help` (sekcja 16) |
+| Pluginy | Pakiet: skills, subagenty, hooki, serwery MCP | Instalowana paczka – harness wczytuje jej zawartość tak jak własne pliki i konfigurację |
+
+- Plugin i MCP to kanały, a nie nowe elementy – dostarczają te same skills, narzędzia czy hooki, które opisuje tabela wyżej.
 
 **Elementy JSON na wejściu:**
 
@@ -822,6 +839,7 @@ Twój e-mail to jan@example.com.<|im_end|>
 | **Tools** | Akcje do wykonania (`tools/list`, `tools/call`) | Model (tool call) |
 | **Resources** | Dane do przeczytania, np. pliki, rekordy (`resources/list`, `resources/read`) | Harness lub użytkownik |
 | **Prompts** | Gotowe szablony poleceń (`prompts/list`, `prompts/get`) | Użytkownik (np. jako slash command) |
+- **Skills** – nie są częścią rdzenia, tylko rozszerzenia MCP: serwer wystawia skille (format `SKILL.md`) jako resources, harness pobiera listę (`skills/list`) i sam decyduje, kiedy skill wczytać.
 - Logowanie (np. OAuth) i uprawnienia są po stronie serwera → dobre na **produkcję**.
 - Przykłady: Playwright MCP (przeglądarka), GitHub MCP.
 
