@@ -251,7 +251,7 @@ herdr agent read        # czyta ekran workera i oddaje wynik koordynatorowi
 | Trwałość | Żyje w wątku rodzica | Żyje w Herdr, przeżywa zamknięcie terminala |
 
 - Jeden agent może koordynować wiele workerów; rozmowa z koordynatorem zostaje interaktywna.
-- Zastosowania poza autonomią: kontrole UI / UX / wydajności / bezpieczeństwa i porządki w kodzie w tle.
+- **Nie tylko autonomia** – nawet bez autonomicznego budowania funkcji workery przydają się do kontroli w tle: UI / UX, wydajność, bezpieczeństwo, porządki w kodzie.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
