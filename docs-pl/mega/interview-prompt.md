@@ -103,6 +103,7 @@ Format każdej sekcji merytorycznej:
 * Definicje zapisujemy jako "- **Pojęcie** – krótka definicja"
 * Porównania, warianty, role, ograniczenia zapisujemy w tabelach. Typowe tabele:
   * porównanie wariantów: | | Wariant A | Wariant B | z wierszami np. "W kontekście", "Koszt kontekstu", "Wdrożenie", "Ryzyko"
+  * kolumny i wiersze, jeśli to możliwe, szeregujemy od ogółu do szczegółu (np. "Control plane" przed "Harness", bo control plane obejmuje wiele harnessów)
   * ograniczenia: | Ograniczenie | Przyczyna | Rozwiązanie |
   * rozwiązania: | Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja N) |
   * na końcu sekcji szczegółowej: | Ograniczenie | Rozwiązanie |, które prowadzi do kolejnej sekcji

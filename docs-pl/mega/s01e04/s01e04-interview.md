@@ -161,17 +161,21 @@ os: [darwin, linux]
 
 - **Metadane skilla** – `name` to pole standardu `SKILL.md`, a `harness` i `os` to własne pola, które czyta agent rozsyłający skille (a nie harness); na tej podstawie każda maszyna dostaje tylko skille, które na niej zadziałają (`darwin` = macOS).
 
-**Warstwy abstrakcji** – kolejne poziomy, na których pracujemy z kodem; gdy przechodzimy poziom wyżej, poziom niżej łatwiej wymienić:
+### Asystent a control plane i harness
 
-```
-kod → LLM (autocomplete w edytorze) → harness (agent w UI) → asystent (agent, który zarządza wątkami za nas)
-```
+**Asystent a control plane i harness to trzy poziomy pracy z agentami, które różnią się tym, kto zarządza wątkami – asystent to rola agenta, a nie osobny program.**
 
-- Kiedy pracowaliśmy w kodzie, zmiana frameworka bolała; dziś LLM przepisze kod na inny język.
-- Gdy harnessy stały się dobre, model można wymienić; gdy przejdziemy do asystentów, harness przestanie mieć znaczenie.
-- Kto mocno uzależni się od jednego harnessu, będzie najmniej gotowy na kolejną warstwę.
+| | Control plane | Harness | Asystent |
+|---|---|---|---|
+| Czym jest | Wspólne UI nad wieloma harnessami (sekcja 2) | Warstwa między UI a modelem (sekcja 1) | Agent w harnessie, który steruje innymi agentami |
+| Kto zarządza wątkami | Człowiek, w wielu wątkach z jednego miejsca | Człowiek, w jednym wątku | Agent, w zastępstwie człowieka |
+| Z kim rozmawiamy | Z wieloma agentami, przełączając się między nimi | Z agentem w danym wątku | Z jednym agentem, który przekazuje pracę dalej |
+| Przykład | T3 Code, Superset | Pi, Claude Code, Codex | Pi jako koordynator (Herdr + pliki) |
 
-> Harness powinien być **tak łatwy do wymiany jak model** – jak zmiana klasy CSS, a nie przejście z React na Angulara.
+- **Asystent to rola, a nie program** – zwykle to ten sam harness co workery (np. Pi sterujące innymi instancjami Pi); harnessy nie rozmawiają ze sobą bezpośrednio, tylko przez CLI i pliki, więc harness pod spodem jest wymienny.
+- **Warstwa wyżej, niższa wymienna** – kiedy pracowaliśmy w kodzie, zmiana frameworka bolała, a dziś LLM przepisze kod; gdy wątkami zarządza asystent, harness pod spodem przestaje mieć znaczenie, więc kto uzależni się od jednego harnessu, będzie najmniej gotowy na tę zmianę.
+
+> Control plane to **pulpit dyspozytora**, a asystent to **dyspozytor**. Harness powinien być **tak łatwy do wymiany jak model** – jak zmiana klasy CSS, a nie przejście z React na Angulara.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
@@ -308,7 +312,7 @@ Koordynator ◄── job ended ── Job record (ta maszyna)             ◄�
 - **Styleguide** – zasady pisania kodu; różni się od `AGENTS.md` tym, że trafia do kontekstu częściej, żeby przypominać modelowi zasady – dlatego oba pliki muszą być bardzo zwięzłe.
 - **Steering** – koordynator koryguje workera w trakcie pracy, bez zatrzymywania go.
 - **Projekt limen** – gotowy przykład takiego układu: `limen init`, z agentem dopracowujemy `vision.md` i `styleguide.md`, instalujemy Pi i Herdr, prosimy Pi o implementację.
-- Koordynator to zapowiedź **warstwy asystenta** (sekcja 3) – agent, który zarządza wątkami za nas.
+- Koordynator to zapowiedź **asystenta** (sekcja 3) – agent, który zarządza wątkami za nas.
 
 > Agenci jak zmiany w fabryce: **nie rozmawiają ze sobą, tylko zostawiają notatki na tablicy** – każdy może je przeczytać, także po awarii.
 
@@ -493,7 +497,8 @@ Agent: w ramach uprawnień; czyta kod, historię i zasady zespołu; start → je
 | 3. Setup niezależny od harnessu | Co jest łatwo przenośne między harnessami? | `AGENTS.md`, skills, CLI i MCP |
 | 3. Setup niezależny od harnessu | Po co oddzielać UI od harnessu? | Przy zmianie harnessu zostają skróty, skille i workflow |
 | 3. Setup niezależny od harnessu | Jak zarządzać skillami na wielu maszynach? | Jedno repo z konfiguracją i metadanymi skilli, które agent sam rozsyła |
-| 3. Setup niezależny od harnessu | Co się dzieje z niższą warstwą abstrakcji? | Gdy pracujemy warstwę wyżej, niższą łatwiej wymienić |
+| 3. Setup niezależny od harnessu | Dlaczego warto pracować warstwę wyżej? | Gdy wątkami zarządza asystent, harness pod spodem staje się wymienny |
+| 3. Setup niezależny od harnessu | Czym asystent różni się od control plane? | W control plane wątkami zarządza człowiek z jednego UI, a asystent to agent, który zarządza nimi za nas |
 | 4. Prostota setupu | Dlaczego rozbudowany setup może szkodzić? | Logika wokół agenta może obniżać jakość lepszych modeli i nie widać, kto zawinił |
 | 4. Prostota setupu | Co zrobić, gdy agent wybiera złe narzędzie? | Poprawić opis narzędzia, zamiast dokładać kolejne narzędzia |
 | 4. Prostota setupu | Kiedy konfigurować harness? | Po trafieniu na problem, a nie przed pierwszym promptem |
