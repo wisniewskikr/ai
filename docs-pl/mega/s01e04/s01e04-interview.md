@@ -218,25 +218,6 @@ os: [darwin, linux]
 | **Self-configuration** – agent zmienia własne ustawienia, model, skróty, pisze rozszerzenia | Tak – Pi czyta swoją dokumentację i zmienia swój config | Tak – dodatkowo konfiguruje Herdr (workspace, taby, panele) |
 | **Zarządzanie instancjami** – agent uruchamia inne instancje i z nimi rozmawia | Częściowo – uruchomi `pi` przez bash, ale instancja nie jest interaktywna, nie widać jej stanu i ginie z terminalem | Tak – instancje w osobnych tabach, interaktywne, z widocznym stanem, przeżywają zamknięcie terminala |
 
-**Przykład: hierarchia w Herdr:**
-
-```
-Herdr Server            ← trzyma procesy, działa bez otwartego okna
-└── Workspace           ← jeden projekt
-    └── Tab             ← układ paneli, nie proces
-        ├── Pane → Agent (working – pracuje)
-        ├── Pane → Agent (blocked – czeka na człowieka)
-        └── Pane → Agent (done – skończył, nikt jeszcze nie sprawdził)
-```
-
-| Agenta można poprosić, żeby… | Przykład |
-|---|---|
-| Uruchomił innego agenta | Nowy worker do zadania (sekcja 6) |
-| Przekazał coś innemu agentowi | Poprawka dla workera w trakcie pracy |
-| Uporządkował workspace, taby i panele | Jeden tab na zadanie |
-| Zmienił prawie każde ustawienie | Model, skróty, rozszerzenia |
-| Przejrzał historię i zaproponował zmiany workflow | Powtarzające się problemy w wątkach |
-
 | Ograniczenie | Rozwiązanie |
 |---|---|
 | Jeden agent w jednym wątku robi jedną rzecz naraz | **Workery** (sekcja 6) – agent uruchamia kolejne instancje |
