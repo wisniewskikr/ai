@@ -52,6 +52,7 @@ User ↔ UI ↔ Harness ↔ API modeli
 
 - **UI** – aplikacja desktopowa (np. Codex app, Claude Code desktop), terminal (np. OpenCode, `claude`) albo osobna aplikacja (np. T3 Code).
 - **Możliwości harnessu** – memory, subagenty, workflow, narzędzia do edycji plików, połączenia MCP; harness informuje model, co jest dostępne.
+- **Coding agent** – agent wyspecjalizowany w pracy z kodem: harness daje modelowi narzędzia do edycji plików, uruchamiania komend i testów oraz pracy z git; np. Claude Code, Codex, OpenCode.
 - **Wstrzykiwany kontekst** – harness sam dokłada dane do kontekstu, np. `git status` na starcie wątku, więc model „wie” o usuniętych plikach, choć nikt mu nie powiedział.
 - **Lock-in** – dostawcy chcą, żebyśmy UI, harness, system prompt, skille i MCP widzieli jako jedno („to jest Claude”), bo wtedy trudniej odejść.
 - **Harness a model** – łatwiej zmienić model niż harness, bo w harnessie zostaje cały nasz workflow: skróty klawiszowe, miejsce skilli, zachowanie narzędzi.
@@ -206,7 +207,7 @@ os: [darwin, linux]
 
 **Self-management to zdolność agenta do konfigurowania samego siebie i zarządzania własnymi instancjami – zamiast ustawiać harness ręcznie, rozmawiamy z agentem o jego ustawieniach.**
 
-- **Pi** – harness, który działa jako coding agent w CLI i jako rdzeń własnego agenta w naszej aplikacji.
+- **Pi** – harness, który działa jako coding agent w terminalu (CLI) albo jako biblioteka, na której budujemy własnego agenta w naszej aplikacji.
 - **Rozszerzenia Pi** – zmieniają działanie Pi na niskim poziomie: cykl życia, własne narzędzia, komendy, skróty, obsługa zdarzeń, modyfikacja promptu; agent sam może je napisać.
 - **Herdr** – zarządza instancjami Pi i utrzymuje je przy życiu po zamknięciu terminala; to krok w stronę trwałych agentów do długich zadań.
 - **Dokumentacja dla agenta** – Pi i Herdr udostępniają dokumentację, którą agent czyta; najprostszy start: „przeczytaj dokumentację i zaproponuj ustawienia”.
@@ -486,6 +487,7 @@ Agent: w ramach uprawnień; czyta kod, historię i zasady zespołu; start → je
 | Sekcja | Pytanie | Krótka odpowiedź |
 |---|---|---|
 | 1. Harness | Czym jest harness? | Warstwą między UI a modelem, która zamienia generowany tekst na działania w systemie |
+| 1. Harness | Czym coding agent różni się od harnessu? | Coding agent to agent wyspecjalizowany w pracy z kodem, a harness to warstwa, która daje modelowi narzędzia i prowadzi pętlę agenta |
 | 1. Harness | Skąd model wie o zmianach w repo, choć mu o nich nie powiedziano? | Harness sam wstrzykuje do kontekstu dane, np. `git status` na starcie wątku |
 | 1. Harness | Dlaczego łatwiej zmienić model niż harness? | W harnessie zostaje cały workflow: skróty, skille, zachowanie narzędzi |
 | 1. Harness | Na czym polega lock-in harnessu? | Dostawca sprzedaje UI, harness, skille i MCP jako jeden produkt, więc trudno odejść |

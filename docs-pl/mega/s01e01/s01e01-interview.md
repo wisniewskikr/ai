@@ -905,6 +905,19 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 }
 ```
 
+### Rodzaje agentów
+
+**Rodzaje agentów to podział według dziedziny, w której agent się specjalizuje – pętla jest zawsze ta sama, różnią się narzędzia i kontekst.**
+
+| Rodzaj | Co robi | Przykłady |
+|---|---|---|
+| **Coding agent** | Czyta i edytuje kod, uruchamia komendy i testy, pracuje z git | Claude Code, Codex, OpenCode, Pi |
+| **Research agent** | Szuka informacji w wielu źródłach i pisze raport | Deep Research (ChatGPT, Gemini, Claude) |
+| **Browser / computer-use agent** | Steruje przeglądarką albo pulpitem: klika, pisze, robi zrzuty ekranu | ChatGPT Agent, Claude computer use |
+| **Agent obsługi klienta** | Odpowiada klientom i wykonuje akcje w systemach firmy, np. zwroty czy zmiany zamówień | Boty supportu |
+| **Agent danych** | Pisze zapytania i analizuje dane | Agenci SQL i analityczni |
+| **Osobisty asystent** | Zarządza pocztą, kalendarzem i notatkami | Asystenci z dostępem do e-maila i kalendarza |
+
 ---
 
 ## 19. Wnioski
@@ -974,4 +987,5 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | 17. Źródła narzędzi - Serwery MCP | CLI czy MCP? | CLI lokalnie, MCP na produkcji |
 | 17. Źródła narzędzi - Serwery MCP | Co poza narzędziami wystawia serwer MCP? | Resources (dane do przeczytania) i prompts (szablony poleceń) |
 | 18. Agent | Czym jest agent? | LLM w pętli: tool call kontynuuje, odpowiedź tekstowa kończy |
+| 18. Agent | Jakie są rodzaje agentów? | Według dziedziny: coding, research, browser / computer-use, obsługa klienta, dane, osobisty asystent – pętla ta sama, inne narzędzia |
 | 18. Agent | Czym są ambient, durable agents? | Zdalne agenty działające wg harmonogramu i zdarzeń, z bezpiecznymi narzędziami |
