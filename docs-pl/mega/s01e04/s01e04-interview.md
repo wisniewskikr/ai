@@ -364,20 +364,21 @@ herdr agent read        # czyta ekran workera i oddaje wynik koordynatorowi
 
 **Dobór modelu to decyzja, jaki model i jaki poziom reasoning dostaje każde zadanie – gdy agent zarządza innymi agentami, wystarczy dać mu rekomendacje, a on sam przydziela modele workerom.**
 
+**Pojęcia doboru modelu:**
+
+- **Model SOTA** (*state of the art*) – najlepszy dostępny w danej chwili; z nim pracujemy, gdy tylko się da.
+- **Reasoning** – model przed odpowiedzią generuje dodatkowe tokeny „myślenia” (rozbija problem, sprawdza warianty, poprawia się); daje lepsze wyniki w trudnych zadaniach, ale kosztuje więcej tokenów i czasu.
+- **Reasoning effort** – parametr, który ustawia, ile reasoning model może użyć (np. `low`, `medium`, `high`); nie ma jednej reguły, bo zależy od modelu, zadania i harnessu; benchmarki dają tylko punkt wyjścia, właściwy poziom sprawdzamy na własnych zadaniach.
+- **Cost per task** – koszt całego zadania, a nie ceny tokenu; niektóre modele generują dużo więcej tokenów reasoning albo potrzebują więcej czasu.
+- **Minimalna klasa modelu** – workflow wieloagentowe dobrze działają dopiero od nowszych modeli (mniej więcej od Opus 4.8); starsze i open-source (np. Qwen) mogą sobie z nimi nie poradzić.
+- **Granica prywatności** – przy prywatnych danych wyboru modelu nie zostawiamy koordynatorowi (ani żadnemu LLM), bo nie zrobi tego niezawodnie; prywatny projekt podłączamy **deterministycznie** (w konfiguracji, nie w prompcie) tylko do modelu open-source, bo modele sprytnie obchodzą nawet mocne zabezpieczenia.
+
 **Model i reasoning a koszt:**
 
 | | Wysoki reasoning | Niski reasoning |
 |---|---|---|
 | **Model SOTA** | Najlepszy wynik, domyślny wybór | Łatwiejsze zadania |
 | **Mniejszy model** | Taniej | Najtaniej |
-
-**Pojęcia doboru modelu:**
-
-- **Model SOTA** (*state of the art*) – najlepszy dostępny w danej chwili; z nim pracujemy, gdy tylko się da.
-- **Reasoning effort** – nie ma jednej reguły, bo zależy od modelu, zadania i harnessu; benchmarki dają tylko punkt wyjścia, właściwy poziom sprawdzamy na własnych zadaniach.
-- **Cost per task** – koszt całego zadania, a nie ceny tokenu; niektóre modele generują dużo więcej tokenów reasoning albo potrzebują więcej czasu.
-- **Minimalna klasa modelu** – workflow wieloagentowe dobrze działają dopiero od nowszych modeli (mniej więcej od Opus 4.8); starsze i open-source (np. Qwen) mogą sobie z nimi nie poradzić.
-- **Granica prywatności** – żaden LLM nie wybierze modelu niezawodnie, gdy w grę wchodzi prywatność; prywatny projekt podłączamy **deterministycznie** tylko do modelu open-source, bo modele sprytnie obchodzą nawet mocne zabezpieczenia.
 
 **Przykład: cena tokenu a koszt zadania:**
 
@@ -591,9 +592,10 @@ Agent: w ramach uprawnień; czyta kod, historię i zasady zespołu; start → je
 | 7. Koordynator i workery | Czym jest supervisor? | Prostą logiką, która pilnuje workera i zapisuje wynik joba, także po awarii |
 | 7. Koordynator i workery | Czym styleguide różni się od `AGENTS.md`? | Trafia do kontekstu częściej, żeby przypominać zasady, więc musi być bardzo zwięzły |
 | 7. Koordynator i workery | Co robi kod, a co tekst? | Kod startuje job, pilnuje go i wysyła notyfikację; resztę agenci czytają z tekstu |
+| 8. Dobór modelu | Czym jest reasoning? | Generowaniem przez model dodatkowych tokenów „myślenia” przed odpowiedzią – lepszy wynik w trudnych zadaniach kosztem tokenów i czasu |
 | 8. Dobór modelu | Jak obniżyć koszt bez utraty jakości? | Niższy reasoning albo mniejszy model do łatwiejszych zadań, sprawdzony na własnych zadaniach |
 | 8. Dobór modelu | Dlaczego cena tokenu nie wystarcza? | Modele zużywają różną liczbę tokenów na zadanie – liczy się cost per task |
-| 8. Dobór modelu | Czy LLM może wybierać model dla prywatnych danych? | Nie – potrzebna jest deterministyczna granica do modelu open-source |
+| 8. Dobór modelu | Czy koordynator (LLM) może wybierać model dla prywatnych danych? | Nie – prywatny projekt podłączamy do modelu open-source w konfiguracji, a nie decyzją LLM |
 | 9. Praca w zespole | Co zespół powinien dzielić w pracy z agentami? | Zasoby, bazę wiedzy, narzędzia przyjazne AI i automatyczne workflow |
 | 10. Praca w zespole - Wspólne zasoby | Jak dzielić skille w zespole? | Przez repo git, `npx skills` albo skills over MCP – byle były wspólne i aktualne |
 | 11. Praca w zespole - Wewnętrzna baza wiedzy | Kto utrzymuje wewnętrzną bazę wiedzy? | Agent na serwerze, uruchamiany przez harmonogram i zdarzenia, który porządkuje inbox |
