@@ -108,6 +108,8 @@ Format każdej sekcji merytorycznej:
   * na końcu sekcji szczegółowej: | Ograniczenie | Rozwiązanie |, które prowadzi do kolejnej sekcji
 * Procesy krok po kroku zapisujemy jako listę numerowaną
 * Formaty, komendy i przykłady zapisujemy w blokach kodu z krótkim podpisem (np. "**Przykład: lista narzędzi, pytanie, tool call i odpowiedź** (format Qwen, ChatML):")
+* Jeden blok kodu = jeden przykład. Różnych rzeczy (np. drzewa folderów i zawartości pliku) nie łączymy w jednym bloku, tylko dajemy każdej osobny blok z własnym podpisem. Gdy blok pokazuje fragment pliku, podpis mówi, z którego pliku pochodzi (np. "**Przykład: metadane skilla** (początek pliku `full-send/SKILL.md`):")
+* Powiązane przykłady muszą być ze sobą spójne: komentarz, nazwa folderu czy opis w jednym przykładzie nie może przeczyć treści drugiego (np. folder `universal/` z komentarzem "wszędzie", a w metadanych skilla zawężenie do trzech harnessów)
 * Przykłady pokazujemy tak, jak widzi je model (np. ChatML), a w powiązanych sekcjach używamy tego samego przykładu (np. pytanie "Jaki jest mój e-mail?"), żeby łatwo porównać warianty
 * Proste diagramy przepływu rysujemy w blokach kodu (np. "User ↔ Harness ↔ Serwer API ↔ Model")
 * Najważniejszą myśl sekcji wyróżniamy cytatem "> ...". Krótka analogia z życia ułatwia zapamiętanie (np. "jak foremka do ciastek: pilnuje kształtu, nie smaku")
@@ -130,6 +132,7 @@ Na koniec sprawdźmy:
 * czy podział na grupy jest widoczny w nagłówkach "(<Grupa>)" i czy sekcja przeglądowa wymienia wszystkie warianty i podaje kryterium podziału
 * czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
+* czy każdy blok kodu pokazuje jeden przykład z własnym podpisem i czy powiązane przykłady sobie nie przeczą
 * czy odnośniki w spisie treści pasują do nagłówków
 * czy każde odwołanie "(sekcja N)" wskazuje właściwą sekcję
 * czy każda sekcja merytoryczna ma wiersz we wnioskach i co najmniej jedno pytanie

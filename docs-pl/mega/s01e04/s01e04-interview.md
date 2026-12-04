@@ -141,19 +141,25 @@ Warstwa zarządzania agentami (control plane: T3 Code, Superset)
 - **Agent przepisuje format** – stare reguły Cursora czy skille w formacie jednego harnessu agent przepisze na format innego.
 - **Nowy harness najpierw „vanilla”** – sprawdzamy, jak działa bez naszego setupu, potem agent konfiguruje go według repo, a na końcu robimy drobne poprawki.
 
-**Przykład: repo z konfiguracją i metadane skilla:**
+**Przykład: układ skilli w repo z konfiguracją:**
 
 ```
 skills/
   claude-only/frontend-design/SKILL.md    # działa dobrze tylko z modelami Claude
-  universal/full-send/SKILL.md            # wszędzie
+  universal/full-send/SKILL.md            # wiele harnessów; dokładny zakres w metadanych skilla
+```
 
+**Przykład: metadane skilla** (początek pliku `universal/full-send/SKILL.md`):
+
+```
 ---
 name: full-send
 harness: [claude, codex, antigravity]
 os: [darwin, linux]
 ---
 ```
+
+- **Metadane skilla** – `name` to pole standardu `SKILL.md`, a `harness` i `os` to własne pola, które czyta agent rozsyłający skille (a nie harness); na tej podstawie każda maszyna dostaje tylko skille, które na niej zadziałają (`darwin` = macOS).
 
 **Warstwy abstrakcji** – kolejne poziomy, na których pracujemy z kodem; gdy przechodzimy poziom wyżej, poziom niżej łatwiej wymienić:
 
