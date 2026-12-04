@@ -335,27 +335,14 @@ herdr agent read        # czyta ekran workera i oddaje wynik koordynatorowi
 4. **Finish** – worker robi commit i raport, supervisor zapisuje wynik, koordynator dostaje „job ended”.
 5. **Land** – decydujesz, co wchodzi, a koordynator merguje i zamyka zadanie.
 
-**Elementy techniczne układu koordynator–workery:**
-
-| Element | Rola w układzie |
-|---|---|
-| **Git worktrees** | Każdy worker ma własną kopię kodu i własny branch, więc workery sobie nie przeszkadzają |
-| **Herdr** | Każdy worker ma własny tab; supervisor sprawdza przez Herdr, czy worker żyje |
-| **Rozszerzenia Pi** | W koordynatorze: obserwują foldery jobów i dodają do czatu wiadomość o końcu joba. W workerze: dostarczają poprawki koordynatora między tool callami (steering) i dają narzędzie do raportu końcowego |
-| **Pliki tekstowe** | Globalne zasady (vision, styleguide, tablica) dodawane do każdego promptu; zadanie każdej funkcji w jej tickecie |
-
-**Przepływ plików między koordynatorem, workerem i supervisorem:**
-
-```
-Koordynator ── ticket ─────► Spec (git: Planned → Active → Done) ◄── czyta ─────────── Worker
-Koordynator ── merge ──────► Branch (git)                        ◄── commit ────────── Worker
-Koordynator ◄── job ended ── Job record (ta maszyna)             ◄── postęp, raport ── Worker
-                                       ▲
-                                       └── wynik joba ── Supervisor
-```
-
 **Zasady i pliki układu koordynator–workery:**
 
+- **Git worktrees** – każdy worker ma własną kopię kodu i własny branch, więc workery sobie nie przeszkadzają.
+- **Herdr** – każdy worker ma własny tab; supervisor sprawdza przez Herdr, czy worker żyje.
+- **Rozszerzenia Pi** – w koordynatorze obserwują foldery jobów i dodają do czatu wiadomość o końcu joba; w workerze dostarczają poprawki koordynatora między tool callami (steering) i dają narzędzie do raportu końcowego.
+- **Ticket (spec)** – zadanie jednej funkcji w pliku w git; przechodzi przez stany Planned → Active → Done.
+- **Job record** – plik na maszynie, na której działa worker: worker zapisuje w nim postęp i raport, supervisor wynik joba, a koordynator dostaje z niego „job ended”.
+- **Pliki globalne** – vision, styleguide i tablica, dodawane do każdego promptu, żeby wszyscy agenci znali wspólne zasady.
 - **Kod tylko tam, gdzie tekst zawodzi** – kod startuje job, pilnuje go, zapisuje wynik i wysyła notyfikację; resztę (co budować, jak pisać, kiedy prosić o review) agenci czytają z tekstu.
 - **Vision** – opis produktu i kierunku, w którym zmierza; może mieć mapę funkcji z odnośnikami do opisów ważnych modułów.
 - **Styleguide** – zasady pisania kodu; różni się od `AGENTS.md` tym, że trafia do kontekstu częściej, żeby przypominać modelowi zasady – dlatego oba pliki muszą być bardzo zwięzłe.
