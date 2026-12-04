@@ -108,6 +108,7 @@ Format każdej sekcji merytorycznej:
   * rozwiązania: | Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja N) |
   * na końcu sekcji szczegółowej: | Ograniczenie | Rozwiązanie |, które prowadzi do kolejnej sekcji
 * Procesy krok po kroku zapisujemy jako listę numerowaną
+* Każda tabela, lista (punktowana i numerowana) i diagram ma nad sobą krótki pogrubiony podpis zakończony dwukropkiem, który mówi, co pokazuje (np. "**Cykl życia zadania:**", "**Role w układzie koordynator–workery:**"). Czytelnik ma od razu wiedzieć, czym jest element, bez domyślania się z kontekstu. Wyjątek: lista w "## Spis treści" nie ma podpisu, bo jego rolę pełni nagłówek
 * Formaty, komendy i przykłady zapisujemy w blokach kodu z krótkim podpisem (np. "**Przykład: lista narzędzi, pytanie, tool call i odpowiedź** (format Qwen, ChatML):")
 * Jeden blok kodu = jeden przykład. Różnych rzeczy (np. drzewa folderów i zawartości pliku) nie łączymy w jednym bloku, tylko dajemy każdej osobny blok z własnym podpisem. Gdy blok pokazuje fragment pliku, podpis mówi, z którego pliku pochodzi (np. "**Przykład: metadane skilla** (początek pliku `full-send/SKILL.md`):")
 * Powiązane przykłady muszą być ze sobą spójne: komentarz, nazwa folderu czy opis w jednym przykładzie nie może przeczyć treści drugiego (np. folder `universal/` z komentarzem "wszędzie", a w metadanych skilla zawężenie do trzech harnessów)
@@ -134,6 +135,7 @@ Na koniec sprawdźmy:
 * czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
 * czy każdy blok kodu pokazuje jeden przykład z własnym podpisem i czy powiązane przykłady sobie nie przeczą
+* czy każda tabela, lista i diagram (poza spisem treści) ma nad sobą pogrubiony podpis, który mówi, co pokazuje
 * czy odnośniki w spisie treści pasują do nagłówków
 * czy każde odwołanie "(sekcja N)" wskazuje właściwą sekcję
 * czy każda sekcja merytoryczna ma wiersz we wnioskach i co najmniej jedno pytanie
