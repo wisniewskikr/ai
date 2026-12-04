@@ -102,13 +102,27 @@ Z harnessem powiązane są elementy:
 
 ### Wybór harnessu według rodzaju
 
-**Wybór harnessu według rodzaju to podział według tego, ile chcemy skonfigurować sami, a ile dostać gotowe – nad oboma może stać opcjonalna warstwa, która zarządza agentami.**
+**Wybór harnessu według rodzaju to podział według tego, ile chcemy skonfigurować sami, a ile dostać gotowe.**
 
 | Rodzaj | Przykłady | Dla kogo |
 |---|---|---|
 | **Harness do głębokiej konfiguracji** | OpenCode, Pi, DeepSeek Agent | Chcemy dopasować setup na najniższym poziomie |
 | **Harness „z pudełka”** | Cursor, Devin, Dots | Chcemy jak najwięcej gotowe, w tym cloud agents i orkiestrację |
-| **Warstwa zarządzania agentami** (opcjonalna) | T3 Code, Superset (control plane); Grok Bot, Dots (ogólny harness) | Chcemy zarządzać wieloma coding agentami z jednego miejsca |
+
+### Warstwa zarządzania agentami
+
+**Warstwa zarządzania agentami to opcjonalna warstwa nad harnessem, z której uruchamiamy i śledzimy wiele sesji agentów, także z różnych harnessów – to inna oś niż podział „głęboka konfiguracja / z pudełka”, więc pasuje do obu.**
+
+- **Control plane** – warstwa zarządzania agentami w formie wspólnego UI nad coding agentami (np. T3 Code, Superset); przy zmianie harnessu zostaje workflow (sekcja 3).
+- **Harness do głębokiej konfiguracji a warstwa zarządzania agentami** – harness jej nie ma, więc budujemy ją sami (Pi + Herdr + koordynator, sekcje 5–7).
+- **Harness „z pudełka” a warstwa zarządzania agentami** – harness często ma ją wbudowaną (np. Dots, cloud agents i orkiestracja w Cursorze czy Devinie).
+
+```
+Warstwa zarządzania agentami (control plane: T3 Code, Superset)
+        │ zleca pracę, śledzi sesje
+        ├──► harness do głębokiej konfiguracji (Pi, OpenCode)
+        └──► harness „z pudełka” (Cursor, Devin)
+```
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
@@ -469,6 +483,7 @@ Agent: w ramach uprawnień; czyta kod, historię i zasady zespołu; start → je
 | 2. Wybór harnessu | Harness multiprovider czy natywny? | Multiprovider daje swobodę i wiele modeli do zadania; natywny jest lepiej dopasowany do modeli swojego dostawcy |
 | 2. Wybór harnessu | Po co kilka różnych modeli przy jednym zadaniu? | Różne modele myślą inaczej, więc drugi znajdzie w review to, co przeoczył pierwszy |
 | 2. Wybór harnessu | Jak być na bieżąco bez gonienia hype'u? | Śledzić laby i twórców narzędzi, a nowość brać pod uwagę, gdy przetrwa ponad miesiąc |
+| 2. Wybór harnessu | Czym warstwa zarządzania agentami różni się od harnessu? | Nie prowadzi pętli agenta, tylko stoi nad harnessami i z jednego miejsca uruchamia i śledzi wiele sesji agentów |
 | 3. Setup niezależny od harnessu | Co jest łatwo przenośne między harnessami? | `AGENTS.md`, skills, CLI i MCP |
 | 3. Setup niezależny od harnessu | Po co oddzielać UI od harnessu? | Przy zmianie harnessu zostają skróty, skille i workflow |
 | 3. Setup niezależny od harnessu | Jak zarządzać skillami na wielu maszynach? | Jedno repo z konfiguracją i metadanymi skilli, które agent sam rozsyła |
