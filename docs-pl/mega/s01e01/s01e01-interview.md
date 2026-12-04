@@ -21,8 +21,9 @@
 - [16. Źródła narzędzi - CLI](#16-źródła-narzędzi---cli)
 - [17. Źródła narzędzi - Serwery MCP](#17-źródła-narzędzi---serwery-mcp)
 - [18. Agent](#18-agent)
-- [19. Wnioski](#19-wnioski)
-- [20. Pytania](#20-pytania)
+- [19. Multiagenci](#19-multiagenci)
+- [20. Wnioski](#20-wnioski)
+- [21. Pytania](#21-pytania)
 
 ---
 
@@ -30,7 +31,7 @@
 
 **Cel wykładu:** zrozumieć, jak LLM faktycznie generuje tekst, żeby świadomie wykorzystywać mocne strony modeli, omijać ich słabości i skutecznie budować agentów AI.
 
-> Najpierw **silnik** (model, sekcje 1–6), potem **samochód** (harness, sekcja 7), na końcu **kierowca w trasie** (agent z narzędziami, sekcje 8–18).
+> Najpierw **silnik** (model, sekcje 1–6), potem **samochód** (harness, sekcja 7), potem **kierowca w trasie** (agent z narzędziami, sekcje 8–18), na końcu **flota z bazą** (multiagenci i środowisko, w którym działają, sekcja 19).
 
 **Jak łączą się sekcje:**
 
@@ -44,6 +45,7 @@
 - **8. Narzędzia → 9–13. Strategie narzędzi** – schematy narzędzi zajmują kontekst, więc pytamy, jak pokazać narzędzia modelowi.
 - **9–13. Strategie narzędzi → 14–17. Źródła narzędzi** – wiemy już, jak pokazać narzędzia, więc pytamy, skąd harness je bierze.
 - **14–17. Źródła narzędzi → 18. Agent** – gdy model ma narzędzia, a harness wywołuje je w pętli, powstaje agent.
+- **18. Agent → 19. Multiagenci** – jeden agent ma jedną pętlę i jeden kontekst, a jego proces ginie z terminalem, więc większą pracę dzielimy między wielu agentów i dajemy im środowisko, w którym działają równolegle i trwale.
 
 ---
 
@@ -918,9 +920,84 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | **Agent danych** | Pisze zapytania i analizuje dane | Agenci SQL i analityczni |
 | **Osobisty asystent** | Zarządza pocztą, kalendarzem i notatkami | Asystenci z dostępem do e-maila i kalendarza |
 
+| Ograniczenie | Rozwiązanie |
+|---|---|
+| Jeden agent ma jedną pętlę i jeden kontekst, robi jedną rzecz naraz, a jego proces ginie z terminalem | **Multiagenci** (sekcja 19) – koordynator, workery i środowisko uruchomieniowe |
+
 ---
 
-## 19. Wnioski
+## 19. Multiagenci
+
+**Multiagenci to układ wielu agentów, z których każdy ma własną pętlę (sekcja 18) i własny kontekst, a koordynator zleca pracę workerom – potrzebują środowiska, w którym ich procesy działają równolegle i trwale.**
+
+- **Koordynator** – agent, który rozmawia z Tobą, dzieli pracę i uruchamia workery przez narzędzie (np. CLI).
+- **Worker** – osobna, w pełni interaktywna instancja agenta z własną pętlą; może pracować w tle.
+- **Komunikacja przez pliki** – agenci nie rozmawiają ze sobą bezpośrednio, tylko zostawiają tickety, raporty i commity w plikach i git.
+
+| | Subagent (sekcja 6) | Worker |
+|---|---|---|
+| Gdzie żyje | W wątku rodzica | Osobny proces w środowisku uruchomieniowym |
+| Interakcja | Oddaje wynik jako `tool_result` i znika | Można do niego wejść w każdej chwili |
+| Start | Tool call rodzica | Także w tle, np. z harmonogramu albo webhooka |
+| Trwałość | Kończy się z wątkiem | Przeżywa zamknięcie terminala |
+
+### Środowisko uruchomieniowe dla multiagentów
+
+**Środowisko uruchomieniowe dla multiagentów to warstwa po stronie klienta, która trzyma procesy agentów, pokazuje ich stan i daje agentom API do uruchamiania innych agentów – sama ich nie koordynuje.**
+
+- **Herdr** – przykład takiego środowiska: serwer, który trzyma instancje Pi w panelach (pane = prawdziwy terminal) i utrzymuje je przy życiu po zamknięciu okna.
+- **Poza trasą do modelu** – nie przechodzi przez nie JSON, ChatML ani tokeny; strona dostawcy z sekcji 2 zostaje bez zmian.
+- **Dwie role** – obudowuje UI i harness każdego agenta, a dla koordynatora jest zwykłym narzędziem (`herdr agent start/prompt/read`), którym uruchamia workera.
+
+**Przykład: request z Herdr** (trasa z sekcji 2 uzupełniona o Herdr):
+
+```
+            Harmonogram / Webhook
+                     │ herdr agent start
+                     ▼
+   ┌─ Herdr Server (procesy, działa bez okna) ──────────┐
+   │  Pane 1                                            │
+Ty ┼──► UI ──► Harness (Pi, koordynator) ──JSON─────────┼──► Serwer API ──► Tokenizer ──► Model
+   │                    │                               │
+   │                    │ tool call: herdr CLI          │
+   │                    ▼                               │
+   │  Pane 2                                            │
+   │    UI ──► Harness (Pi, worker) ──JSON──────────────┼──► Serwer API ──► Tokenizer ──► Model
+   └────────────────────────────────────────────────────┘
+   └───────────────── harness (klient) ─────────────────┘   └───────── dostawca (serwer) ─────────┘
+```
+
+- Response wraca tą samą trasą do pane'a, z którego wyszedł request; wynik workera koordynator czyta z jego ekranu (`herdr agent read`), a nie przez API.
+
+| Środowisko uruchomieniowe robi | Środowisko uruchomieniowe nie robi |
+|---|---|
+| Trzyma procesy agentów, także po zamknięciu terminala | Nie decyduje, komu dać jakie zadanie |
+| Porządkuje agentów (workspace, taby, panele) | Nie wywołuje modelu |
+| Pokazuje stan: working, blocked, done | Nie merguje wyników i nie pilnuje końca joba |
+| Daje agentom CLI do uruchamiania innych agentów | Nie dzieli pracy – to rola koordynatora |
+
+> Środowisko uruchomieniowe to **hala z warsztatami**: daje każdemu agentowi stanowisko i tabliczkę ze statusem, ale **kierownikiem zmiany jest koordynator**.
+
+### Rodzaje środowisk uruchomieniowych dla multiagentów
+
+**Rodzaje środowisk uruchomieniowych dla multiagentów to podział według tego, gdzie żyją procesy agentów i jak bardzo agenci są od siebie odizolowani.**
+
+| Rodzaj | Przykłady | Gdzie żyją agenci | Czym się wyróżnia |
+|---|---|---|---|
+| **Multipleksery terminali** | `tmux`, Zellij | Sesje na Twojej maszynie | Ogólne narzędzia, nie zrobione pod agentów, bez statusu agenta |
+| **Serwery agentów w terminalu** | Herdr | Panele serwera na Twojej maszynie | Jak multiplekser, ale pod agentów: status, CLI dla agenta, procesy przeżywają zamknięcie okna |
+| **Terminale pod agentów** | cmux, Warp | Okno terminala | Wygodny podgląd wielu agentów, ale zwykle bez serwera, który trzyma procesy |
+| **Lokalne aplikacje nad harnessami** | Claude Squad, Conductor, Superset, T3 Code | Lokalnie, każdy agent we własnym git worktree | Gotowe UI i izolacja kodu; sterujesz Ty, a nie agent |
+| **Cloud agents** | Codex cloud, Cursor cloud agents, Devin, Claude Code on the web | Własna maszyna lub kontener u dostawcy | Pełna izolacja i nie blokują Twojego komputera; środowisko wybiera dostawca |
+| **Sandboxy i kontenery** | Docker, devcontainers, E2B, Daytona, Modal | Kontener albo mikro-VM, lokalnie lub w chmurze | Izolacja i bezpieczeństwo – fundament, na którym budujemy własne środowisko |
+| **Durable execution** | Temporal, Inngest | Serwer workflow | Długie zadanie przetrwa awarię i wznowi się od miejsca przerwania |
+
+- **Kryteria dobrego środowiska** – trwałość (procesy przeżywają zamknięcie okna), izolacja (worktree, kontener, VM), widoczny stan agenta i API dla agenta (CLI albo MCP); Herdr spełnia wszystkie, izolację kodu – razem z git worktrees.
+- Narzędzia zmieniają się co kilka tygodni, a kategorie i kryteria zostają.
+
+---
+
+## 20. Wnioski
 
 | Sekcja | Wniosek |
 |---|---|
@@ -938,11 +1015,12 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | 9–13. Strategie narzędzi | **Im mniej o narzędziach w kontekście, tym taniej** – ale tym więcej model musi zgadnąć lub doczytać. |
 | 14–17. Źródła narzędzi | **Źródło narzędzia** (własne, CLI, MCP) zmienia pracę harnessu, nie to, co widzi model. |
 | 18. Agent | **Pętla + narzędzia = agent.** |
+| 19. Multiagenci | Multiagenci potrzebują **środowiska uruchomieniowego**, które **trzyma procesy i stan** agentów, ale pracę dzieli **koordynator**, a nie środowisko. |
 | Całość | **Harness ukrywa mechanikę**, a mechanika jest stabilna od 2022 – pozwala **rozumować od pierwszych zasad**. |
 
 ---
 
-## 20. Pytania
+## 21. Pytania
 
 | Sekcja | Pytanie | Krótka odpowiedź |
 |---|---|---|
@@ -989,3 +1067,7 @@ for (let step = 0; step < 40; step++) {                     // limit kroków
 | 18. Agent | Czym jest agent? | LLM w pętli: tool call kontynuuje, odpowiedź tekstowa kończy |
 | 18. Agent | Jakie są rodzaje agentów? | Według dziedziny: coding, research, browser / computer-use, obsługa klienta, dane, osobisty asystent – pętla ta sama, inne narzędzia |
 | 18. Agent | Czym są ambient, durable agents? | Zdalne agenty działające wg harmonogramu i zdarzeń, z bezpiecznymi narzędziami |
+| 19. Multiagenci | Czym worker różni się od subagenta? | Worker to osobny, interaktywny proces, który przeżywa zamknięcie terminala; subagent żyje w wątku rodzica |
+| 19. Multiagenci | Czym jest środowisko uruchomieniowe dla multiagentów? | Warstwą po stronie klienta, która trzyma procesy agentów, pokazuje ich stan i daje im API do uruchamiania innych agentów |
+| 19. Multiagenci | Czy Herdr koordynuje agentów? | Nie – hostuje ich procesy; pracę dzieli koordynator |
+| 19. Multiagenci | Jakie są rodzaje środowisk uruchomieniowych? | Multipleksery, serwery agentów (Herdr), terminale pod agentów, lokalne aplikacje, cloud agents, sandboxy, durable execution |

@@ -213,6 +213,11 @@ os: [darwin, linux]
 - **Dokumentacja dla agenta** – Pi i Herdr udostępniają dokumentację, którą agent czyta; najprostszy start: „przeczytaj dokumentację i zaproponuj ustawienia”.
 - **Self-configuration** – jedna z najważniejszych cech aplikacji generatywnych i agentów.
 
+| Część self-management | Samo Pi | Pi + Herdr |
+|---|---|---|
+| **Self-configuration** – agent zmienia własne ustawienia, model, skróty, pisze rozszerzenia | Tak – Pi czyta swoją dokumentację i zmienia swój config | Tak – dodatkowo konfiguruje Herdr (workspace, taby, panele) |
+| **Zarządzanie instancjami** – agent uruchamia inne instancje i z nimi rozmawia | Częściowo – uruchomi `pi` przez bash, ale instancja nie jest interaktywna, nie widać jej stanu i ginie z terminalem | Tak – instancje w osobnych tabach, interaktywne, z widocznym stanem, przeżywają zamknięcie terminala |
+
 **Przykład: hierarchia w Herdr:**
 
 ```
