@@ -96,12 +96,14 @@ Ty ──(mniej czasu)──────────► Twoja praca
 **Przykład: workflow bez linijki kodu** (prompt, z którego agent sam zrobił zadanie cykliczne):
 
 ```
-Every day at 9:00 p.m., do the following:
-Spin up a set of Haiku 5.5 delegates to look at pull requests that had activity
-in the last 24 hours. Do a brief audit for mergeability, value and novelty.
-If any look mergeable, have Opus 5.5 and Soul delegates verify them.
-Come back with a short list of 8 or fewer PRs worth merging or taking over.
-Ask if anything is unclear. Otherwise, do a test run before we set up the schedule.
+Codziennie o 21:00 zrób, co następuje:
+Uruchom grupę delegatów Haiku 5.5, którzy przejrzą pull requesty z aktywnością
+w ciągu ostatnich 24 godzin. Zrób krótki audyt: czy da się je zmergować, jaką mają
+wartość i czy wnoszą coś nowego. Jeśli któreś wyglądają na gotowe do merge'a,
+niech sprawdzą je delegaci Opus 5.5 i Soul.
+Wróć z krótką listą maksymalnie 8 PR-ów wartych merge'a albo przejęcia.
+Jeśli coś jest niejasne, zapytaj. W przeciwnym razie zrób próbny przebieg,
+zanim ustawimy harmonogram.
 ```
 
 - Projekt open source dostaje nawet **800–1000 PR-ów dziennie** – człowiek nie przejrzy ich ręcznie, agent tak.
@@ -187,17 +189,17 @@ Skille repo       – zasady projektu dla wszystkich kontrybutorów
 ```markdown
 ---
 name: full-send
-description: Only trigger if the user requests full send.
+description: Uruchamiaj tylko, gdy użytkownik prosi o full send.
 ---
-The user is not watching the thread. Complete the work end-to-end autonomously.
-You own the work from its current state to a merged PR.
+Użytkownik nie śledzi wątku. Wykonaj całą pracę samodzielnie, od początku do końca.
+Odpowiadasz za pracę od obecnego stanu aż do zmergowanego PR-a.
 
-1. Make the change.
-2. Prove the change works (verify-changes skill).
-3. Get feedback with the soul-loop skill.
-4. File a PR with the file-pr skill.
-5. Babysit the PR until reviewers and CI are green (babysit-pr skill).
-6. Merge.
+1. Wprowadź zmianę.
+2. Udowodnij, że zmiana działa (skill verify-changes).
+3. Zbierz feedback skillem soul-loop.
+4. Załóż PR skillem file-pr.
+5. Pilnuj PR-a, aż review i CI będą zielone (skill babysit-pr).
+6. Zrób merge.
 ```
 
 **Porównanie skilli workflow:**
@@ -225,9 +227,9 @@ You own the work from its current state to a merged PR.
 **Przykład: dobry i zły przykład w skillu** (fragment pliku `file-pr/SKILL.md`):
 
 ```markdown
-Prefer a concise, human-readable title that explains why the change matters.
-Bad:  Perf server: Negotiate per-message deflate on the WebSocket
-Good: Perf server: Cut WebSocket frame size by 70%+ with gzipping
+Wybieraj zwięzły, czytelny dla człowieka tytuł, który wyjaśnia, dlaczego zmiana jest ważna.
+Źle:    Perf server: Negocjacja per-message deflate na WebSockecie
+Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 ```
 
 > Skille-klocki są jak **klocki LEGO**: każdy prosty, ale razem budują dowolny workflow – i działają w każdym harnessie i z każdym modelem.
