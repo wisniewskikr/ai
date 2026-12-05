@@ -181,7 +181,7 @@ Skille workflow   – full-send, full-stop
 Skille-klocki     – soul-loop, file-pr, babysit-pr, verify-changes, comment-format, file-upload
    │
    ▼
-Skille repo       – zasady projektu dla wszystkich kontrybutorów
+Skille projektu   – zasady projektu dla wszystkich kontrybutorów
 ```
 
 **Przykład: skill workflow** (początek pliku `full-send/SKILL.md`, skrót):
@@ -214,8 +214,8 @@ Odpowiadasz za pracę od obecnego stanu aż do zmergowanego PR-a.
 
 | Miejsce | Kiedy | Przykład |
 |---|---|---|
-| Globalnie | Skill przydaje się w więcej niż jednym repo; skille workflow trzymamy raczej ogólne | `soul-loop`, `full-send` |
-| W repo | Skill chroni Ciebie i innych kontrybutorów przed błędami, których nie da się zablokować kodem | `comment-format` – każdy komentarz agenta podaje model i harness |
+| Globalnie | Skill przydaje się w więcej niż jednym projekcie; skille workflow trzymamy raczej ogólne | `soul-loop`, `full-send` |
+| W projekcie | Skill chroni Ciebie i innych kontrybutorów przed błędami, których nie da się zablokować kodem | `comment-format` – każdy komentarz agenta podaje model i harness |
 
 **Zasady pisania skilli:**
 
@@ -531,7 +531,7 @@ Niezaufane wejście            Agent            Podłączony dostęp
 | 4. Workflow - Rozwiązania ograniczeń | Jak często poprawiać skille? | Na bieżąco – skill nieedytowany od miesięcy to sygnał ostrzegawczy |
 | 5. Kompozycja skilli | Jak budować złożone workflowy ze skilli? | Z małych skilli-klocków z jedną odpowiedzialnością, które wołają skille workflow, a prompt wybiera ścieżkę |
 | 5. Kompozycja skilli | Czym różni się Full Send od Full Stop? | Full Send kończy merge'em bez człowieka, Full Stop zatrzymuje się na gotowym PR-ze do oceny |
-| 5. Kompozycja skilli | Kiedy skill globalny, a kiedy w repo? | Globalny, gdy przydaje się w wielu repo; w repo, gdy chroni kontrybutorów przed błędami w tym projekcie |
+| 5. Kompozycja skilli | Kiedy skill globalny, a kiedy w projekcie? | Globalny, gdy przydaje się w wielu projektach; w projekcie, gdy chroni kontrybutorów przed błędami w tym projekcie |
 | 5. Kompozycja skilli | Jak skutecznie sterować agentem w skillu? | Pokazać zły przykład (co zrobiłby sam) i dobry (czego chcemy) |
 | 6. Prompting wider | Czym różni się prompting wider od deeper? | Deeper zwiększa trudność problemu, wider – zakres pracy od zgłoszenia do gotowego PR-a |
 | 7. Samoweryfikacja | Dlaczego testy nie wystarczą do weryfikacji pracy agenta? | Agent łatwo je ogra; musi też używać aplikacji jak człowiek i znać oczekiwania użytkowników |
