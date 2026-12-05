@@ -354,7 +354,15 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 | Wdrożenie | Gotowe od razu | Godzina–dwie z przewodnikiem, który przechodzimy razem z agentem |
 | Kontrola | Środowisko wybiera dostawca | Pełna – własna maszyna, wiele agentów, wiele VPS-ów |
 
-**Elementy własnego układu zdalnego:**
+**Pojęcia własnego VPS-a:**
+
+- **VPS (Virtual Private Server)** – wirtualny serwer wynajmowany u dostawcy chmury; działa całą dobę i ma własny system, dostęp root i publiczny IP.
+- **Limen** – otwartoźródłowy koordynator agentów programistycznych (S01E04): koordynator zleca zadania workerom, każdy worker pracuje we własnym git worktree, a agenci komunikują się przez pliki.
+- **Sieć Tailscale (tailnet)** – prywatna sieć VPN na WireGuardzie; desktop, telefon i VPS widzą się w niej po prywatnych adresach, a z internetu są niewidoczne.
+- **Moshi** – terminal na telefon do zdalnej pracy z agentami; przez Moshi Hooks agent na VPS wysyła powiadomienie push, gdy nas potrzebuje.
+- **ntfy** – otwartoźródłowa usługa powiadomień push; agent wysyła wiadomość zwykłym żądaniem HTTP na wybrany temat (topic), a aplikacja na telefonie, która go subskrybuje, ją pokazuje.
+
+**Elementy układu z własnym VPS-em:**
 
 | Element | Rola |
 |---|---|
@@ -365,7 +373,7 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 | **GitHub App** | Agenci dostępni w issues i PR-ach wybranych repo (np. wywołanie `@limen` w PR-ze) |
 | **Sekrety** | 1Password CLI, Bitwarden – agent używa sekretu przez referencję, bez wkładania go do kontekstu |
 
-**Konfiguracja VPS z agentem (skrót):**
+**Konfiguracja własnego VPS-a z agentem (skrót):**
 
 1. **Ty:** instalujesz Tailscale, Herdr i Limen na desktopie; tworzysz trzy klucze SSH – `admin` (root przez Tailscale), `break-glass` (root przez publiczny IP), `worker` (bez sudo, przez Tailscale).
 2. **Ty:** kupujesz VPS i wgrywasz klucz `break-glass`.
@@ -375,7 +383,7 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 6. **Ty + AI:** parujecie powiadomienia na telefon; AI włącza codzienny `limen prune`, który usuwa zakończone worktree.
 7. **Ty + AI:** tworzycie GitHub App i podłączacie ją do repo; test przez `@limen` w PR-ze.
 
-**Układ zdalny w prywatnej sieci:**
+**Układ z własnym VPS-em w prywatnej sieci:**
 
 ```
 ┌─ Tailnet (prywatna) ─────────────────────────────────────────┐
