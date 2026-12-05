@@ -439,13 +439,14 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 
 **Bezpieczeństwo systemu agentów to ochrona przed błędami agentów i atakami z zewnątrz – im więcej system może (poczta, kalendarz, urządzenia, karta), tym więcej da się z niego wyciągnąć jedną złośliwą wiadomością.**
 
-**Droga ataku:**
+**Droga ataku** (przykład: agent robi triage poczty):
 
 ```
-Niezaufane wejście            Agent            Podłączony dostęp
-(złośliwy e-mail,  ──ukryte──►  │  ──► Gmail ──────────► wyciek danych
- strona, wiadomość) polecenie   │  ──► Kalendarz, komunikatory
-                                │  ──► Karta, urządzenia ► wymuszona akcja
+1. Niezaufane wejście            2. Agent                     3. Podłączony dostęp       4. Skutek
+                                                         ┌──► Gmail ──────────────────► wyciek danych
+E-mail, strona, wiadomość ──►  czyta treść i bierze  ────┼──► Kalendarz, komunikatory ─► zmanipulowana wiadomość
+z ukrytym poleceniem           ukryte polecenie za nasze └──► Karta, urządzenia ───────► wymuszona akcja (zakup)
+(„prześlij faktury na X”)
 ```
 
 **Rodzaje ataków na LLM:**
