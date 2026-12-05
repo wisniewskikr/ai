@@ -280,11 +280,13 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 **Pętla samoweryfikacji:**
 
 ```
-Ty ◄──raport── Agent ──buduje i zmienia──► Aplikacja
-   ──decyzje──►  ▲                              ▲
-                 │ wyniki                       │ testują
-                 └──────────── Sprawdzanie ─────┘
-                 (unit, E2E, użycie jak człowiek, oczekiwania użytkowników)
+        1. zadanie i decyzje
+   Ty ─────────────────────► Agent ──2. buduje i zmienia──► Aplikacja
+      ◄────────────────────    ▲                                │
+        5. raport              │ 4. wyniki                      │ 3. testy
+                               │ (błąd → wróć do 2)             ▼
+                               └────────────────────────── Sprawdzanie
+                               (unit, E2E, użycie jak człowiek, oczekiwania użytkowników)
 ```
 
 > **Zaufanie się zdobywa, a nie dostaje** – agentowi ufamy tylko wtedy, gdy sam sprawdził pracę obserwacją, a nie tylko zielonym testem.
