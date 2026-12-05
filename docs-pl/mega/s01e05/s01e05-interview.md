@@ -299,20 +299,20 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 
 ## 8. System agentów
 
-**System agentów to wszystko, co sprawia, że agenci budują i utrzymują narzędzia po naszej myśli bez powtarzania poleceń – my kształtujemy kilka rzeczy (zasady, środowisko, prymitywy), a agenci budują resztę.**
+**System agentów to wszystko, co sprawia, że agenci budują i utrzymują narzędzia po naszej myśli bez powtarzania poleceń – my kształtujemy zasady, środowisko i prymitywy, a agenci rozwijają resztę: kontekst, skille, bazę wiedzy, issue tracking i narzędzia.**
 
 **Elementy systemu agentów:**
 
 | Rola | Element | Co daje |
 |---|---|---|
-| Kształtujemy my | **Zasady** | Wymagania, granice i kierunek – nie jeden plik, tylko wszystko, co ustawia zachowanie agenta |
-| Kształtujemy my | **Środowisko** | Przestrzeń, w której agent porusza się swobodnie, ale w granicach zasad |
-| Kształtujemy my | **Prymitywy** | Ogólne klocki, które agent łączy na różne sposoby bez ich zmieniania |
-| Komponenty | **Kontekst globalny i lokalny** | Cele, reguły, preferencje – na naszej maszynie i zdalnie, do dzielenia z zespołem |
-| Komponenty | **Skille i generatory** | Rosną dzięki nawykom i rutynom, które skanują historię sesji, issue trackery i logi CI/CD, proponują nowe skille, poprawiają i archiwizują stare |
-| Komponenty | **Baza wiedzy** | Dostępna zdalnie dla wszystkich agentów; zmieniają ją tylko wyznaczeni agenci |
-| Komponenty | **Issue tracking** | Specyfikacje, opisy błędów, ADR – co budujemy, co zbudowaliśmy i co zbudujemy |
-| Komponenty | **Stos narzędzi** | Własne narzędzia MCP / CLI, które system sam rozwija według tych samych zasad i prymitywów |
+| Człowiek | **Zasady** | Wymagania, granice i kierunek – nie jeden plik, tylko wszystko, co ustawia zachowanie agenta |
+| Człowiek | **Środowisko** | Przestrzeń, w której agent porusza się swobodnie, ale w granicach zasad |
+| Człowiek | **Prymitywy** | Ogólne klocki, które agent łączy na różne sposoby bez ich zmieniania |
+| Agenci AI | **Kontekst globalny i lokalny** | Cele, reguły, preferencje – na naszej maszynie i zdalnie, do dzielenia z zespołem |
+| Agenci AI | **Skille i generatory** | Rosną dzięki nawykom i rutynom, które skanują historię sesji, issue trackery i logi CI/CD, proponują nowe skille, poprawiają i archiwizują stare |
+| Agenci AI | **Baza wiedzy** | Dostępna zdalnie dla wszystkich agentów; zmieniają ją tylko wyznaczeni agenci |
+| Agenci AI | **Issue tracking** | Specyfikacje, opisy błędów, ADR – co budujemy, co zbudowaliśmy i co zbudujemy |
+| Agenci AI | **Stos narzędzi** | Własne narzędzia MCP / CLI, które system sam rozwija według tych samych zasad i prymitywów |
 
 - **Prymitywy jak filozofia UNIX** – małe narzędzia, każde robi jedną rzecz dobrze i łączy się z innymi przez wspólny interfejs.
 - **Agenci budują** – narzędzia, ich utrzymanie, właściwą pracę i weryfikację (sekcja 7); to „wysokie zaufanie, poza naszą głową”.
@@ -321,13 +321,18 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 **Przykład: dwóch agentów łączy te same prymitywy na różne sposoby:**
 
 ```
-┌─ Zasady ─────────────────────────────────────────┐
-│  Środowisko                                      │
-│   prymitywy: [Search] [Read] [Transform] [Write] │
-│   Agent A:    Search → Read ───────────→ Write   │
-│   Agent B:             Read → Transform → Write  │
-└──────────────────────────────────────────────────┘
+┌─ Zasady (granice i kierunek) ──────────────────────────────┐
+│  ┌─ Środowisko (gdzie agent działa) ────────────────────┐  │
+│  │  Wspólne prymitywy:                                  │  │
+│  │           [Search]   [Read]   [Transform]   [Write]  │  │
+│  │                                                      │  │
+│  │  Agent A:  Search ──► Read ────────────────► Write   │  │
+│  │  Agent B:             Read ──► Transform ──► Write   │  │
+│  └──────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────┘
 ```
+
+- Ten sam zestaw klocków, różne połączenia – agent pomija klocki, których nie potrzebuje.
 
 > Nie budujemy każdego narzędzia ręcznie – **budujemy system, który pozwala agentom generować i utrzymywać narzędzia za nas**.
 
