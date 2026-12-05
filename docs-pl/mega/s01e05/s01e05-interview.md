@@ -248,16 +248,6 @@ Dobrze: Perf server: Ramki WebSocket mniejsze o ponad 70% dzięki kompresji gzip
 | Granica | Jak głęboko model umie rozumować | Jak daleko agent dojdzie bez człowieka |
 | Co trzeba zbudować | Lepszy model, reasoning | Workflowy i weryfikację (sekcje 5, 7) |
 
-**Poszerzanie pracy z AI w czasie:**
-
-1. Autouzupełnianie kodu.
-2. Edycja zaznaczonego fragmentu (np. Cmd+K).
-3. Agent, któremu wskazujemy pliki do zmiany.
-4. Agent, który sam widzi otwarte pliki.
-5. Agent dostaje screenshot wiadomości o błędzie i oddaje PR z nagraniem błędu i nagraniem poprawki.
-
-- Jeśli wciąż mówisz agentowi, który plik edytować, i sprawdzasz każdą linię przed PR-em – tej zmiany potrzebujesz najbardziej.
-
 | Ograniczenie | Rozwiązanie |
 |---|---|
 | Im dłużej agent pracuje sam, tym mniej widzimy, czy wynik jest dobry | **Samoweryfikacja** (sekcja 7) – agent nie woła nas, dopóki sam nie sprawdzi zmiany |
