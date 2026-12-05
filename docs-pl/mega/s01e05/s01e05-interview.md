@@ -90,7 +90,7 @@ Ty ──(mniej czasu)──────────► Twoja praca
 - **Daily brief** – spersonalizowany newsletter albo nagranie (text-to-speech) każdego ranka.
 - **Research report** – agent bada temat i wysyła raport w PDF.
 - **Triage e-maili** – agent porządkuje pocztę i szkicuje odpowiedzi.
-- **Soul Loop** – review zmian przez model innej rodziny przed PR-em (sekcja 4).
+- **Soul Loop** – review zmian przez model innej rodziny przed PR-em (sekcja 5).
 - **Triage PR-ów o 21:00** – codzienny przegląd setek PR-ów z krótką listą do merge'a (przykład poniżej).
 
 **Przykład: workflow bez linijki kodu** (prompt, z którego agent sam zrobił zadanie cykliczne):
@@ -154,17 +154,6 @@ create_facebook_ad(product, audience)
 // Narzędzie uogólnione – skill specjalizuje je parametrami
 generate_creation(format: "facebook_ad", brief: "...")
 ```
-
-**Ewolucja skilla Soul Loop (review zmian przez model innej rodziny):**
-
-1. „Use Soul to review your work. Keep addressing feedback until you both agree.” + przykład wywołania Codex CLI.
-2. Problem: kończył na „oba modele się zgadzają” → dopisane „When you both agree, file a pull request”.
-3. Problem: automatyczni recenzenci (np. CodeRabbit, Greptile) łapali kolejne błędy → „Babysit the PR until all automated reviewers and CI are green”.
-4. Problem: zbyt długie pętle i rozrost zakresu → „Stop after three loops if you can't agree. Push back on nits”.
-5. Problem: Claude wołał Codex przez subagenta i czytał całą historię Codexa (rozdęty kontekst, wyższy rachunek) → własny subagent z modelem Soul.
-6. Nowa możliwość harnessu → „Use the delegate tool” (a nie „new thread”) + poprawione opisy MCP.
-
-> Skill, którego **nie edytowałeś od miesięcy**, to sygnał ostrzegawczy – świat modeli i harnessów zmienia się szybciej.
 
 - Projektowanie abstrakcji znamy z programowania – nowy jest tylko agent, który robi za nas dużą część pracy.
 
