@@ -128,7 +128,7 @@ Na koniec sprawdźmy:
 * czy czytając same nagłówki i tezy sekcji po kolei, dostajemy spójną historię, w której każda sekcja wynika z poprzedniej. Jeśli nie, zmieniamy kolejność lub podział sekcji
 * czy teza każdej sekcji merytorycznej i każdej podsekcji "### <Nazwa>" zaczyna się od wyjaśnienia tytułu ("<Nazwa> to ...")
 * czy nazwa każdej podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji (np. "Skill osobistej bazy wiedzy", a nie "Skill bazy wiedzy")
-* czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji
+* czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji. Pojęcie użyte przed swoją sekcją szczegółową dostaje krótką definicję na liście elementów w pierwszej sekcji, z odwołaniem do sekcji szczegółowej (np. reasoning: używany w sekcjach 3–4 jako ustawienie i blok `thinking`, opisany w sekcji 6)
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy każde przejście między sekcjami ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
 * czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
