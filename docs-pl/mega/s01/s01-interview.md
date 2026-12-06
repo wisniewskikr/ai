@@ -136,12 +136,13 @@ Z LLM powiązane są elementy:
 4. **ChatML** – format treningowy, w którym rozmowa (role, wiadomości, narzędzia) jest jednym tekstem z tokenami specjalnymi (np. `<|im_start|>`, `<|im_end|>`); serwer API składa go z JSON-a, a model tylko go „dokańcza” (sekcja 3).
 5. **Role** – autor wiadomości w historii: `system` (instrukcje), `user`, `assistant`, często `tool` (wynik narzędzia); model rozumie tylko role, które zna z formatu treningowego.
 6. **Kontekst** – cały tekst, który model widzi w jednym requeście: system prompt, historia rozmowy, wyniki narzędzi i definicje narzędzi; to „pamięć robocza” modelu, a jego limit to context window (sekcja 5).
-7. **Przepływ danych** – droga requestu i response przez harness i serwer API – sekcja 2.
-8. **Wejście** – droga requestu: JSON i format treningowy (ChatML) – sekcja 3.
-9. **Wyjście** – droga response: tokeny, ChatML i JSON – sekcja 4.
-10. **Ograniczenia** – czego model nie potrafi – sekcja 5.
-11. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 6.
-12. **Obudowa** – harness – sekcja 7.
+7. **Reasoning** – tryb, w którym model przed odpowiedzią generuje tokeny „myślenia” (thinking tokens); trafiają one do kontekstu, więc to nadal zwykłe dopisywanie tokenów, a nie osobny mechanizm. Poziom reasoning (effort) to ustawienie requestu: więcej myślenia = zwykle lepszy wynik, ale drożej i wolniej (sekcje 3–4, 6).
+8. **Przepływ danych** – droga requestu i response przez harness i serwer API – sekcja 2.
+9. **Wejście** – droga requestu: JSON i format treningowy (ChatML) – sekcja 3.
+10. **Wyjście** – droga response: tokeny, ChatML i JSON – sekcja 4.
+11. **Ograniczenia** – czego model nie potrafi – sekcja 5.
+12. **Rozwiązania ograniczeń** – jak sobie z nimi radzić – sekcja 6.
+13. **Obudowa** – harness – sekcja 7.
 
 ---
 
