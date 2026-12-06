@@ -106,14 +106,15 @@ Agent: Niestety nie mogę sprawdzić dostępności ani zrealizować wymiany.
 - **Stan** (*state*) – wątek, kontekst, konfiguracja i zmienne pętli.
 - **Model** – obsługa wywołań API dostawcy (sekcja 2).
 - **Narzędzia** – lista schematów dla modelu i funkcji, które pętla uruchamia, gdy model wybierze narzędzie (sekcja 7).
-- **Hooki** – funkcje wywoływane między krokami, np. do obserwowalności, compaction (sekcja 5) albo przetwarzania plików.
+- **Hooki** – funkcje wywoływane w stałych punktach pętli: przed i po wywołaniu modelu oraz przed i po narzędziu (np. compaction – sekcja 5, zgody, obserwowalność, przetwarzanie plików). Zestaw hooków zależy od harnessu i może być większy, np. hook na starcie sesji (wczytanie kontekstu projektu) albo przed compaction (zapis ważnych informacji, zanim wypadną z historii).
 
 **Obrót pętli agenta krok po kroku:**
 
 1. Hook przed modelem może zmienić stan (np. skompresować historię).
 2. Pętla wysyła modelowi kontekst: instrukcje, historię i schematy narzędzi.
-3. Model zwraca tool call → pętla uruchamia narzędzie (hooki przed i po narzędziu) i dopisuje wynik do historii → wraca do kroku 1.
-4. Model zwraca sam tekst → pętla kończy run i oddaje odpowiedź.
+3. Hook po modelu może sprawdzić odpowiedź (np. guardrails, logi tokenów).
+4. Model zwraca tool call → pętla uruchamia narzędzie (hooki przed i po narzędziu) i dopisuje wynik do historii → wraca do kroku 1.
+5. Model zwraca sam tekst → pętla kończy run i oddaje odpowiedź.
 
 **Diagram pętli agenta:**
 
@@ -132,6 +133,7 @@ async function run(messages) {
   for (let step = 0; step < maxSteps; step++) {          // limit kroków
     await hooks.beforeModel(messages);                    // np. compaction
     const reply = await model({ messages, tools: schemas });
+    await hooks.afterModel(reply);                        // np. guardrails, logi tokenów
     messages.push(reply);
 
     if (!reply.toolCalls.length) return reply.text;       // warunek stopu
@@ -592,7 +594,7 @@ Run
 | 3. Pętla | Jak działa pętla agenta? | Model dostaje kontekst; tool call → narzędzie i kolejny obrót, sam tekst → koniec runu |
 | 3. Pętla | Czym jest krok w `maxSteps`? | Jednym wywołaniem modelu, które może zawierać kilka tool calli |
 | 3. Pętla | Jak dobrać limit kroków? | Zmierzyć na evalach, ile kroków potrzeba do sukcesu, i dodać zapas |
-| 3. Pętla | Do czego służą hooki? | Do logiki między krokami: obserwowalność, compaction, zgody, przetwarzanie plików |
+| 3. Pętla | Do czego służą hooki? | Do logiki w stałych punktach pętli (przed i po modelu oraz narzędziu): compaction, zgody, obserwowalność, przetwarzanie plików |
 | 4. Instrukcje | Kiedy instrukcje są najważniejsze? | Gdy agent działa bez nas – w automatyzacjach, workflow w tle i logice aplikacji |
 | 4. Instrukcje | Z czego składa się dobry system prompt? | Z osobowości, środowiska, kontekstu, odkrywania i granic |
 | 4. Instrukcje | Czy instrukcje gwarantują zachowanie? | Nie – to rekomendacja; twarde reguły egzekwuje kod |
