@@ -27,17 +27,6 @@
 
 > **Samochód** (harness, sekcja 1) zmienia się co kilka tygodni, więc **wybieramy go z głową** (sekcja 2), **bagaż pakujemy tak, żeby przełożyć go do każdego auta** (sekcja 3) i **nie przerabiamy auta na siłę** (sekcja 4). Potem z kierowcy stajemy się **dyspozytorem floty**: auto samo ustawia sobie fotel i lusterka (sekcja 5), wysyła w trasę kolejne auta (sekcja 6), a dyspozytornia pilnuje zleceń (sekcja 7). Do każdej trasy dobieramy **auto i paliwo** (sekcja 8). Na końcu **flota firmowa**: wspólny bagaż, wspólna mapa, dobre drogi i **kursy bez kierowcy** (sekcje 9–13).
 
-**Jak łączą się sekcje:**
-
-- **1. Harness → 2. Wybór harnessu** – harnessów, modeli i funkcji przybywa co kilka tygodni, więc potrzebujemy zasad, żeby wybrać harness bez gonienia każdej nowości.
-- **2. Wybór harnessu → 3. Setup niezależny od harnessu** – zasady mówią, że harness zmienimy, gdy pojawi się funkcja krytyczna, więc setup musi dać się przenieść.
-- **3. Setup niezależny od harnessu → 4. Prostota setupu** – przenośny setup nadal może być przeładowany, a nadmiar logiki wokół agenta psuje wyniki modelu.
-- **4. Prostota setupu → 5. Self-management** – prosty setup nadal konfigurujemy ręcznie i pilnujemy każdego agenta osobno, więc oddajemy to agentowi.
-- **5. Self-management → 6. Workery** – agent, który zarządza sobą, może też uruchamiać kolejne instancje, czyli workery.
-- **6. Workery → 7. Koordynator i workery** – samo uruchomienie workera to za mało: agenci muszą wymieniać informacje, znać zasady i zgłaszać koniec pracy.
-- **7. Koordynator i workery → 8. Dobór modelu** – workery dostają zadania o różnej trudności, a koordynator może każdemu dobrać model i poziom reasoning.
-- **8. Dobór modelu → 9–13. Praca w zespole** – znamy setup jednej osoby, więc pytamy, jak dzielić go w zespole: zasoby, baza wiedzy, narzędzia, a na końcu agenty działające w tle bez nikogo przy klawiaturze.
-
 ---
 
 ## 1. Harness

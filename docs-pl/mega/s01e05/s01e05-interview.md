@@ -26,20 +26,6 @@
 
 > Najpierw **za dużo zamówień** (złożoność, sekcja 1), potem **przepisy** (workflowy w markdownie, sekcje 2–6), potem **kuchnia, w której kucharz sam próbuje dań** (samoweryfikacja i system, sekcje 7–8), potem **restauracja otwarta całą dobę** (agenci zdalni i workflowy w tle, sekcje 9–10), na końcu **zamki w drzwiach i rachunek zysków** (bezpieczeństwo i wartość biznesowa, sekcje 11–12).
 
-**Jak łączą się sekcje:**
-
-- **1. Złożoność → 2. Workflow** – budujemy szybciej, niż nadążamy utrzymać, więc pytamy, jak oddać agentom powtarzalną pracę – zapisując ją jako workflow w markdownie.
-- **2. Workflow → 3. Workflow - Ograniczenia** – markdown wykonywany przez agenta działa, ale jest niedeterministyczny, więc pytamy, co może pójść źle.
-- **3. Workflow - Ograniczenia → 4. Workflow - Rozwiązania ograniczeń** – ograniczeń nie da się usunąć, więc łączymy elastyczność skilli z tym, co znamy z programowania: kodem, abstrakcją i testami.
-- **4. Workflow - Rozwiązania ograniczeń → 5. Kompozycja skilli** – najważniejsze rozwiązanie to małe skille z jedną odpowiedzialnością, więc pytamy, jak złożyć z nich większe workflowy.
-- **5. Kompozycja skilli → 6. Prompting wider** – złożone workflowy (np. Full Send) pozwalają agentowi przejść całą drogę od problemu do PR-a, więc pytamy, jak wcześnie go wołać i jak daleko puszczać samego.
-- **6. Prompting wider → 7. Samoweryfikacja** – im dłużej agent pracuje bez nas, tym mniej widzimy, więc to agent musi sprawdzać swój wynik.
-- **7. Samoweryfikacja → 8. System agentów** – żeby agent mógł sam sprawdzać i budować po naszej myśli, potrzebuje środowiska, zasad i prymitywów, czyli systemu.
-- **8. System agentów → 9. Agenci zdalni** – system ma działać, gdy laptop jest zamknięty, więc potrzebuje zdalnej maszyny.
-- **9. Agenci zdalni → 10. Workflowy w tle** – mamy maszynę, harmonogram i zdarzenia, więc pytamy, jakie workflowy agenci mają na nich uruchamiać.
-- **10. Workflowy w tle → 11. Bezpieczeństwo** – agenci w tle mają dostęp do poczty, repozytoriów i sekretów i czytają cudze treści, więc pytamy, jak się bronić przed atakami i błędami.
-- **11. Bezpieczeństwo → 12. Wartość biznesowa** – nawet bezpieczny system może produkować pracę, której nikt nie potrzebuje, więc pytamy, kiedy workflowy naprawdę się opłacają.
-
 ---
 
 ## 1. Złożoność

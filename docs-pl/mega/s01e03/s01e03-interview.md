@@ -31,19 +31,6 @@
 
 > Agent to **nowy pracownik**, który co rano przychodzi do firmy bez pamięci (sekcja 1). Najpierw **zadaje głupie pytania** (sekcja 2), a my poprawiamy **samą firmę**, zanim napiszemy instrukcję (sekcja 3). Resztę wiedzy trzyma **biblioteka, którą prowadzi on sam** (sekcje 4–5): uczy się **w niej szukać i rozglądać** (sekcje 6–14), **sam układa półki** (sekcja 15) i **codziennie dba o porządek** (sekcja 16). Na koniec **taka biblioteka w praktyce** (sekcja 17).
 
-**Jak łączą się sekcje:**
-
-- **1. System wiedzy → 2. Diagnoza systemu wiedzy** – celem są ścieżki do wiedzy, a nie wiedza „w głowie” agenta, więc najpierw sprawdzamy, gdzie agent się gubi.
-- **2. Diagnoza systemu wiedzy → 3. Warstwy naprawy systemu wiedzy** – wiemy, co nie działa, ale nie wiemy, gdzie to poprawić: w kodzie, w testach czy w dokumentacji.
-- **3. Warstwy naprawy systemu wiedzy → 4. Baza wiedzy** – części wiedzy (procesy, decyzje, kontekst biznesowy, wiedza osobista) nie da się zapisać w kodzie, więc potrzebna jest baza wiedzy, zbudowana dla agentów.
-- **4. Baza wiedzy → 5. Formaty bazy wiedzy** – baza dla agentów to pliki tekstowe, więc pytamy, w jakich formatach je pisać, żeby służyły też ludziom.
-- **5. Formaty bazy wiedzy → 6. Docieranie do wiedzy** – mamy pliki, ale agent nie zawsze trafi na właściwą notatkę, więc pytamy, jak do niej dociera.
-- **6. Docieranie do wiedzy → 7–10. Docieranie do wiedzy (Wyszukiwanie)** – najpierw narzędzia, którymi agent szuka: metody dopasowania od grepa po wyszukiwanie hybrydowe (sekcje 7–9), z których każda łata słabość poprzedniej, a potem decision models (sekcja 10), które obniżają koszt eksploracji, bo zawężają, gdzie szukać.
-- **10. Docieranie do wiedzy (Wyszukiwanie) - Decision models → 11–14. Docieranie do wiedzy (Kontekst)** – wyszukiwanie, nawet zawężone przez decision model, znajdzie tylko to, czego agent szuka; szerszy obraz (system, projekt, wiarygodność notatek, plany) musi dostać z kontekstu.
-- **14. Docieranie do wiedzy (Kontekst) - Tablica zadań → 15. Struktura bazy wiedzy** – mamy notatki, kontekst i narzędzia, ale ktoś musi ułożyć całość: robi to agent, bo to on będzie nią zarządzał.
-- **15. Struktura bazy wiedzy → 16. Utrzymanie bazy wiedzy** – struktura z czasem się psuje, a agent działa tylko na nasze polecenie, więc utrzymanie trzeba zautomatyzować.
-- **16. Utrzymanie bazy wiedzy → 17. Osobista baza wiedzy** – znamy wszystkie elementy, więc składamy je w jedną bazę wiedzy na przykładzie „drugiego mózgu”.
-
 ---
 
 ## 1. System wiedzy

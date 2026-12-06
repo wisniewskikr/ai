@@ -27,21 +27,6 @@
 
 > Model żyje jak bohater **Dnia Świstaka**: co rano **budzi się bez pamięci** (kontekst i jego ograniczenia, sekcje 1–3), czyta **karteczki zostawione na lodówce** (AGENTS.md, skills, memory, baza wiedzy, sekcje 4–8), w ciągu dnia **sam szuka informacji i wysyła pomocników** (narzędzia, subagenty, sekcje 9–10), a niektóre rzeczy dzieją się zawsze, jak **budzik o 6:00** (hooki, sekcja 11). Wieczorem zagląda do **instrukcji obsługi samego siebie** (konfiguracja, sekcja 12) i **poprawia karteczki na jutro** (samodoskonalenie, sekcja 13).
 
-**Jak łączą się sekcje:**
-
-- **1. Kontekst → 2. Kontekst - Ograniczenia** – model wie tylko to, co ma w kontekście, ale nawet to, co tam jest, nie zawsze zostanie użyte.
-- **2. Kontekst - Ograniczenia → 3. Kontekst - Rozwiązania ograniczeń** – większość przyczyn jest poza naszą kontrolą, więc szukamy tego, na co mamy wpływ.
-- **3. Kontekst - Rozwiązania ograniczeń → 4. Personalizacja harnessu** – krótkie wątki zmuszają agenta do odkrywania kontekstu od nowa, więc harness musi go dostarczać automatycznie na starcie.
-- **4. Personalizacja harnessu → 5–8. Personalizacja (Wiedza)** – z wielu elementów personalizacji najpierw te, które dają agentowi wiedzę: od pliku ładowanego zawsze po pliki, do których agent sięga sam.
-- **5. Personalizacja (Wiedza) - AGENTS.md → 6. Personalizacja (Wiedza) - Skills** – wszystko w AGENTS.md zajmuje kontekst w każdym wątku, więc rzadziej potrzebną wiedzę przenosimy do skilli.
-- **6. Personalizacja (Wiedza) - Skills → 7. Personalizacja (Wiedza) - Memory** – AGENTS.md i skills piszemy z góry, a to, czego agent dowie się w trakcie pracy, znika razem z wątkiem; zapamiętuje to memory.
-- **7. Personalizacja (Wiedza) - Memory → 8. Personalizacja (Wiedza) - Baza wiedzy** – memory to notatki agenta w jednym harnessie, zwykle jednej osoby; wiedza wspólna dla zespołu, innych agentów i ludzi trafia do bazy wiedzy.
-- **8. Personalizacja (Wiedza) - Baza wiedzy → 9. Personalizacja (Działanie) - Narzędzia** – przejście od wiedzy do działania: wiedza tylko mówi, jak działać; żeby agent sam zdobył brakujący kontekst i coś zrobił, potrzebuje narzędzi.
-- **9. Personalizacja (Działanie) - Narzędzia → 10. Personalizacja (Działanie) - Subagenty** – każdy wynik narzędzia zapycha kontekst głównego wątku, więc część pracy oddajemy do osobnych kontekstów.
-- **10. Personalizacja (Działanie) - Subagenty → 11. Personalizacja (Działanie) - Hooki** – narzędzia i subagenty uruchamia model, gdy uzna je za potrzebne; to, co musi się wydarzyć zawsze, przejmują hooki wykonywane przez harness.
-- **11. Personalizacja (Działanie) - Hooki → 12. Personalizacja (Meta) - Konfiguracja** – hooki, narzędzia, MCP i uprawnienia są zapisane w ustawieniach harnessu; agent może je przeczytać i sam zmienić.
-- **12. Personalizacja (Meta) - Konfiguracja → 13. Samodoskonalenie** – skoro agent zmienia własne ustawienia, zostaje pytanie, jak z czasem poprawiać wszystkie mechanizmy, nie komplikując systemu.
-
 ---
 
 ## 1. Kontekst

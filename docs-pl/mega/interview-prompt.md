@@ -79,7 +79,7 @@ Struktura dokumentu (w tej kolejności):
 3. "## Opis":
    * jedna linia "**Cel wykładu:** ..." (jedno zdanie)
    * cytat "> ..." z analogią szkieletu (patrz "Logika dokumentu"), która pokazuje drogę przez sekcje (np. "Najpierw **silnik** (model, sekcje 1–5), potem **samochód** (harness, sekcja 6), na końcu **kierowca w trasie** (agent z narzędziami, sekcje 7–17).")
-   * "**Jak łączą się sekcje:**" i lista punktowana przejść, która pokazuje, jak każda sekcja wynika z poprzedniej. Jedna linia na przejście (albo na grupę sekcji szczegółowych), w formie "- **N. Nazwa → N+1. Nazwa** – jakie pytanie lub problem zostawia sekcja N i jak odpowiada na nie sekcja N+1" (np. "- **5. Model - Rozwiązania ograniczeń → 6. Harness** – większość rozwiązań musi wykonać ktoś poza modelem, czyli harness"). Czytając samą tę listę, dostajemy całą historię dokumentu w skrócie
+   * bez listy przejść między sekcjami: logiczny porządek widać w kolejności sekcji, ich tezach i odwołaniach "(sekcja N)"
 4. Sekcje merytoryczne "## N. <Nazwa>":
    * numerowane, z krótkimi nazwami (1–3 słowa)
    * ułożone zgodnie z zasadą "Logika dokumentu": od ogólnego obrazu do szczegółów, każda sekcja wynika z poprzedniej
@@ -130,7 +130,7 @@ Na koniec sprawdźmy:
 * czy nazwa każdej podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji (np. "Skill osobistej bazy wiedzy", a nie "Skill bazy wiedzy")
 * czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
-* czy lista "Jak łączą się sekcje" obejmuje wszystkie sekcje merytoryczne i czy każde przejście ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
+* czy każde przejście między sekcjami ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
 * czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
 * czy podział na grupy jest widoczny w nagłówkach "(<Grupa>)" i czy sekcja przeglądowa wymienia wszystkie warianty i podaje kryterium podziału
 * czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy

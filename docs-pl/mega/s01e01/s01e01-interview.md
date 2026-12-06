@@ -33,20 +33,6 @@
 
 > Najpierw **silnik** (model, sekcje 1–6), potem **samochód** (harness, sekcja 7), potem **kierowca w trasie** (agent z narzędziami, sekcje 8–18), na końcu **flota z bazą** (multiagenci i środowisko, w którym działają, sekcja 19).
 
-**Jak łączą się sekcje:**
-
-- **1. Model → 2. Model - Przepływ danych** – model działa zwykle u dostawcy, więc najpierw pytamy, jaką drogą trafia do niego wiadomość i jak wraca odpowiedź.
-- **2. Model - Przepływ danych → 3. Model - Wejście** – znamy już trasę, więc pytamy, co dokładnie nią płynie i w jakiej postaci trafia do modelu.
-- **3. Model - Wejście → 4. Model - Wyjście** – wiemy już, co model dostaje, więc pytamy, co oddaje i jak odpowiedź wraca do Ciebie.
-- **4. Model - Wyjście → 5. Model - Ograniczenia** – wyjście to tylko wygenerowany tekst, który serwer API i harness przetwarzają, ale nikt nie sprawdza jego prawdziwości – stąd słabości modelu.
-- **5. Model - Ograniczenia → 6. Model - Rozwiązania ograniczeń** – ograniczeń nie da się usunąć, więc szukamy sposobów, żeby je obejść.
-- **6. Model - Rozwiązania ograniczeń → 7. Harness** – większość rozwiązań (historia, memory, sprawdzanie wyniku, narzędzia) musi wykonać ktoś poza modelem, czyli harness.
-- **7. Harness → 8. Narzędzia** – harness wykonuje tool calle, a narzędzia rozwiązują najważniejsze ograniczenie: brak dostępu do świata.
-- **8. Narzędzia → 9–13. Strategie narzędzi** – schematy narzędzi zajmują kontekst, więc pytamy, jak pokazać narzędzia modelowi.
-- **9–13. Strategie narzędzi → 14–17. Źródła narzędzi** – wiemy już, jak pokazać narzędzia, więc pytamy, skąd harness je bierze.
-- **14–17. Źródła narzędzi → 18. Agent** – gdy model ma narzędzia, a harness wywołuje je w pętli, powstaje agent.
-- **18. Agent → 19. Multiagenci** – jeden agent ma jedną pętlę i jeden kontekst, a jego proces ginie z terminalem, więc większą pracę dzielimy między wielu agentów i dajemy im środowisko, w którym działają równolegle i trwale.
-
 ---
 
 ## 1. Model
