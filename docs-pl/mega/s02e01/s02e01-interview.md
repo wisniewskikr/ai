@@ -171,7 +171,12 @@ async function run(messages) {
 
 ## 4. Prymitywy agenta (Wiedza) - Instrukcje
 
-**Instrukcje agenta to system prompt, który określa rolę agenta i kieruje jego zachowaniem – trafia do każdego wywołania modelu, ale jest tylko rekomendacją, a nie gwarancją.**
+**Instrukcje agenta to stałe wskazówki o roli, zasadach i granicach agenta – zwykle trafiają do system promptu, więc model dostaje je w każdym wywołaniu, ale są tylko rekomendacją, a nie gwarancją.**
+
+**Instrukcje a system prompt:**
+
+- **System prompt** – pierwsza wiadomość kontekstu (rola `system`/`developer`), w której harness umieszcza instrukcje, a często też opis środowiska, profil i listę narzędzi
+- **Instrukcje poza system promptem** – `AGENTS.md`, skille i opisy narzędzi (sekcja 7) to też instrukcje, choć harness często wysyła je poza system promptem: jako osobną wiadomość, wynik narzędzia albo schemat narzędzia
 
 **Instrukcje w harnessie i we własnym agencie:**
 
@@ -595,6 +600,7 @@ Run
 | 3. Pętla | Czym jest krok w `maxSteps`? | Jednym wywołaniem modelu, które może zawierać kilka tool calli |
 | 3. Pętla | Jak dobrać limit kroków? | Zmierzyć na evalach, ile kroków potrzeba do sukcesu, i dodać zapas |
 | 3. Pętla | Do czego służą hooki? | Do logiki w stałych punktach pętli (przed i po modelu oraz narzędziu): compaction, zgody, obserwowalność, przetwarzanie plików |
+| 4. Instrukcje | Czy instrukcje i system prompt to to samo? | Nie do końca – instrukcje to treść (rola, zasady, granice), a system prompt to miejsce w kontekście; instrukcje bywają też w `AGENTS.md` i opisach narzędzi, a system prompt zawiera też np. profil |
 | 4. Instrukcje | Kiedy instrukcje są najważniejsze? | Gdy agent działa bez nas – w automatyzacjach, workflow w tle i logice aplikacji |
 | 4. Instrukcje | Z czego składa się dobry system prompt? | Z osobowości, środowiska, kontekstu, odkrywania i granic |
 | 4. Instrukcje | Czy instrukcje gwarantują zachowanie? | Nie – to rekomendacja; twarde reguły egzekwuje kod |
