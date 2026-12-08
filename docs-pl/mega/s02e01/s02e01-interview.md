@@ -222,7 +222,7 @@ Nie obsługujesz wymian. Gdy klient prosi o wymianę, wyjaśnij, że wymiany nie
 
 - **Pozwolenie na porażkę** – lepiej, żeby agent powiedział „nie mogę”, niż wymyślił dane, żeby dać klientowi jakąkolwiek odpowiedź.
 - **Pozwolenie na pytanie** – agent pyta o brakujące dane (np. numer zamówienia) zamiast zgadywać.
-- **Granice to rekomendacja** – model może je zignorować (niedeterminizm, prompt injection); twarde reguły egzekwujemy w kodzie narzędzi (sekcja 7).
+- **Granice to rekomendacja** – model może je zignorować (niedeterminizm, prompt injection); w instrukcjach zostają zasady obowiązujące zawsze, a twarde reguły egzekwujemy w kodzie narzędzi (sekcja 7).
 - **Latent space activation** – dobry prompt sprawia, że model przed odpowiedzią przywołuje do kontekstu właściwą wiedzę i metody rozwiązania problemu; reasoning robi to częściowo sam, ale zasada nadal obowiązuje.
 
 **Tworzenie system promptu krok po kroku:**
@@ -232,14 +232,6 @@ Nie obsługujesz wymian. Gdy klient prosi o wymianę, wyjaśnij, że wymiany nie
 3. Sprawdź wyniki albo oceń je evalami (sekcja 9).
 4. Popraw prompt razem z modelem i wróć do kroku 3.
 5. Skończ, gdy prompt jest **właściwy**, a nie tylko **działający**: czysty, dobrze uogólniony i zawiera tylko to, co potrzebne.
-
-**Gdzie umieścić wskazówkę dla agenta:**
-
-| Miejsce | Co tam umieścić | Przykład |
-|---|---|---|
-| Instrukcje | Zasady, które obowiązują zawsze, także bez danego narzędzia | Nie wymyślaj szczegółów zamówienia |
-| Opis narzędzia | Co robi narzędzie i kiedy go użyć (sekcja 7) | „Użyj przed odpowiedzią na pytanie o zakup” |
-| Kod narzędzia | Reguły, które muszą zadziałać zawsze (sekcja 7) | Kontrola, czy zamówienie należy do klienta |
 
 > Instrukcje to **instrukcja stanowiskowa**: mówi, co wolno i co jest dostępne, ale nie trzyma pracownika za rękę.
 
