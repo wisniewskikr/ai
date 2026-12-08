@@ -445,15 +445,38 @@ const tools = settings.orderLookup ? { getOrder, readPreference, savePreference 
 
 **Harness to obudowa pętli, która dba o wszystko, czego sama pętla nie robi – połączenie z modelem, błędy, wątki, trwałość, konfigurację, kontekst, narzędzia i zgody; dlatego agent to nie tylko pętla.**
 
-**Diagram: agent w harnessie:**
+**Sposoby uruchomienia agenta przez harness:**
+
+- **Wiadomość użytkownika** – użytkownik pisze do agenta i czeka na odpowiedź.
+- **Rutyna** – zapisane zadanie (prompt i konfiguracja), które harness uruchamia bez udziału użytkownika, np. „podsumuj nowe zgłoszenia klientów”; rutynę uruchamia harmonogram albo zdarzenie.
+- **Harmonogram** – uruchamia rutynę o stałej porze, np. w dni robocze o 8:00.
+- **Zdarzenie** – uruchamia rutynę, gdy coś się stanie (nowy e-mail, nowy PR); webhook to jeden ze sposobów dostarczenia zdarzenia: zewnętrzny serwis wysyła żądanie HTTP na adres harnessu.
+
+**Diagram: pętla agenta w harnessie** (`┄┄` – co harness dokłada przy danym bloku pętli):
 
 ```
-Wywołujący ──► Wybudzenie ──► Kontekst ──► Model ──tool calle (zgoda)──► Akcje
-     ▲                           ▲           │                           │
-     └──── odpowiedź / stop ─────┼───────────┘                           │
-                                 └────────────────── wyniki ─────────────┘
- ─────────────────────────────────────────────────────────────────────────────
- Historia  ·  Pamięć  ·  Obserwowalność          (hooki na strzałkach, limity wokół)
+Wywołujący: użytkownik, harmonogram, zdarzenie
+         │ wiadomość                                      ▲ odpowiedź
+┌────────┼── Harness ─────────────────────────────────────┼───┐
+│        ▼                                                │   │
+│   ┌──────────┐                                          │   │
+│ ┌►│ Kontekst │┄┄ wątki i sesje, historia, pamięć,       │   │
+│ │ └────┬─────┘   compaction, caching                    │   │
+│ │      ▼                                                │   │
+│ │ ┌──────────┐                                          │   │
+│ │ │  Model   │┄┄ połączenie (adaptery),                 │   │
+│ │ └────┬──┬──┘   odporność na błędy                     │   │
+│ │      │  └─────────────── tekst ───────────────────────┘   │
+│ │      │ tool call                                          │
+│ │      ▼                                                    │
+│ │ ┌──────────┐                                              │
+│ │ │Narzędzia │┄┄ zgody, sandbox,                            │
+│ │ └────┬─────┘   duże wyniki w plikach                      │
+│ └──────┘ wynik                                              │
+│                                                             │
+│ W środku pętla (sekcja 3), wokół niej harness:              │
+│ trwałość · konfiguracja · hooki i obserwowalność            │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **Odpowiedzialności harnessu:**
@@ -469,18 +492,18 @@ Wywołujący ──► Wybudzenie ──► Kontekst ──► Model ──tool 
 | **Narzędzia** | Function calling albo code mode, duże wyniki w plikach (sekcja 7) |
 | **Zgody** | Zgoda użytkownika przed nieodwracalną lub wymagającą uprawnień akcją; czekanie może trwać dni |
 
-**Poziomy dostępu agenta do zapisanych elementów** (przykładowy podział):
+**Uprawnienia agenta do elementów przechowywanych przez harness** (przykładowy podział – harness decyduje, co agent może z nimi zrobić):
 
 | Poziom | Elementy |
 |---|---|
-| Agent czyta | Wątki, załączniki |
-| Agent tworzy i edytuje | Artefakty, skrypty, skille, własne narzędzia |
-| Agent prosi, użytkownik zatwierdza | Uprawnienia, połączenia, integracje |
+| Agent tylko czyta | Wątki, załączniki |
+| Agent sam tworzy i edytuje | Artefakty, skrypty, skille, własne narzędzia |
+| Agent prosi o zgodę, a harness czeka na użytkownika | Uprawnienia, połączenia, integracje |
 
-**Harness dla wielu użytkowników:**
+**Zabezpieczenia harnessu:**
 
-- **Poza jednym użytkownikiem** – na naszym komputerze agent swobodnie korzysta z plików; gdy działa dla zespołu albo użytkowników na produkcji, potrzebne są sandboxy i zarządzanie uprawnieniami.
-- **Human-in-the-loop** – człowiek zatwierdza ryzykowne akcje agenta.
+- **Izolacja** – na naszym komputerze agent swobodnie korzysta z plików; gdy działa dla zespołu albo użytkowników na produkcji, każdy użytkownik dostaje własny sandbox i uprawnienia, żeby agent nie sięgnął po cudze dane (sekcja 7 – Środowisko).
+- **Human-in-the-loop** – człowiek zatwierdza ryzykowne akcje agenta; działa niezależnie od liczby użytkowników (np. Claude Code pyta o zgodę także na naszym komputerze), a jego mechanikę pokazuje lista poniżej.
 
 **Zgoda na akcję krok po kroku:**
 
@@ -496,8 +519,6 @@ Wywołujący ──► Wybudzenie ──► Kontekst ──► Model ──tool 
 - Wątek powinien być jak najkrótszy, a agent wyspecjalizowany w konkretnych zadaniach.
 - Ułatwiaj agentowi znalezienie potrzebnych informacji, ale pamiętaj, że mogą zginąć przy compaction albo zostać zignorowane.
 - Gdy agent „nie pamięta” czegoś, co powinien, przyczyną jest zwykle kontekst, compaction albo przywoływanie pamięci (sekcje 5–6).
-- Wokół harnessu są jeszcze rutyny, harmonogramy, zdarzenia i webhooki.
-
 > Harness to **firma wokół pracownika**: archiwum, dział IT, akceptacja przełożonego i procedury na wypadek awarii.
 
 **Ograniczenie harnessu i jego rozwiązanie:**
@@ -612,6 +633,7 @@ Run
 | 7. Narzędzia | Co zrobić z dużym wynikiem narzędzia? | Zapisać do pliku i dać modelowi referencję |
 | 7. Narzędzia | Jak dać agentowi tysiące narzędzi? | Katalog z wyszukiwaniem albo gateway z autoryzacją i uprawnieniami |
 | 8. Harness | Dlaczego agent to nie tylko pętla? | Potrzebuje połączenia, odporności na błędy, wątków, trwałości, konfiguracji, kontekstu i zgód |
+| 8. Harness | Czym różni się zdarzenie od webhooka? | Zdarzenie to fakt, że coś się stało; webhook to jeden ze sposobów dostarczenia go do harnessu |
 | 8. Harness | Jak obsłużyć zgodę, na którą czeka się dni? | Zapisać stan runu i wznowić go po zgodzie |
 | 8. Harness | Oficjalne SDK czy biblioteka wielu dostawców? | Często oficjalne SDK, żeby uniknąć zbędnych abstrakcji |
 | 8. Harness | Dlaczego AGENTS.md powinien być krótki? | Model zignoruje większość, a koszt i opóźnienie rosną |
