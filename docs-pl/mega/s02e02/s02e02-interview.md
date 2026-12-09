@@ -552,35 +552,11 @@ workspace/
 **Projektowanie schematu wyjścia agenta:**
 
 - **Zacznij od UI** – co interfejs musi pokazać i co zrobić dalej (np. poprosić o potwierdzenie czy pokazać paragon).
-- **Status** – dozwolone wartości, żeby UI obsłużyło każdy wynik.
+- **Status** – dozwolone wartości (np. `awaiting_confirmation`, `completed`, `not_eligible`), żeby UI obsłużyło każdy wynik.
 - **Message** – tekst dla klienta.
 - **Pola pod zadanie** – w agencie wymiany kwoty i ID wymiany; w agencie od terminów np. czas wizyty i ID rezerwacji.
 - **Opisy pól** – mówią modelowi, co trafia do pola, skąd je wziąć i kiedy zwrócić `null` – nie tylko typ.
 - **Schemat w kodzie** – zwykły plik TypeScript z Zod, eksportowany, żeby kod wywołujący agenta mógł go zaimportować.
-
-**Przykład: schemat wyjścia agenta wymiany** (plik `exchange-schema.ts`, Zod):
-
-```ts
-import { z } from "zod";
-
-export const exchangeResponseSchema = z.object({
-  status: z.enum(["awaiting_confirmation", "completed", "referred_to_quality", "needs_clarification", "not_eligible"])
-    .describe("Wynik prośby o wymianę – mówi UI, co pokazać"),
-  message: z.string().describe("Tekst, który pokazujemy klientowi"),
-  amountDue: z.number().nullable().describe("Dopłata z wyceny usługi; null, gdy nie ma wyceny"),
-  exchangeId: z.string().nullable()
-    .describe("ID wymiany z wyniku confirm_exchange; null, dopóki wymiana nie jest zakończona"),
-});
-```
-
-**Przykład: wywołanie agenta ze schematem wyjścia** (serwer strony sklepu, Mastra):
-
-```ts
-const result = await agent.generate(customerMessage, {
-  structuredOutput: { schema: exchangeResponseSchema },
-});
-return result.object;   // { status: "awaiting_confirmation", message: "...", amountDue: 0, exchangeId: null }
-```
 
 > Structured output to **wydawka**: talerz zawsze wychodzi w tym samym kształcie, więc kelner (UI) wie, co z nim zrobić.
 
