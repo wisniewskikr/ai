@@ -164,8 +164,8 @@
 | Model | **Tools** (sekcja 4) | Akcje do wykonania | Model – tool callem | `get_order` |
 | Model | **Resources** (sekcja 5) | Informacje do przeczytania po URI | Model – przez narzędzia harnessu | Polityka zwrotów |
 | Model | **Skills** (sekcje 10–11) | Procedury użycia narzędzi | Model – wczytuje, gdy pasują do zadania | Procedura brakującego produktu |
-| Użytkownik | **Elicitation** (sekcja 6) | Formularz z pytaniem serwera MCP, rysowany przez klienta MCP | Użytkownik – odpowiada | Potwierdzenie wymiany |
-| Użytkownik | **Apps** (sekcja 7) | Własny interfejs serwera MCP wyświetlany w kliencie MCP | Użytkownik – klika | Podgląd wymiany z brandingiem sklepu |
+| Użytkownik | **Elicitation** (sekcja 6) | Formularz z pytaniem serwera MCP, rysowany przez host | Użytkownik – odpowiada | Potwierdzenie wymiany |
+| Użytkownik | **Apps** (sekcja 7) | Własny interfejs serwera MCP wyświetlany w hoście | Użytkownik – klika | Podgląd wymiany z brandingiem sklepu |
 
 **Kryterium podziału możliwości MCP:**
 
@@ -400,7 +400,7 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 ## 6. Możliwości MCP (Użytkownik) - Elicitation
 
-**Elicitation w MCP to prośba serwera MCP do klienta MCP o zebranie odpowiedzi od użytkownika – serwer MCP definiuje pytanie i dozwolone odpowiedzi, a klient MCP w hoście (np. Goose) rysuje formularz i odsyła decyzję bez udziału modelu.**
+**Elicitation w MCP to prośba serwera MCP do klienta MCP o zebranie odpowiedzi od użytkownika – serwer MCP definiuje pytanie i dozwolone odpowiedzi, a host (np. Goose) rysuje formularz, a jego klient MCP odsyła decyzję bez udziału modelu.**
 
 **Przebieg: potwierdzenie wymiany w Goose:**
 
@@ -415,7 +415,7 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 | Kto | Za co odpowiada |
 |---|---|
 | Serwer MCP | Pytanie i dozwolone odpowiedzi (potwierdź / odrzuć) |
-| Klient MCP w hoście (np. Goose) | Wygląd formularza i czas oczekiwania na odpowiedź |
+| Host (np. Goose) | Wygląd formularza i czas oczekiwania na odpowiedź; jego klient MCP odbiera prośbę i odsyła odpowiedź |
 | Workflow i baza | Kwalifikacja, propozycja, decyzja o wykonaniu wymiany i zapisany stan procesu |
 
 **Połączenie elicitation z workflow:**
@@ -441,19 +441,19 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 }
 ```
 
-> Serwer MCP pisze pytanie, klient MCP podaje formularz, a **decyzję podejmuje człowiek, nie model**.
+> Serwer MCP pisze pytanie, host podaje formularz, a **decyzję podejmuje człowiek, nie model**.
 
 **Ograniczenie elicitation i jego rozwiązanie:**
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Formularz rysuje klient MCP – pytanie i proste pola; nie pokażemy zdjęć produktów, szczegółów wymiany ani brandingu sklepu | **Apps** (sekcja 7) – serwer MCP dostarcza własny interfejs, który klient MCP wyświetla |
+| Formularz rysuje host – pytanie i proste pola; nie pokażemy zdjęć produktów, szczegółów wymiany ani brandingu sklepu | **Apps** (sekcja 7) – serwer MCP dostarcza własny interfejs, który host wyświetla |
 
 ---
 
 ## 7. Możliwości MCP (Użytkownik) - Apps
 
-**Apps w MCP (MCP Apps) to interfejs HTML, który serwer MCP dostarcza razem z wynikiem narzędzia, a zgodny klient MCP wyświetla w sandboxie – z naszym układem, kontrolkami i brandingiem, połączony z tym samym workflow.**
+**Apps w MCP (MCP Apps) to interfejs HTML, który serwer MCP dostarcza razem z wynikiem narzędzia, a zgodny host wyświetla w sandboxie – z naszym układem, kontrolkami i brandingiem, połączony z tym samym workflow.**
 
 **Structured output a MCP Apps:**
 
@@ -464,7 +464,7 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 1. Metadane narzędzia `preview_exchange` wskazują zasób z URI zaczynającym się od `ui://`.
 2. Ten URI jest zarejestrowany na tym samym serwerze MCP razem z plikiem HTML.
-3. Klient MCP czyta zasób i wyświetla go w ramce sandboxa; plik zawiera cały kod interfejsu, więc nie pobiera skryptów ani obrazów z innych stron.
+3. Klient MCP czyta zasób, a host wyświetla go w ramce sandboxa; plik zawiera cały kod interfejsu, więc nie pobiera skryptów ani obrazów z innych stron.
 4. Handler w interfejsie dostaje wynik narzędzia (kwoty, szczegóły produktów) i renderuje propozycję.
 5. Kliknięcie przycisku woła narzędzie `decide_exchange` z decyzją i podpisaną referencją do zapisanej propozycji – decyzję daje kliknięcie, nie model.
 6. Serwer MCP weryfikuje referencję i wznawia workflow, który sprawdza wymianę przed jej wykonaniem.
@@ -483,9 +483,9 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | | Elicitation (sekcja 6) | Apps |
 |---|---|---|
-| Kto rysuje interfejs | Klient MCP | Serwer MCP – HTML w sandboxie klienta MCP |
+| Kto rysuje interfejs | Host | Serwer MCP – HTML w sandboxie hosta |
 | Co pokażemy | Pytanie i pola formularza | Własny układ, zdjęcia, branding, kontrolki |
-| Kiedy | Formularz klienta MCP wystarczy do zebrania odpowiedzi | Interakcja potrzebuje naszego układu lub kontrolek |
+| Kiedy | Formularz hosta wystarczy do zebrania odpowiedzi | Interakcja potrzebuje naszego układu lub kontrolek |
 | Połączenie z workflow | Odpowiedź wraca jako resume data | Kliknięcie woła narzędzie, które wznawia workflow |
 
 > Structured output daje dane **naszej stronie**, a MCP Apps dają nasz interfejs **w cudzym agencie**.
@@ -837,10 +837,10 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 5. Możliwości MCP (Model) - Resources | Skąd brać treść resource? | Z jednego źródła prawdy, np. z tych samych reguł, których używa kod |
 | 5. Możliwości MCP (Model) - Resources | Jak udostępnić agentowi pliki bez MCP? | Workspace z folderem, narzędziami plikowymi, opisem kolekcji i trybem tylko do odczytu |
 | 6. Możliwości MCP (Użytkownik) - Elicitation | Czym jest elicitation? | Prośbą serwera MCP do klienta MCP o zebranie odpowiedzi od użytkownika przez formularz |
-| 6. Możliwości MCP (Użytkownik) - Elicitation | Kto decyduje o wyglądzie formularza elicitation? | Klient MCP; serwer MCP definiuje tylko pytanie i dozwolone odpowiedzi |
+| 6. Możliwości MCP (Użytkownik) - Elicitation | Kto decyduje o wyglądzie formularza elicitation? | Host (np. Goose); serwer MCP definiuje tylko pytanie i dozwolone odpowiedzi |
 | 6. Możliwości MCP (Użytkownik) - Elicitation | Jak elicitation łączy się z workflow? | ID runu jedzie w wiadomości formularza, a odpowiedź wraca jako resume data |
-| 7. Możliwości MCP (Użytkownik) - Apps | Czym są MCP Apps? | Interfejsem HTML z serwera MCP, który klient MCP wyświetla w sandboxie razem z wynikiem narzędzia |
-| 7. Możliwości MCP (Użytkownik) - Apps | Elicitation czy MCP Apps? | Elicitation, gdy formularz klienta MCP wystarczy; Apps, gdy potrzebny jest własny układ lub kontrolki |
+| 7. Możliwości MCP (Użytkownik) - Apps | Czym są MCP Apps? | Interfejsem HTML z serwera MCP, który host wyświetla w sandboxie razem z wynikiem narzędzia |
+| 7. Możliwości MCP (Użytkownik) - Apps | Elicitation czy MCP Apps? | Elicitation, gdy formularz hosta wystarczy; Apps, gdy potrzebny jest własny układ lub kontrolki |
 | 7. Możliwości MCP (Użytkownik) - Apps | Kto podejmuje decyzję po kliknięciu w MCP App? | Użytkownik – kliknięcie woła narzędzie, a serwer MCP weryfikuje referencję i wznawia workflow |
 | 8. Projekt serwera MCP | Czy serwer MCP powinien pokrywać całe API? | Nie – agent nie potrzebuje większości funkcji; wybieramy akcje i ich kształt |
 | 8. Projekt serwera MCP | Co jest najtrudniejsze w kształtowaniu narzędzi MCP? | Filtrowanie, paginacja i doczytywanie szczegółów rekordów |
