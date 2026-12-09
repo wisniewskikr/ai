@@ -386,9 +386,17 @@ Zadanie ──► Reguła w kodzie ──┬─ wyszukanie (lookup) ──► se
 
 **Narzędzia agenta to zaprojektowane przez nas akcje (schemat + callback), które opakowują API tak, żeby agent wiedział, jak ich użyć, i nie dostawał fałszywych sukcesów – najważniejsze pytania to: czy narzędzie jest potrzebne i czy agent będzie umiał go użyć.**
 
+**Rodzaje narzędzi agenta** (podział: kto woła narzędzie i kto może je zmienić):
+
+| Rodzaj | Kto woła | Kto może zmienić | Przykłady |
+|---|---|---|---|
+| Natywne narzędzia agenta | Agent | Tylko my | `core.exec`, `web.search`, `web.fetch`, `channel.send`; w agencie wymiany `get_order`, `check_eligibility` |
+| Rozszerzone narzędzia agenta | Agent, przez natywne | Agent | Skill `weekly-digest`, skille-skrypty, narzędzia z `tools.create` |
+| Narzędzia harnessu agenta | Tylko harness | Tylko my | `journal.append`, `events.add` |
+
 ### Narzędzia agenta a API
 
-**Narzędzia agenta a API to wybór, czy agent woła API bezpośrednio, czy przez natywne narzędzie – bezpośrednio działa tylko wtedy, gdy model zna API z wag albo dokumentacja jest bezbłędna.**
+**Narzędzia agenta a API to wybór, czy agent woła API bezpośrednio, czy przez narzędzie zaprojektowane pod agenta – bezpośrednio działa tylko wtedy, gdy model zna API z wag albo dokumentacja jest bezbłędna.**
 
 **Pułapki bezpośredniego API dla agenta:**
 
@@ -397,6 +405,10 @@ Zadanie ──► Reguła w kodzie ──┬─ wyszukanie (lookup) ──► se
 | **False positive** – agent myśli, że akcja się udała | Serwis muzyczny zwraca `200` dla komendy odtwarzacza, nawet gdy odtwarzacz zawiódł | Narzędzie sprawdza stan odtwarzacza i zwraca prawdziwy wynik |
 | **Wymagany przebieg** – akcji nie da się zrobić wprost | Stripe nie pozwala zmienić ceny produktu: trzeba utworzyć nową cenę i dezaktywować starą | Narzędzie wykonuje cały łańcuch akcji |
 | **Nieznane API** – brak wiedzy w wagach | Wewnętrzne API firmy | Narzędzie z jasną nazwą, opisem i schematem |
+
+**Zasięg pułapek bezpośredniego API:**
+
+- Pułapki dotyczą każdego narzędzia: natywnego (wbudowanego w harness) i takiego, które agent tworzy sam, np. skilla-skryptu wołającego API przez `core.exec` (podsekcje „Natywne narzędzia agenta” i „Rozszerzone narzędzia agenta” niżej).
 
 ### Projekt narzędzi agenta
 
@@ -435,10 +447,6 @@ Zadanie ──► Reguła w kodzie ──┬─ wyszukanie (lookup) ──► se
 | `web.fetch` | Pobiera treść URL-a |
 | `channel.send` | Wysyła wiadomość do użytkownika |
 
-**Narzędzia harnessu poza zasięgiem agenta:**
-
-- Harness sam używa `journal.append` i `events.add` – agent widzi ich efekt, ale **fizycznie nie może ich zmienić**.
-
 **Przykład: uprawnienia w workspace agenta bazy wiedzy:**
 
 ```
@@ -453,12 +461,22 @@ workspace/
 
 ### Rozszerzone narzędzia agenta
 
-**Rozszerzone narzędzia agenta (augmented tools) to początkowy przewodnik w formie dokumentów i skilli, który uczy agenta poruszać się po workspace – nie jest sztywny, bo agent może go zmieniać.**
+**Rozszerzone narzędzia agenta (augmented tools) to skille i dokumenty, które uczą agenta łączyć natywne narzędzia w konkretną pracę – nie dodają nowych schematów, a agent może je zmieniać.**
 
 **Rozszerzone narzędzia agenta bazy wiedzy:**
 
 - Przykład: skill `weekly-digest` używa `web.search`, `core.exec` i `channel.send`, żeby napisać digest według szablonu użytkownika; agent może zmienić i skill, i szablon.
-- **Dreaming** – harmonogram, który prosi agenta o uporządkowanie dokumentów i harmonogramów; tak agent **uczy się i ewoluuje**.
+- **Bez nowych schematów** – nowy skill nie zmienia listy narzędzi w kontekście, więc nie psuje cache (sekcja 9).
+- **Dreaming** – harmonogram refleksji, w którym agent porządkuje i poprawia swoje skille i dokumenty; tak agent **uczy się i ewoluuje**.
+
+### Narzędzia harnessu agenta
+
+**Narzędzia harnessu agenta to narzędzia, których używa tylko harness – agent widzi ich efekt, ale fizycznie nie może ich wywołać ani zmienić.**
+
+**Narzędzia harnessu agenta bazy wiedzy:**
+
+- **`journal.append`** – dopisuje wpis do Journal po każdej akcji; dzięki temu Journal jest wiarygodnym śladem, którego agent nie poprawi (sekcja 3).
+- **`events.add`** – zapisuje zdarzenia w `events/`; agent ma do nich tylko odczyt.
 
 > Natywne narzędzia to **sprzęt kuchenny** – mało, ale niezawodny; przepisy (skille) szef kuchni może poprawiać, ale piekarnika nie przerobi.
 
@@ -759,7 +777,8 @@ async function completeExchange(requestId: string, proposal: Proposal) {
 | 8. Narzędzia agenta | Dlaczego agent nie powinien zawsze wołać API bezpośrednio? | API bywa źle zaprojektowane: fałszywe sukcesy, wymagane przebiegi, nieznane endpointy |
 | 8. Narzędzia agenta | Czym jest false positive w narzędziu? | Agent myśli, że akcja się udała, bo API zwróciło `200` mimo błędu |
 | 8. Narzędzia agenta | Dlaczego narzędzie powinno zwracać ID z bazy? | Żeby agent użył dokładnych wartości, a nie je wymyślił |
-| 8. Narzędzia agenta | Czym są augmented tools? | Przewodnik z dokumentów i skilli, który agent może zmieniać |
+| 8. Narzędzia agenta | Jakie są rodzaje narzędzi agenta? | Natywne (woła agent, zmieniamy my), rozszerzone (skille, które zmienia agent) i narzędzia harnessu (woła tylko harness) |
+| 8. Narzędzia agenta | Czym są augmented tools? | Skillami i dokumentami, które uczą agenta łączyć natywne narzędzia; agent może je zmieniać |
 | 9. Kontekst agenta | Dlaczego cache hit rate jest krytyczny? | Bo decyduje o koszcie i szybkości każdego kroku agenta |
 | 9. Kontekst agenta | Czym jest mid-turn developer message? | Wiadomością harnessu w trakcie tury z tym, co się zmieniło, dopisaną na końcu, żeby nie psuć cache |
 | 9. Kontekst agenta | Dlaczego statyczny `AGENTS.md` nie wystarczy? | Bo stan środowiska zmienia się w trakcie tury |
