@@ -86,15 +86,15 @@
 
 ## 2. MCP
 
-**MCP (Model Context Protocol) to standard połączenia agenta (harnessu) z zewnętrznymi aplikacjami, usługami i urządzeniami – serwer wystawia możliwości raz, a każda zgodna aplikacja je odkrywa i wywołuje, bez kopiowania kodu.**
+**MCP (Model Context Protocol) to standard połączenia agenta (harnessu) z zewnętrznymi aplikacjami, usługami i urządzeniami – serwer MCP wystawia możliwości raz, a każda zgodna aplikacja je odkrywa i wywołuje, bez kopiowania kodu.**
 
 **Role w MCP:**
 
 | Rola | Co to jest | Przykład |
 |---|---|---|
 | **Host** | Harness agenta | Claude, Codex, Goose, nasza aplikacja |
-| **Klient** | Komponent w hoście, który obsługuje połączenie z dokładnie jednym serwerem | Klient `orders` w naszym agencie sklepu |
-| **Serwer** | Lokalny albo zdalny proces, który wystawia narzędzia i zasoby | Serwer zamówień sklepu, kalendarz, światła |
+| **Klient MCP** | Komponent w hoście, który obsługuje połączenie z dokładnie jednym serwerem MCP | Klient MCP `orders` w naszym agencie sklepu |
+| **Serwer MCP** | Lokalny albo zdalny proces, który wystawia narzędzia i zasoby | Serwer zamówień sklepu, kalendarz, światła |
 
 **Diagram: host z dwoma klientami MCP:**
 
@@ -110,24 +110,24 @@
 
 | | STDIO | Streamable HTTP |
 |---|---|---|
-| Gdzie działa serwer | Lokalny proces, zwykle na maszynie hosta | Pod adresem (np. `http://127.0.0.1:3000/mcp`, po wdrożeniu HTTPS) |
-| Kto może się połączyć | Tylko host na tej maszynie | Każdy klient, który zna adres |
+| Gdzie działa serwer MCP | Lokalny proces, zwykle na maszynie hosta | Pod adresem (np. `http://127.0.0.1:3000/mcp`, po wdrożeniu HTTPS) |
+| Kto może się połączyć | Tylko host na tej maszynie | Każdy klient MCP, który zna adres |
 
 **Wspólny kod klienta MCP:**
 
-- Reszta kodu klienta – połączenie, lista narzędzi, wywołanie – jest taka sama dla obu transportów.
+- Reszta kodu klienta MCP – połączenie, lista narzędzi, wywołanie – jest taka sama dla obu transportów.
 
 **Przepływ wywołania narzędzia MCP:**
 
-1. Klient pyta serwer o narzędzia (`tools/list`) i dostaje nazwy, opisy i schematy.
+1. Klient MCP pyta serwer MCP o narzędzia (`tools/list`) i dostaje nazwy, opisy i schematy.
 2. Harness pokazuje je modelowi – pełne schematy albo częściej skrót: nazwa i opis.
 3. Model wybiera narzędzie i generuje argumenty (tool call).
-4. Harness prosi serwer o wykonanie callbacku (`tools/call`).
-5. Serwer zwraca wynik, a harness wkłada go do kontekstu modelu.
+4. Harness prosi serwer MCP o wykonanie callbacku (`tools/call`).
+5. Serwer MCP zwraca wynik, a harness wkłada go do kontekstu modelu.
 
 **Narzędzia MCP a narzędzia natywne:**
 
-- To ta sama mechanika co przy narzędziach natywnych – różnica: **schemat pochodzi z serwera** i to **serwer wykonuje callback**.
+- To ta sama mechanika co przy narzędziach natywnych – różnica: **schemat pochodzi z serwera MCP** i to **serwer MCP wykonuje callback**.
 - **Model nie wie o MCP** – widzi zwykłe narzędzia.
 
 ### MCP a CLI
@@ -139,7 +139,7 @@
 | | CLI | MCP |
 |---|---|---|
 | Gdzie najlepiej | Lokalne procesy, jeden użytkownik | Zdalne usługi, wiele aplikacji i użytkowników |
-| Koszt kontekstu | Niski – jedno narzędzie `bash` | Dawniej wysoki: harness wkładał schematy wszystkich narzędzi z góry (jeden serwer to nawet 50–90 narzędzi), a każdy wynik trafiał do kontekstu w całości; dziś code mode – model doczytuje tylko potrzebne funkcje i pisze program, który woła narzędzia i zwraca tylko wybrane wyniki (sekcja 4) – obsłuży nawet tysiące |
+| Koszt kontekstu | Niski – jedno narzędzie `bash` | Dawniej wysoki: harness wkładał schematy wszystkich narzędzi z góry (jeden serwer MCP to nawet 50–90 narzędzi), a każdy wynik trafiał do kontekstu w całości; dziś code mode – model doczytuje tylko potrzebne funkcje i pisze program, który woła narzędzia i zwraca tylko wybrane wyniki (sekcja 4) – obsłuży nawet tysiące |
 | Autoryzacja | Zalogowany program na maszynie użytkownika | Wsparcie w protokole (np. OAuth) |
 | Co wystawia | Komendy | Narzędzia, zasoby i więcej (sekcja 3) |
 
@@ -149,13 +149,13 @@
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Wiemy, jak host łączy się z serwerem, ale nie wiemy, co poza narzędziami serwer może mu dać | **Możliwości MCP** (sekcja 3) – przegląd wszystkiego, co wystawia serwer |
+| Wiemy, jak host łączy się z serwerem MCP, ale nie wiemy, co poza narzędziami serwer MCP może mu dać | **Możliwości MCP** (sekcja 3) – przegląd wszystkiego, co wystawia serwer MCP |
 
 ---
 
 ## 3. Możliwości MCP
 
-**Możliwości MCP to rodzaje elementów, które serwer wystawia hostowi – jeden serwer może dostarczać wiele z nich naraz, a dzielimy je według odbiorcy: model (działa, czyta, korzysta z procedur) albo użytkownik (odpowiada na pytanie, widzi interfejs).**
+**Możliwości MCP to rodzaje elementów, które serwer MCP wystawia hostowi – jeden serwer MCP może dostarczać wiele z nich naraz, a dzielimy je według odbiorcy: model (działa, czyta, korzysta z procedur) albo użytkownik (odpowiada na pytanie, widzi interfejs).**
 
 **Porównanie możliwości MCP:**
 
@@ -164,36 +164,36 @@
 | Model | **Tools** (sekcja 4) | Akcje do wykonania | Model – tool callem | `get_order` |
 | Model | **Resources** (sekcja 5) | Informacje do przeczytania po URI | Model – przez narzędzia harnessu | Polityka zwrotów |
 | Model | **Skills** (sekcje 10–11) | Procedury użycia narzędzi | Model – wczytuje, gdy pasują do zadania | Procedura brakującego produktu |
-| Użytkownik | **Elicitation** (sekcja 6) | Formularz z pytaniem serwera, rysowany przez klienta | Użytkownik – odpowiada | Potwierdzenie wymiany |
-| Użytkownik | **Apps** (sekcja 7) | Własny interfejs serwera wyświetlany w kliencie | Użytkownik – klika | Podgląd wymiany z brandingiem sklepu |
+| Użytkownik | **Elicitation** (sekcja 6) | Formularz z pytaniem serwera MCP, rysowany przez klienta MCP | Użytkownik – odpowiada | Potwierdzenie wymiany |
+| Użytkownik | **Apps** (sekcja 7) | Własny interfejs serwera MCP wyświetlany w kliencie MCP | Użytkownik – klika | Podgląd wymiany z brandingiem sklepu |
 
 **Kryterium podziału możliwości MCP:**
 
-- **Model** dostaje akcje, wiedzę i procedury; **użytkownik** dostaje pytanie albo interfejs, a jego odpowiedź wraca do serwera **bez udziału modelu**.
-- **Deklaracja przy połączeniu** – serwer deklaruje, które możliwości obsługuje (np. tools i resources), a klient – które obsługuje sam (np. elicitation); serwer sklepu daje wszystkie z tabeli.
+- **Model** dostaje akcje, wiedzę i procedury; **użytkownik** dostaje pytanie albo interfejs, a jego odpowiedź wraca do serwera MCP **bez udziału modelu**.
+- **Deklaracja przy połączeniu** – serwer MCP deklaruje, które możliwości obsługuje (np. tools i resources), a klient MCP – które obsługuje sam (np. elicitation); serwer MCP sklepu daje wszystkie z tabeli.
 
 **Inne możliwości MCP:**
 
 - **Prompts** – gotowe szablony poleceń, które wywołuje użytkownik (np. jako slash command).
-- **Sampling** – serwer prosi hosta o wywołanie LLM.
+- **Sampling** – serwer MCP prosi hosta o wywołanie LLM.
 - **Autoryzacja** – protokół upraszcza logowanie do usług.
-- **Kierunki rozwoju** – serwery bezstanowe (stateless), skills over MCP (sekcja 11), zdarzenia (events, draft).
-- **Wsparcie zależy od klienta** – nie każdy host obsługuje wszystkie możliwości.
+- **Kierunki rozwoju** – bezstanowe serwery MCP (stateless), skills over MCP (sekcja 11), zdarzenia (events, draft).
+- **Wsparcie zależy od klienta MCP** – nie każdy host obsługuje wszystkie możliwości.
 
 ---
 
 ## 4. Możliwości MCP (Model) - Tools
 
-**Tools w MCP to akcje, które serwer wystawia z nazwą, opisem i schematami wejścia i wyjścia – inne aplikacje odkrywają je bez znajomości naszego kodu, więc opis musi być zrozumiały sam w sobie.**
+**Tools w MCP to akcje, które serwer MCP wystawia z nazwą, opisem i schematami wejścia i wyjścia – inne aplikacje odkrywają je bez znajomości naszego kodu, więc opis musi być zrozumiały sam w sobie.**
 
 **Pojęcia narzędzi MCP:**
 
-- **Odkrywanie** (`tools/list`) – klient pyta serwer o narzędzia i dostaje nazwę, opis, schemat wejścia i (opcjonalnie) wyjścia.
-- **Prefiks serwera** – harness łączy nazwę serwera z nazwą narzędzia (np. `orders_get_order`, `spotify__play`, `integrations.spotify.play()`), dlatego nazwa serwera powinna być unikalna.
+- **Odkrywanie** (`tools/list`) – klient MCP pyta serwer MCP o narzędzia i dostaje nazwę, opis, schemat wejścia i (opcjonalnie) wyjścia.
+- **Prefiks serwera** – harness łączy nazwę serwera MCP z nazwą narzędzia (np. `orders_get_order`, `spotify__play`, `integrations.spotify.play()`), dlatego nazwa serwera MCP powinna być unikalna.
 - **Opis samodzielny** – mówi, co narzędzie zwraca, czyje dane i kiedy go użyć; sama nazwa `get_order` tego nie powie, a inna aplikacja nie zna naszego system promptu.
 - **Schemat wejścia** – co podać (numer zamówienia); **schemat wyjścia** – znalezione zamówienie albo jawne „nie znaleziono”.
-- **Dwie rejestracje** – serwer wystawia narzędzie przez MCP, a agent rejestruje odkryte narzędzie obok swoich; potrzebne są obie.
-- **Reguły zostają w usłudze** – narzędzie serwera woła istniejącą usługę; opis informuje o ograniczeniu (tylko zamówienia klienta), a usługa je wymusza – przeniesienie narzędzia za MCP tego nie zmienia.
+- **Dwie rejestracje** – serwer MCP wystawia narzędzie, a agent rejestruje odkryte narzędzie obok swoich; potrzebne są obie.
+- **Reguły zostają w usłudze** – narzędzie serwera MCP woła istniejącą usługę; opis informuje o ograniczeniu (tylko zamówienia klienta), a usługa je wymusza – przeniesienie narzędzia za MCP tego nie zmienia.
 
 **Przykład: serwer MCP zamówień** (pseudokod):
 
@@ -224,7 +224,7 @@ const ordersServer = new MCPServer({
 }
 ```
 
-**Przykład: agent odkrywa narzędzia serwera i rejestruje je obok swoich** (pseudokod):
+**Przykład: agent odkrywa narzędzia serwera MCP i rejestruje je obok swoich** (pseudokod):
 
 ```ts
 const mcp = new MCPClient({ servers: { orders: { url: "http://localhost:4111/mcp" } } });
@@ -235,13 +235,13 @@ const agent = new Agent({ tools: { ...localTools, ...discovered } });
 **Droga wywołania narzędzia MCP przy szukaniu błędu:**
 
 1. Model wybiera narzędzie (`orders_get_order`).
-2. Klient wywołuje serwer.
-3. Serwer uruchamia usługę zamówień.
+2. Klient MCP wywołuje serwer MCP.
+3. Serwer MCP uruchamia usługę zamówień.
 4. Wynik wraca do agenta – gdy coś zawodzi, ta kolejność mówi, które połączenie sprawdzić.
 
 ### Code mode dla narzędzi MCP
 
-**Code mode dla narzędzi MCP to inny sposób koordynowania wywołań: model pisze program, który woła te same narzędzia w sandboxie i zwraca do kontekstu tylko wybrane wyniki – MCP nadal łączy z serwerem, zmienia się tylko przetwarzanie wyników.**
+**Code mode dla narzędzi MCP to inny sposób koordynowania wywołań: model pisze program, który woła te same narzędzia w sandboxie i zwraca do kontekstu tylko wybrane wyniki – MCP nadal łączy z serwerem MCP, zmienia się tylko przetwarzanie wyników.**
 
 **Przykład zadania dla code mode:**
 
@@ -305,7 +305,7 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | | Wygenerowane instrukcje | Odkrywanie na żądanie |
 |---|---|---|
-| Na starcie w kontekście | Sygnatury wszystkich funkcji (np. deklaracje TypeScript) – krótsze niż schematy JSON | Lista serwerów albo narzędzie do szukania funkcji |
+| Na starcie w kontekście | Sygnatury wszystkich funkcji (np. deklaracje TypeScript) – krótsze niż schematy JSON | Lista serwerów MCP albo narzędzie do szukania funkcji |
 | Szczegóły funkcji | Model ma je od razu | Model przegląda pliki funkcji (np. `servers/products/search.ts`) albo szuka po opisie i czyta tylko potrzebne |
 | Skala | Dziesiątki narzędzi | Nawet tysiące – w kontekście są tylko doczytane funkcje |
 
@@ -329,7 +329,7 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 ## 5. Możliwości MCP (Model) - Resources
 
-**Resources w MCP to informacje, które klient może przeczytać po URI – serwer je publikuje, ale do kontekstu trafiają dopiero wtedy, gdy agent ich potrzebuje.**
+**Resources w MCP to informacje, które klient MCP może przeczytać po URI – serwer MCP je publikuje, ale do kontekstu trafiają dopiero wtedy, gdy agent ich potrzebuje.**
 
 **Elementy resource MCP:**
 
@@ -342,8 +342,8 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | Narzędzie | Co robi |
 |---|---|
-| `list_mcp_resources` | Pyta wszystkie skonfigurowane serwery (nie tylko nasz) o zasoby; zwraca nazwy i URI pogrupowane po serwerach |
-| `read_mcp_resource` | Przyjmuje nazwę serwera i URI z listy, a potem czyta zasób przez klienta MCP |
+| `list_mcp_resources` | Pyta wszystkie skonfigurowane serwery MCP (nie tylko nasz) o zasoby; zwraca nazwy i URI pogrupowane po serwerach MCP |
+| `read_mcp_resource` | Przyjmuje nazwę serwera MCP i URI z listy, a potem czyta zasób przez klienta MCP |
 
 **Publikacja resources MCP a kontekst:**
 
@@ -353,13 +353,13 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 1. Klient pyta: „Jaka jest wasza polityka zwrotów?”.
 2. Model nie ma narzędzia z tą informacją, ale ma narzędzie do odkrywania zasobów → `list_mcp_resources`.
-3. Wynik: dwa zasoby, w tym `policy://returns`.
-4. Model woła `read_mcp_resource` z nazwą serwera i URI z wyniku.
+3. Wynik: lista zasobów ze wszystkich serwerów MCP, pogrupowana po serwerach MCP – w sumie dwa, w tym `policy://returns`.
+4. Model woła `read_mcp_resource` z nazwą serwera MCP i URI z wyniku.
 5. Model odpowiada na podstawie treści polityki.
 
 **Źródło prawdy dla resources MCP:**
 
-- Tekst polityki serwer buduje z tych samych reguł, których używa sprawdzanie kwalifikacji do zwrotu – wyjaśnienie nie rozjedzie się z regułami.
+- Tekst polityki serwer MCP buduje z tych samych reguł, których używa sprawdzanie kwalifikacji do zwrotu – wyjaśnienie nie rozjedzie się z regułami.
 - Zanim napiszesz handler, ustal, gdzie żyje informacja autorytatywna – nie twórz kolejnej kopii do utrzymania.
 
 ### Pliki jako alternatywa dla resources MCP
@@ -394,28 +394,28 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Model ma akcje i wiedzę, ale niektóre decyzje należą do klienta (np. potwierdzenie wymiany), a klient może rozmawiać z innym agentem niż nasz | **Elicitation** (sekcja 6) – serwer prosi klienta MCP o zebranie odpowiedzi od użytkownika |
+| Model ma akcje i wiedzę, ale niektóre decyzje należą do klienta (np. potwierdzenie wymiany), a klient może rozmawiać z innym agentem niż nasz | **Elicitation** (sekcja 6) – serwer MCP prosi klienta MCP o zebranie odpowiedzi od użytkownika |
 
 ---
 
 ## 6. Możliwości MCP (Użytkownik) - Elicitation
 
-**Elicitation w MCP to prośba serwera do klienta o zebranie odpowiedzi od użytkownika – serwer definiuje pytanie i dozwolone odpowiedzi, a klient (np. Goose) rysuje formularz i odsyła decyzję bez udziału modelu.**
+**Elicitation w MCP to prośba serwera MCP do klienta MCP o zebranie odpowiedzi od użytkownika – serwer MCP definiuje pytanie i dozwolone odpowiedzi, a klient MCP w hoście (np. Goose) rysuje formularz i odsyła decyzję bez udziału modelu.**
 
 **Przebieg: potwierdzenie wymiany w Goose:**
 
 1. Klient sklepu używa Goose (open-source agent ogólny) podłączonego do serwera MCP sklepu.
 2. Goose woła `get_order`, potem `get_inventory`, potem `exchange_with_confirmation`.
-3. Serwer uruchamia workflow wymiany (kwalifikacja, propozycja) aż do kroku potwierdzenia.
-4. Serwer wysyła zapisaną propozycję i oczekiwany kształt odpowiedzi (`elicitation/create`); Goose pokazuje formularz.
-5. Klient wybiera „Odrzuć” → odpowiedź wraca do serwera; workflow zapisuje wybór bez tworzenia wymiany i bez zmiany stanu magazynu.
+3. Serwer MCP uruchamia workflow wymiany (kwalifikacja, propozycja) aż do kroku potwierdzenia.
+4. Serwer MCP wysyła zapisaną propozycję i oczekiwany kształt odpowiedzi (`elicitation/create`); Goose pokazuje formularz.
+5. Klient sklepu wybiera „Odrzuć” → odpowiedź wraca do serwera MCP; workflow zapisuje wybór bez tworzenia wymiany i bez zmiany stanu magazynu.
 
 **Podział odpowiedzialności przy elicitation:**
 
 | Kto | Za co odpowiada |
 |---|---|
-| Serwer | Pytanie i dozwolone odpowiedzi (potwierdź / odrzuć) |
-| Klient (np. Goose) | Wygląd formularza i czas oczekiwania na odpowiedź |
+| Serwer MCP | Pytanie i dozwolone odpowiedzi (potwierdź / odrzuć) |
+| Klient MCP w hoście (np. Goose) | Wygląd formularza i czas oczekiwania na odpowiedź |
 | Workflow i baza | Kwalifikacja, propozycja, decyzja o wykonaniu wymiany i zapisany stan procesu |
 
 **Połączenie elicitation z workflow:**
@@ -441,33 +441,33 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 }
 ```
 
-> Serwer pisze pytanie, klient podaje formularz, a **decyzję podejmuje człowiek, nie model**.
+> Serwer MCP pisze pytanie, klient MCP podaje formularz, a **decyzję podejmuje człowiek, nie model**.
 
 **Ograniczenie elicitation i jego rozwiązanie:**
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Formularz rysuje klient – pytanie i proste pola; nie pokażemy zdjęć produktów, szczegółów wymiany ani brandingu sklepu | **Apps** (sekcja 7) – serwer dostarcza własny interfejs, który klient wyświetla |
+| Formularz rysuje klient MCP – pytanie i proste pola; nie pokażemy zdjęć produktów, szczegółów wymiany ani brandingu sklepu | **Apps** (sekcja 7) – serwer MCP dostarcza własny interfejs, który klient MCP wyświetla |
 
 ---
 
 ## 7. Możliwości MCP (Użytkownik) - Apps
 
-**Apps w MCP (MCP Apps) to interfejs HTML, który serwer dostarcza razem z wynikiem narzędzia, a zgodny klient wyświetla w sandboxie – z naszym układem, kontrolkami i brandingiem, połączony z tym samym workflow.**
+**Apps w MCP (MCP Apps) to interfejs HTML, który serwer MCP dostarcza razem z wynikiem narzędzia, a zgodny klient MCP wyświetla w sandboxie – z naszym układem, kontrolkami i brandingiem, połączony z tym samym workflow.**
 
 **Structured output a MCP Apps:**
 
 - **Structured output** – agent zwraca dane, a **nasza strona** buduje wokół nich interfejs.
-- **MCP Apps** – klient może używać **innej aplikacji agentowej**; wtedy interfejs dostarcza nasz serwer.
+- **MCP Apps** – klient sklepu może używać **innej aplikacji agentowej**; wtedy interfejs dostarcza nasz serwer MCP.
 
 **Mechanizm MCP Apps:**
 
 1. Metadane narzędzia `preview_exchange` wskazują zasób z URI zaczynającym się od `ui://`.
 2. Ten URI jest zarejestrowany na tym samym serwerze MCP razem z plikiem HTML.
-3. Klient czyta zasób i wyświetla go w ramce sandboxa; plik zawiera cały kod interfejsu, więc nie pobiera skryptów ani obrazów z innych stron.
+3. Klient MCP czyta zasób i wyświetla go w ramce sandboxa; plik zawiera cały kod interfejsu, więc nie pobiera skryptów ani obrazów z innych stron.
 4. Handler w interfejsie dostaje wynik narzędzia (kwoty, szczegóły produktów) i renderuje propozycję.
 5. Kliknięcie przycisku woła narzędzie `decide_exchange` z decyzją i podpisaną referencją do zapisanej propozycji – decyzję daje kliknięcie, nie model.
-6. Serwer weryfikuje referencję i wznawia workflow, który sprawdza wymianę przed jej wykonaniem.
+6. Serwer MCP weryfikuje referencję i wznawia workflow, który sprawdza wymianę przed jej wykonaniem.
 
 **Przykład: metadane narzędzia wskazujące interfejs MCP App** (uproszczony kształt):
 
@@ -483,9 +483,9 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | | Elicitation (sekcja 6) | Apps |
 |---|---|---|
-| Kto rysuje interfejs | Klient | Serwer – HTML w sandboxie klienta |
+| Kto rysuje interfejs | Klient MCP | Serwer MCP – HTML w sandboxie klienta MCP |
 | Co pokażemy | Pytanie i pola formularza | Własny układ, zdjęcia, branding, kontrolki |
-| Kiedy | Formularz klienta wystarczy do zebrania odpowiedzi | Interakcja potrzebuje naszego układu lub kontrolek |
+| Kiedy | Formularz klienta MCP wystarczy do zebrania odpowiedzi | Interakcja potrzebuje naszego układu lub kontrolek |
 | Połączenie z workflow | Odpowiedź wraca jako resume data | Kliknięcie woła narzędzie, które wznawia workflow |
 
 > Structured output daje dane **naszej stronie**, a MCP Apps dają nasz interfejs **w cudzym agencie**.
@@ -494,29 +494,29 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Znamy możliwości MCP, ale nie wiemy, co i w jakim kształcie wystawić – serwer, który mapuje całe API, zapycha kontekst i zostawia agentowi filtrowanie, paginację i łączenie wyników | **Projekt serwera MCP** (sekcja 8) – wybór akcji i kształtu narzędzi pod agenta |
+| Znamy możliwości MCP, ale nie wiemy, co i w jakim kształcie wystawić – serwer MCP, który mapuje całe API, zapycha kontekst i zostawia agentowi filtrowanie, paginację i łączenie wyników | **Projekt serwera MCP** (sekcja 8) – wybór akcji i kształtu narzędzi pod agenta |
 
 ---
 
 ## 8. Projekt serwera MCP
 
-**Projekt serwera MCP to decyzja, które akcje API wystawić i w jakim kształcie – nie mapujemy 100% API, tylko projektujemy narzędzia tak, żeby interakcja była łatwa dla agenta; najlepiej zacząć od serwera „dla zabawy”.**
+**Projekt serwera MCP to decyzja, które akcje API wystawić i w jakim kształcie – nie mapujemy 100% API, tylko projektujemy narzędzia tak, żeby interakcja była łatwa dla agenta; najlepiej zacząć od serwera MCP „dla zabawy”.**
 
 **Proces projektowania serwera MCP:**
 
 1. **Typ** – dla lokalnych procesów lepsze jest CLI niż MCP (sekcja 2).
 2. **Zakres** – nie mapuj 100% API; ustal początkowy kształt na podstawie przypadków użycia, które AI może wygenerować (np. jako plik HTML lub MDX).
-3. **Pierwsza wersja** – jak najszczuplejsza, żeby szybko iterować nad rdzeniem; resztę agent dopisze według istniejących wzorców (np. z szablonu serwera).
+3. **Pierwsza wersja** – jak najszczuplejsza, żeby szybko iterować nad rdzeniem; resztę agent dopisze według istniejących wzorców (np. z szablonu serwera MCP).
 4. **Iteracje** – evale w popularnych harnessach: jak zmiany logiki i kształtu narzędzi wpływają na zachowanie agenta; najlepiej automatycznie.
 5. **Wdrożenie** – sekcja 9.
 
 **Nasza rola w budowie serwera MCP:**
 
-- Agent zbuduje i wdroży cały serwer z dokumentacji usługi – naszą rolą jest ułatwić mu to (szablon), uczynić bardziej niezawodnym i **dopasować do naszych potrzeb** (np. kilka serwerów, skills rozszerzające narzędzia).
+- Agent zbuduje i wdroży cały serwer MCP z dokumentacji usługi – naszą rolą jest ułatwić mu to (szablon), uczynić bardziej niezawodnym i **dopasować do naszych potrzeb** (np. kilka serwerów MCP, skills rozszerzające narzędzia).
 
 ### Serwer MCP dla zabawy
 
-**Serwer MCP dla zabawy to serwer budowany dla siebie (np. do Spotify), który staje się częścią codzienności – nie musi zwiększać produktywności, ale uczy problemów z prawdziwych wdrożeń.**
+**Serwer MCP dla zabawy to serwer MCP budowany dla siebie (np. do Spotify), który staje się częścią codzienności – nie musi zwiększać produktywności, ale uczy problemów z prawdziwych wdrożeń.**
 
 **Możliwości agenta z serwerem MCP Spotify:**
 
@@ -572,8 +572,8 @@ GET /v1/me/player/devices    ┘
 - **Kursor** – paginacja w jednym polu wyniku.
 - **Podpowiedzi** – wynik mówi, jakie narzędzie wywołać dalej.
 - **Ogólne narzędzie `api`** – furtka do akcji, których nie wystawiliśmy osobno.
-- **Unikalna nazwa serwera** – harness łączy ją z nazwą narzędzia (`spotify__play`).
-- **Instrukcje serwera** – wiele harnessów je ignoruje albo przycina, ale warto krótko opisać, jak skutecznie używać serwera.
+- **Unikalna nazwa serwera MCP** – harness łączy ją z nazwą narzędzia (`spotify__play`).
+- **Instrukcje serwera MCP** – wiele harnessów je ignoruje albo przycina, ale warto krótko opisać, jak skutecznie używać serwera MCP.
 
 > Agent nie potrzebuje całego API – potrzebuje **kilku dobrze ukształtowanych narzędzi**.
 
@@ -581,13 +581,13 @@ GET /v1/me/player/devices    ┘
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Serwer na `localhost` działa tylko dla aplikacji na naszej maszynie – inny zespół ani agent klienta się z nim nie połączy | **Wdrożenie serwera MCP** (sekcja 9) – serwer pod adresem HTTPS |
+| Serwer MCP na `localhost` działa tylko dla aplikacji na naszej maszynie – inny zespół ani agent klienta się z nim nie połączy | **Wdrożenie serwera MCP** (sekcja 9) – serwer MCP pod adresem HTTPS |
 
 ---
 
 ## 9. Wdrożenie serwera MCP
 
-**Wdrożenie serwera MCP to wystawienie go pod adresem HTTPS, z którym łączy się każdy klient – nasz agent, aplikacja innego zespołu i agent klienta – bez kopiowania serwera i bez przenoszenia danych.**
+**Wdrożenie serwera MCP to wystawienie go pod adresem HTTPS, z którym łączy się każdy klient MCP – w naszym agencie, w aplikacji innego zespołu i w agencie klienta sklepu – bez kopiowania serwera MCP i bez przenoszenia danych.**
 
 **Diagram: wdrożony serwer MCP sklepu:**
 
@@ -599,20 +599,20 @@ Agent klienta (np. Goose)   ┘
 
 **Zasady wdrożenia serwera MCP:**
 
-- **Jeden adres** – każdy klient konfiguruje ten sam endpoint i odkrywa te same narzędzia, bez własnej kopii serwera.
-- **Dane zostają na miejscu** – serwer woła istniejące usługi; nie przenosimy danych do serwera MCP.
-- **Tożsamość z uwierzytelnienia** – we wdrożeniu dla klientów serwer ustala tożsamość klienta ze zweryfikowanego kontekstu uwierzytelnienia (nie od modelu) i wymusza, które zamówienia klient widzi.
+- **Jeden adres** – każdy klient MCP konfiguruje ten sam endpoint i odkrywa te same narzędzia, bez własnej kopii serwera MCP.
+- **Dane zostają na miejscu** – serwer MCP woła istniejące usługi; nie przenosimy danych do serwera MCP.
+- **Tożsamość z uwierzytelnienia** – we wdrożeniu dla klientów sklepu serwer MCP ustala tożsamość klienta sklepu ze zweryfikowanego kontekstu uwierzytelnienia (nie od modelu) i wymusza, które zamówienia klient widzi.
 - **Hosting** – najprościej Cloudflare Workers; albo własny VPS z subdomeną.
 - **Dostęp dla agentów** – agenci muszą wiedzieć, jak dostać się do instancji, czytać logi i monitorować problemy.
 - **Harness w chmurze** – warto przenieść część agentów z lokalnego harnessu do chmury, żeby działały cały czas.
 
 **Wiele serwerów MCP:**
 
-- **Globalna mapa** – kontekst, dzięki któremu coding agenci znają wszystkie nasze serwery, zarządzają nimi i oceniają zmiany.
-- **Użycie wewnętrzne** – serwery dzielą integracje i wiedzę między agentami w firmie.
+- **Globalna mapa** – kontekst, dzięki któremu coding agenci znają wszystkie nasze serwery MCP, zarządzają nimi i oceniają zmiany.
+- **Użycie wewnętrzne** – serwery MCP dzielą integracje i wiedzę między agentami w firmie.
 - **Warstwa możliwości** (capability layer) – serwer MCP wystawia narzędzia do prymitywów (pamięć, integracje, logika deterministyczna), które podróżują z użytkownikiem między jego harnessami.
 
-> Wdrożony serwer to **jedno złącze dla wszystkich**: nasz agent, inny zespół i agent klienta używają tych samych możliwości, a reguły nadal wymuszają nasze usługi.
+> Wdrożony serwer MCP to **jedno złącze dla wszystkich**: nasz agent, inny zespół i agent klienta używają tych samych możliwości, a reguły nadal wymuszają nasze usługi.
 
 **Ograniczenie wdrożenia serwera MCP i jego rozwiązanie:**
 
@@ -632,7 +632,7 @@ Agent klienta (np. Goose)   ┘
 - **Description jako trigger** – po nazwie i przede wszystkim opisie model decyduje, czy wczytać skill; porównuje opis z intencją klienta.
 - **References** – pliki pomocnicze w folderze skilla, czytane tylko wtedy, gdy wymaga tego gałąź procedury.
 - **Progressive disclosure** – wczytywanie skilla warstwami (tabela niżej).
-- **Agent Skills** – otwarty standard: jak klient odkrywa pliki skilli, jak podaje modelowi ich opisy i jak daje sposób ich czytania.
+- **Agent Skills** – otwarty standard: jak harness odkrywa pliki skilli, jak podaje modelowi ich opisy i jak daje sposób ich czytania.
 
 **Warstwy progressive disclosure w skills:**
 
@@ -700,7 +700,7 @@ description: Użyj, gdy klient pisze, że czegoś brakuje w paczce, nie dostał 
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Skill żyje w harnessie, a narzędzie na serwerze – agent może nie wiedzieć, że do narzędzia jest procedura, a każdy harness potrzebuje własnej kopii skilla | **Skills i narzędzia** (sekcja 11) – skille na serwerze MCP, powiązane z narzędziami |
+| Skill żyje w harnessie, a narzędzie na serwerze MCP – agent może nie wiedzieć, że do narzędzia jest procedura, a każdy harness potrzebuje własnej kopii skilla | **Skills i narzędzia** (sekcja 11) – skille na serwerze MCP, powiązane z narzędziami |
 
 ---
 
@@ -712,13 +712,13 @@ description: Użyj, gdy klient pisze, że czegoś brakuje w paczce, nie dostał 
 
 | Sposób | Jak działa | Przykład |
 |---|---|---|
-| **Skills i narzędzia na serwerze MCP** | Rozszerzenie skills dla MCP: serwer publikuje skille jako resources, a harness pokazuje modelowi ich nazwy i opisy | Serwer sklepu z narzędziami przesyłek i skillem brakującego produktu |
+| **Skills i narzędzia na serwerze MCP** | Rozszerzenie skills dla MCP: serwer MCP publikuje skille jako resources, a harness pokazuje modelowi ich nazwy i opisy | Serwer sklepu z narzędziami przesyłek i skillem brakującego produktu |
 | **Odnośniki między skills i narzędziami** | Opis narzędzia mówi, że może działać ze skillem, a skill – z jakim narzędziem | Generowanie obrazów i skille stylów |
 | **Router skills dla skills i narzędzi** | Skill, który wybiera i łączy inne skille w workflow | Zwiastun w stylu pixel art z retro soundtrackiem |
 
 ### Skills i narzędzia na serwerze MCP
 
-**Skills i narzędzia na serwerze MCP to rozszerzenie skills dla MCP (skills over MCP), w którym serwer wystawia narzędzia razem ze skillami – procedury podróżują z serwerem do każdego harnessu, a agent odkrywa je i wczytuje, gdy ich potrzebuje.**
+**Skills i narzędzia na serwerze MCP to rozszerzenie skills dla MCP (skills over MCP), w którym serwer MCP wystawia narzędzia razem ze skillami – procedury podróżują z serwerem MCP do każdego harnessu, a agent odkrywa je i wczytuje, gdy ich potrzebuje.**
 
 **Diagram: narzędzie i skill na jednym serwerze MCP:**
 
@@ -790,15 +790,15 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | Sekcja | Wniosek |
 |---|---|
 | 1. Personalizacja harnessu | Personalizacja **zwiększa szansę**, a nie gwarantuje wynik – dajemy **zasady z powodami zamiast procedur**, a ustawienia regularnie **poprawiamy albo usuwamy**. |
-| 2. MCP | MCP to **standard**, w którym **serwer wystawia możliwości raz**, a każdy zgodny host je **odkrywa i wywołuje** – model widzi zwykłe narzędzia. |
+| 2. MCP | MCP to **standard**, w którym **serwer MCP wystawia możliwości raz**, a każdy zgodny host je **odkrywa i wywołuje** – model widzi zwykłe narzędzia. |
 | 2. MCP | **CLI lokalnie**, dla jednego użytkownika; **MCP zdalnie**, dla wielu aplikacji i użytkowników. |
-| 3. Możliwości MCP | MCP to **nie tylko narzędzia** – daje też **zasoby, skills, formularze i interfejsy**, ale **wsparcie zależy od klienta**. |
+| 3. Możliwości MCP | MCP to **nie tylko narzędzia** – daje też **zasoby, skills, formularze i interfejsy**, ale **wsparcie zależy od klienta MCP**. |
 | 4. Możliwości MCP (Model) - Tools | Opis narzędzia MCP musi być **zrozumiały bez naszego kodu**, a **code mode** zmniejsza tokeny i czas, gdy model musiałby porównywać **dużo wyników pośrednich**. |
 | 5. Możliwości MCP (Model) - Resources | Opublikowany zasób **nie trafia sam do kontekstu** – agent potrzebuje **narzędzi do listowania i czytania**, a treść powinna pochodzić z **jednego źródła prawdy**. |
-| 6. Możliwości MCP (Użytkownik) - Elicitation | **Elicitation** pozwala serwerowi zebrać **decyzję człowieka** przez cudzego klienta i **wznowić workflow** bez udziału modelu. |
+| 6. Możliwości MCP (Użytkownik) - Elicitation | **Elicitation** pozwala serwerowi MCP zebrać **decyzję człowieka** przez cudzego klienta MCP i **wznowić workflow** bez udziału modelu. |
 | 7. Możliwości MCP (Użytkownik) - Apps | **MCP Apps** dają **nasz interfejs w cudzym agencie** – kliknięcie woła narzędzie zamiast modelu. |
 | 8. Projekt serwera MCP | **Nie mapujemy całego API** – projektujemy **kilka narzędzi o dobrym kształcie** i zaczynamy od **serwera dla zabawy**. |
-| 9. Wdrożenie serwera MCP | Wdrożony serwer to **jeden adres dla wszystkich klientów**, **dane zostają w usługach**, a **tożsamość** pochodzi z uwierzytelnienia, nie od modelu. |
+| 9. Wdrożenie serwera MCP | Wdrożony serwer MCP to **jeden adres dla wszystkich klientów MCP**, **dane zostają w usługach**, a **tożsamość** pochodzi z uwierzytelnienia, nie od modelu. |
 | 10. Skills | Skill to **procedura wczytywana warstwami** (progressive disclosure), a **opis działa jak trigger** napisany językiem klienta. |
 | 11. Skills i narzędzia | Skills na **serwerze MCP**, z **odnośnikami do narzędzi** i **routerami**, podróżują z narzędziami do każdego harnessu. |
 | Całość | Dobry agent ma **ogólny rdzeń**, a specjalizują go **narzędzia MCP i skills** – **generalizacja** to jedna z najważniejszych umiejętności przy budowie agentów. |
@@ -817,38 +817,38 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 1. Personalizacja harnessu | Czym różnią się core instructions od profilu użytkownika? | Rdzeń jest ogólny i rozszerzany przez profile, zasoby i skills; profil go rozszerza, ale nie nadpisuje |
 | 1. Personalizacja harnessu | Czy system prompt zawsze wygrywa z wiadomością użytkownika? | Nie – w teorii ma wyższy priorytet, ale model nie zawsze to respektuje |
 | 1. Personalizacja harnessu | Dlaczego personalizację trzeba przeglądać regularnie? | Modele i harnessy się poprawiają, więc część ustawień można ulepszyć, a część usunąć |
-| 2. MCP | Czym jest MCP? | Standardem łączenia agenta z zewnętrznymi usługami i urządzeniami: serwer wystawia możliwości, klient je odkrywa i wywołuje |
-| 2. MCP | Czym różnią się host, klient i serwer MCP? | Host to harness, klient obsługuje połączenie z jednym serwerem, serwer wystawia narzędzia i zasoby |
-| 2. MCP | Jakie są transporty MCP? | STDIO dla lokalnych procesów i Streamable HTTP dla serwerów pod adresem |
+| 2. MCP | Czym jest MCP? | Standardem łączenia agenta z zewnętrznymi usługami i urządzeniami: serwer MCP wystawia możliwości, klient MCP je odkrywa i wywołuje |
+| 2. MCP | Czym różnią się host, klient i serwer MCP? | Host to harness, klient MCP obsługuje połączenie z jednym serwerem MCP, serwer MCP wystawia narzędzia i zasoby |
+| 2. MCP | Jakie są transporty MCP? | STDIO dla lokalnych procesów i Streamable HTTP dla serwerów MCP pod adresem |
 | 2. MCP | Kiedy CLI, a kiedy MCP? | CLI lokalnie dla jednego użytkownika, MCP zdalnie dla wielu aplikacji i użytkowników |
-| 2. MCP | Dlaczego MCP uchodził za gorszy od CLI? | Harnessy wkładały wszystkie narzędzia serwera do kontekstu z góry; dziś pomaga code mode |
+| 2. MCP | Dlaczego MCP uchodził za gorszy od CLI? | Harnessy wkładały wszystkie narzędzia serwera MCP do kontekstu z góry; dziś pomaga code mode |
 | 3. Możliwości MCP | Co poza narzędziami wystawia serwer MCP? | Resources, prompts, sampling, elicitation, MCP Apps i skills (rozszerzenie) |
-| 3. Możliwości MCP | Czy jeden serwer MCP może dawać tools, resources i elicitation naraz? | Tak – serwer deklaruje przy połączeniu, które możliwości obsługuje, a klient, które obsługuje sam |
-| 3. Możliwości MCP | Czy każdy klient obsługuje wszystkie możliwości MCP? | Nie – wsparcie zależy od klienta |
+| 3. Możliwości MCP | Czy jeden serwer MCP może dawać tools, resources i elicitation naraz? | Tak – serwer MCP deklaruje przy połączeniu, które możliwości obsługuje, a klient MCP, które obsługuje sam |
+| 3. Możliwości MCP | Czy każdy klient MCP obsługuje wszystkie możliwości MCP? | Nie – wsparcie zależy od klienta MCP |
 | 4. Możliwości MCP (Model) - Tools | Dlaczego opis narzędzia MCP jest ważniejszy niż opis narzędzia lokalnego? | Inna aplikacja odkrywa narzędzie bez znajomości naszego kodu i instrukcji agenta |
-| 4. Możliwości MCP (Model) - Tools | Skąd prefiks w nazwie narzędzia MCP (np. `orders_get_order`)? | Harness łączy nazwę serwera z nazwą narzędzia, więc nazwa serwera powinna być unikalna |
-| 4. Możliwości MCP (Model) - Tools | Czy przeniesienie narzędzia za MCP zmienia reguły dostępu? | Nie – reguły nadal wymusza usługa, którą woła serwer |
+| 4. Możliwości MCP (Model) - Tools | Skąd prefiks w nazwie narzędzia MCP (np. `orders_get_order`)? | Harness łączy nazwę serwera MCP z nazwą narzędzia, więc nazwa serwera MCP powinna być unikalna |
+| 4. Możliwości MCP (Model) - Tools | Czy przeniesienie narzędzia za MCP zmienia reguły dostępu? | Nie – reguły nadal wymusza usługa, którą woła serwer MCP |
 | 4. Możliwości MCP (Model) - Tools | Kiedy warto użyć code mode? | Gdy model musiałby czytać i porównywać dużo wyników pośrednich; prosty lookup obsłużą bezpośrednie wywołania |
 | 4. Możliwości MCP (Model) - Tools | Ile może dać code mode? | W przykładzie ok. 96% mniej tokenów, ok. 72% krócej i 3/3 poprawnych odpowiedzi zamiast 1/3 |
 | 4. Możliwości MCP (Model) - Tools | Skąd sandbox w code mode ma narzędzia MCP? | Harness wstrzykuje stuby wygenerowane ze schematów; wywołanie stuba wraca przez bridge do harnessu, który woła serwer MCP |
 | 4. Możliwości MCP (Model) - Tools | Jak model odkrywa narzędzia w code mode? | Z wygenerowanych instrukcji z sygnaturami funkcji albo na żądanie – przegląda lub wyszukuje tylko potrzebne funkcje |
-| 5. Możliwości MCP (Model) - Resources | Czym jest resource w MCP? | Informacją, którą klient czyta po URI, np. polityką zwrotów |
+| 5. Możliwości MCP (Model) - Resources | Czym jest resource w MCP? | Informacją, którą klient MCP czyta po URI, np. polityką zwrotów |
 | 5. Możliwości MCP (Model) - Resources | Czy opublikowany resource trafia do kontekstu? | Nie – agent potrzebuje narzędzi do listowania i czytania zasobów |
 | 5. Możliwości MCP (Model) - Resources | Skąd brać treść resource? | Z jednego źródła prawdy, np. z tych samych reguł, których używa kod |
 | 5. Możliwości MCP (Model) - Resources | Jak udostępnić agentowi pliki bez MCP? | Workspace z folderem, narzędziami plikowymi, opisem kolekcji i trybem tylko do odczytu |
-| 6. Możliwości MCP (Użytkownik) - Elicitation | Czym jest elicitation? | Prośbą serwera do klienta o zebranie odpowiedzi od użytkownika przez formularz |
-| 6. Możliwości MCP (Użytkownik) - Elicitation | Kto decyduje o wyglądzie formularza elicitation? | Klient; serwer definiuje tylko pytanie i dozwolone odpowiedzi |
+| 6. Możliwości MCP (Użytkownik) - Elicitation | Czym jest elicitation? | Prośbą serwera MCP do klienta MCP o zebranie odpowiedzi od użytkownika przez formularz |
+| 6. Możliwości MCP (Użytkownik) - Elicitation | Kto decyduje o wyglądzie formularza elicitation? | Klient MCP; serwer MCP definiuje tylko pytanie i dozwolone odpowiedzi |
 | 6. Możliwości MCP (Użytkownik) - Elicitation | Jak elicitation łączy się z workflow? | ID runu jedzie w wiadomości formularza, a odpowiedź wraca jako resume data |
-| 7. Możliwości MCP (Użytkownik) - Apps | Czym są MCP Apps? | Interfejsem HTML z serwera, który klient wyświetla w sandboxie razem z wynikiem narzędzia |
-| 7. Możliwości MCP (Użytkownik) - Apps | Elicitation czy MCP Apps? | Elicitation, gdy formularz klienta wystarczy; Apps, gdy potrzebny jest własny układ lub kontrolki |
-| 7. Możliwości MCP (Użytkownik) - Apps | Kto podejmuje decyzję po kliknięciu w MCP App? | Użytkownik – kliknięcie woła narzędzie, a serwer weryfikuje referencję i wznawia workflow |
+| 7. Możliwości MCP (Użytkownik) - Apps | Czym są MCP Apps? | Interfejsem HTML z serwera MCP, który klient MCP wyświetla w sandboxie razem z wynikiem narzędzia |
+| 7. Możliwości MCP (Użytkownik) - Apps | Elicitation czy MCP Apps? | Elicitation, gdy formularz klienta MCP wystarczy; Apps, gdy potrzebny jest własny układ lub kontrolki |
+| 7. Możliwości MCP (Użytkownik) - Apps | Kto podejmuje decyzję po kliknięciu w MCP App? | Użytkownik – kliknięcie woła narzędzie, a serwer MCP weryfikuje referencję i wznawia workflow |
 | 8. Projekt serwera MCP | Czy serwer MCP powinien pokrywać całe API? | Nie – agent nie potrzebuje większości funkcji; wybieramy akcje i ich kształt |
 | 8. Projekt serwera MCP | Co jest najtrudniejsze w kształtowaniu narzędzi MCP? | Filtrowanie, paginacja i doczytywanie szczegółów rekordów |
 | 8. Projekt serwera MCP | Po co podpowiedzi w wyniku narzędzia? | Żeby agent wiedział, jakie narzędzie wywołać dalej |
 | 8. Projekt serwera MCP | Po co budować serwer MCP dla zabawy? | Uczy prawdziwych problemów: awarii, cichych błędów API, transkrypcji i nieoczywistych przypadków |
 | 9. Wdrożenie serwera MCP | Jak udostępnić serwer MCP innemu zespołowi? | Wdrożyć pod adresem HTTPS, który każdy klient konfiguruje u siebie |
-| 9. Wdrożenie serwera MCP | Czy dane trzeba przenieść do serwera MCP? | Nie – serwer woła istniejące usługi i bazy |
-| 9. Wdrożenie serwera MCP | Skąd serwer zna tożsamość klienta? | Ze zweryfikowanego kontekstu uwierzytelnienia, a nie od modelu |
+| 9. Wdrożenie serwera MCP | Czy dane trzeba przenieść do serwera MCP? | Nie – serwer MCP woła istniejące usługi i bazy |
+| 9. Wdrożenie serwera MCP | Skąd serwer MCP zna tożsamość klienta sklepu? | Ze zweryfikowanego kontekstu uwierzytelnienia, a nie od modelu |
 | 9. Wdrożenie serwera MCP | Gdzie hostować serwer MCP? | Najprościej Cloudflare Workers; albo VPS z subdomeną |
 | 10. Skills | Czym jest skill? | Zestawem instrukcji, które uczą agenta konkretnego zadania, wczytywanym, gdy pasuje do zadania |
 | 10. Skills | Czym jest progressive disclosure? | Wczytywaniem warstwami: nazwa i opis, potem `SKILL.md`, potem references, gdy gałąź tego wymaga |
@@ -856,6 +856,6 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 10. Skills | Po co katalog `references`? | Żeby rzadkie szczegóły nie trafiały do kontekstu przy każdym wczytaniu skilla |
 | 10. Skills | Jak testować skill? | Czy wczytuje się przy właściwych prośbach, czy agent trzyma się procedury, przypadki brzegowe, z i bez skilla, wiele razy |
 | 10. Skills | Skoro zasady są lepsze od procedur, po co skills z krokami? | Procedury specyficzne dla naszego przypadku model musi poznać, bo sam ich nie wymyśli |
-| 11. Skills i narzędzia | Czym są skills over MCP? | Rozszerzeniem MCP, w którym serwer publikuje skille jako resources obok narzędzi |
+| 11. Skills i narzędzia | Czym są skills over MCP? | Rozszerzeniem MCP, w którym serwer MCP publikuje skille jako resources obok narzędzi |
 | 11. Skills i narzędzia | Jak powiązać narzędzie ze skillem? | Opis narzędzia wskazuje skill, a skill narzędzie – ale żadne nie wymusza drugiego |
 | 11. Skills i narzędzia | Czym jest router skill? | Skillem, który wybiera i łączy inne skille w workflow |
