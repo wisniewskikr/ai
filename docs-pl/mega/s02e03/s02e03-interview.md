@@ -155,7 +155,7 @@
 
 ## 3. Możliwości MCP
 
-**Możliwości MCP to rodzaje elementów, które serwer wystawia hostowi – dzielimy je według odbiorcy: model (działa, czyta, korzysta z procedur) albo użytkownik (odpowiada na pytanie, widzi interfejs).**
+**Możliwości MCP to rodzaje elementów, które serwer wystawia hostowi – jeden serwer może dostarczać wiele z nich naraz, a dzielimy je według odbiorcy: model (działa, czyta, korzysta z procedur) albo użytkownik (odpowiada na pytanie, widzi interfejs).**
 
 **Porównanie możliwości MCP:**
 
@@ -170,6 +170,7 @@
 **Kryterium podziału możliwości MCP:**
 
 - **Model** dostaje akcje, wiedzę i procedury; **użytkownik** dostaje pytanie albo interfejs, a jego odpowiedź wraca do serwera **bez udziału modelu**.
+- **Deklaracja przy połączeniu** – serwer deklaruje, które możliwości obsługuje (np. tools i resources), a klient – które obsługuje sam (np. elicitation); serwer sklepu daje wszystkie z tabeli.
 
 **Inne możliwości MCP:**
 
@@ -822,6 +823,7 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 2. MCP | Kiedy CLI, a kiedy MCP? | CLI lokalnie dla jednego użytkownika, MCP zdalnie dla wielu aplikacji i użytkowników |
 | 2. MCP | Dlaczego MCP uchodził za gorszy od CLI? | Harnessy wkładały wszystkie narzędzia serwera do kontekstu z góry; dziś pomaga code mode |
 | 3. Możliwości MCP | Co poza narzędziami wystawia serwer MCP? | Resources, prompts, sampling, elicitation, MCP Apps i skills (rozszerzenie) |
+| 3. Możliwości MCP | Czy jeden serwer MCP może dawać tools, resources i elicitation naraz? | Tak – serwer deklaruje przy połączeniu, które możliwości obsługuje, a klient, które obsługuje sam |
 | 3. Możliwości MCP | Czy każdy klient obsługuje wszystkie możliwości MCP? | Nie – wsparcie zależy od klienta |
 | 4. Możliwości MCP (Model) - Tools | Dlaczego opis narzędzia MCP jest ważniejszy niż opis narzędzia lokalnego? | Inna aplikacja odkrywa narzędzie bez znajomości naszego kodu i instrukcji agenta |
 | 4. Możliwości MCP (Model) - Tools | Skąd prefiks w nazwie narzędzia MCP (np. `orders_get_order`)? | Harness łączy nazwę serwera z nazwą narzędzia, więc nazwa serwera powinna być unikalna |
