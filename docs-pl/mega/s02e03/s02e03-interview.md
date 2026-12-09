@@ -139,7 +139,7 @@
 | | CLI | MCP |
 |---|---|---|
 | Gdzie najlepiej | Lokalne procesy, jeden użytkownik | Zdalne usługi, wiele aplikacji i użytkowników |
-| Koszt kontekstu | Niski – jedno narzędzie `bash` | Dawniej wysoki: harness wkładał wszystkie narzędzia z góry (jeden serwer to nawet 50–90 narzędzi); dziś code mode – model pisze kod, który woła narzędzia (sekcja 4) – obsłuży nawet tysiące |
+| Koszt kontekstu | Niski – jedno narzędzie `bash` | Dawniej wysoki: harness wkładał schematy wszystkich narzędzi z góry (jeden serwer to nawet 50–90 narzędzi), a każdy wynik trafiał do kontekstu w całości; dziś code mode – model doczytuje tylko potrzebne funkcje i pisze program, który woła narzędzia i zwraca tylko wybrane wyniki (sekcja 4) – obsłuży nawet tysiące |
 | Autoryzacja | Zalogowany program na maszynie użytkownika | Wsparcie w protokole (np. OAuth) |
 | Co wystawia | Komendy | Narzędzia, zasoby i więcej (sekcja 3) |
 
@@ -268,6 +268,45 @@ return pairs.sort((a, b) => a.total - b.total).slice(0, 3);   // do modelu trafi
 | Tokeny na request (średnio) | ~51 500 | ~2 100 (z instrukcjami i kodem) – ok. 96% mniej |
 | Czas odpowiedzi | ~20,5 s | ~5,6 s – ok. 72% mniej |
 | Poprawne odpowiedzi | 1 z 3 | 3 z 3 |
+
+**Elementy code mode dla narzędzi MCP:**
+
+- **`execute_code`** – jedyne narzędzie, które model wywołuje tool callem; argumentem jest program.
+- **Stub** – funkcja w sandboxie, którą harness generuje ze schematu z `tools/list`; sama nic nie robi, tylko przekazuje wywołanie do harnessu.
+- **Bridge** – jedyny kanał wyjścia z sandboxa; przez niego harness odbiera wywołanie stuba i wykonuje `tools/call` na serwerze MCP.
+- **Uwierzytelnienie w harnessie** – połączenia MCP i tokeny zostają w harnessie, więc kod modelu ich nie widzi; harness może też sprawdzić każde wywołanie.
+
+**Przykład: stub wstrzyknięty do sandboxa** (pseudokod):
+
+```ts
+// sandbox nie wie, co robi search – tylko przekazuje wywołanie dalej
+const products = {
+  search: (input) => bridge.call("products", "search", input),
+};
+```
+
+**Diagram: jedno wywołanie `products.search` w code mode:**
+
+```
+Model ──execute_code(kod)──► Harness ──uruchamia──► Sandbox
+                                                    │ products.search({ query })
+                             Harness ◄──bridge──────┘   (stub)
+                             │ tools/call
+                             ▼
+                             Serwer MCP ──► usługa produktów
+                             │ wynik (setki wariantów)
+                             Harness ──bridge─────► Sandbox
+                                                    │ filter, sort, slice(0, 3)
+Model ◄──tylko 3 pary─────── Harness ◄──return──────┘
+```
+
+**Odkrywanie narzędzi w code mode:**
+
+| | Wygenerowane instrukcje | Odkrywanie na żądanie |
+|---|---|---|
+| Na starcie w kontekście | Sygnatury wszystkich funkcji (np. deklaracje TypeScript) – krótsze niż schematy JSON | Lista serwerów albo narzędzie do szukania funkcji |
+| Szczegóły funkcji | Model ma je od razu | Model przegląda pliki funkcji (np. `servers/products/search.ts`) albo szuka po opisie i czyta tylko potrzebne |
+| Skala | Dziesiątki narzędzi | Nawet tysiące – w kontekście są tylko doczytane funkcje |
 
 **Wdrożenie code mode dla narzędzi MCP:**
 
@@ -789,6 +828,8 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 4. Możliwości MCP (Model) - Tools | Czy przeniesienie narzędzia za MCP zmienia reguły dostępu? | Nie – reguły nadal wymusza usługa, którą woła serwer |
 | 4. Możliwości MCP (Model) - Tools | Kiedy warto użyć code mode? | Gdy model musiałby czytać i porównywać dużo wyników pośrednich; prosty lookup obsłużą bezpośrednie wywołania |
 | 4. Możliwości MCP (Model) - Tools | Ile może dać code mode? | W przykładzie ok. 96% mniej tokenów, ok. 72% krócej i 3/3 poprawnych odpowiedzi zamiast 1/3 |
+| 4. Możliwości MCP (Model) - Tools | Skąd sandbox w code mode ma narzędzia MCP? | Harness wstrzykuje stuby wygenerowane ze schematów; wywołanie stuba wraca przez bridge do harnessu, który woła serwer MCP |
+| 4. Możliwości MCP (Model) - Tools | Jak model odkrywa narzędzia w code mode? | Z wygenerowanych instrukcji z sygnaturami funkcji albo na żądanie – przegląda lub wyszukuje tylko potrzebne funkcje |
 | 5. Możliwości MCP (Model) - Resources | Czym jest resource w MCP? | Informacją, którą klient czyta po URI, np. polityką zwrotów |
 | 5. Możliwości MCP (Model) - Resources | Czy opublikowany resource trafia do kontekstu? | Nie – agent potrzebuje narzędzi do listowania i czytania zasobów |
 | 5. Możliwości MCP (Model) - Resources | Skąd brać treść resource? | Z jednego źródła prawdy, np. z tych samych reguł, których używa kod |
