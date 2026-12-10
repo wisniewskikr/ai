@@ -123,11 +123,12 @@ Lead agent ──pytanie──────────► Fala 1: agent technicz
 **Przykład: dwie instancje jednego agenta na harmonogramie** (godziny przykładowe):
 
 ```
-            06:00          07:00          07:30          08:00
-Instancja 1   ├── research dzienny ──────────┤ → nowy research w plikach
-Instancja 2                  ├── brief dzienny ───────────────┤
-                             ▲
-                             └ czyta wspólne pliki o 07:00 – jeszcze stary research
+              06:00   06:30   07:00   07:30   08:00
+Instancja 1   ├──── research ─────────┤ → nowy research w plikach
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+Instancja 2                   ├──── brief ────┤
+                              ▲
+                              └ czyta wspólne pliki – jeszcze stary research
 ```
 
 **Ograniczenie pojedynczego agenta i jego rozwiązanie:**
