@@ -145,7 +145,7 @@ Instancja 2                   ├──── brief ────┤
 
 **Pojęcia subagentów:**
 
-- **Handoff** – rdzeń subagenta: zadanie idzie do subagenta, wynik wraca do rodzica.
+- **Handoff** – przekazanie zadania subagentowi, który po wykonaniu oddaje wynik rodzicowi.
 - **Czekanie i wznowienie** – zależnie od implementacji subagent może zapytać rodzica o kontekst lub zgodę, poczekać i dokończyć zadanie.
 - **Implementacja** – jest w większości harnessów, ale każdy robi to inaczej.
 
@@ -929,7 +929,7 @@ Tło:            └────────────────────
 | 1. Multi-agent | Wielu agentów to nie tylko obejście **ograniczeń modelu**, ale też **równoległość, specjalizacja i izolacja** – każdy agent ma własny kontekst, możliwości i uprawnienia. |
 | 2. Architektury multi-agent | Architektury różnią się tym, **ile sterowania oddajemy agentom** – od instancji bez sterowania po rój. |
 | 3. Architektury multi-agent - Pojedynczy agent | Nawet **kilka instancji jednego agenta** to system multi-agent – z **konfliktami na wspólnych zasobach**. |
-| 4. Architektury multi-agent - Subagenty | Subagent to **handoff**: zadanie idzie do osobnego kontekstu, a do rodzica wraca **tylko wynik**. |
+| 4. Architektury multi-agent - Subagenty | Subagent dostaje zadanie przez **handoff** i pracuje w osobnym kontekście, a do rodzica wraca **tylko wynik**. |
 | 5. Architektury multi-agent - Hierarchia | **Koordynatorzy** zdejmują z lidera ciężar zarządzania wszystkimi workerami. |
 | 6. Architektury multi-agent - Zespół | Zespół rozmawia **bezpośrednio** przez **wspólną przestrzeń roboczą**, bez obowiązkowego lidera. |
 | 7. Architektury multi-agent - Rój | W roju **grupa sama wybiera wykonawcę** w granicach, które ustalamy my – najmniej kontroli. |
