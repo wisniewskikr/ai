@@ -115,6 +115,7 @@ Format każdej sekcji merytorycznej:
 * Powiązane przykłady muszą być ze sobą spójne: komentarz, nazwa folderu czy opis w jednym przykładzie nie może przeczyć treści drugiego (np. folder `universal/` z komentarzem "wszędzie", a w metadanych skilla zawężenie do trzech harnessów)
 * Przykłady pokazujemy tak, jak widzi je model (np. ChatML), a w powiązanych sekcjach używamy tego samego przykładu (np. pytanie "Jaki jest mój e-mail?"), żeby łatwo porównać warianty
 * Proste diagramy przepływu rysujemy w blokach kodu (np. "User ↔ Harness ↔ Serwer API ↔ Model")
+* Strzałka w diagramie mówi, kto co uruchamia i komu oddaje wynik, więc musi wychodzić od tego elementu, który naprawdę to robi według tekstu. Gdy jeden element steruje pozostałymi (np. lead agent uruchamia obie fale researchu), strzałki wychodzą od niego i do niego wracają, a nie łączą sterowanych elementów między sobą (np. strzałka spod agenta z fali 1 do fali 2 sugeruje, że to ten agent uruchamia falę 2)
 * Najważniejszą myśl sekcji wyróżniamy cytatem "> ...". Krótka analogia z życia ułatwia zapamiętanie (np. "jak foremka do ciastek: pilnuje kształtu, nie smaku")
 * Konkretne przykłady i liczby z materiału zostawiamy, jeśli ułatwiają zapamiętanie (np. "say hi" ≈ 21 000 tokenów)
 * Odwołania do innych sekcji zapisujemy jako "(sekcja N)" lub "(sekcje N–M)", bez powtarzania treści
@@ -139,6 +140,7 @@ Na koniec sprawdźmy:
 * czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
 * czy każdy blok kodu pokazuje jeden przykład z własnym podpisem i czy powiązane przykłady sobie nie przeczą
+* czy strzałki w diagramach wychodzą od elementu, który według tekstu naprawdę uruchamia kolejny krok i zbiera wynik
 * czy treść przykładów w języku naturalnym jest po polsku, a identyfikatory, nazwy modeli i terminy techniczne zostały w oryginale
 * czy role protokołów mają wszędzie pełne nazwy (np. "klient MCP", "serwer MCP")
 * czy każda tabela, lista i diagram (poza spisem treści) ma nad sobą pogrubiony podpis, który mówi, co pokazuje
