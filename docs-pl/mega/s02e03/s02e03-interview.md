@@ -638,6 +638,7 @@ Agent klienta (np. Goose)   ┘
 - **References** – pliki pomocnicze w folderze skilla, czytane tylko wtedy, gdy wymaga tego gałąź procedury.
 - **Progressive disclosure** – wczytywanie skilla warstwami (tabela niżej).
 - **Agent Skills** – otwarty standard: jak harness odkrywa pliki skilli, jak podaje modelowi ich opisy i jak daje sposób ich czytania.
+- **Miejsce skilla** – zwykle pliki w harnessie (projekt, użytkownik, plugin); może go też wystawić serwer MCP (sekcja 11).
 
 **Warstwy progressive disclosure w skills:**
 
@@ -705,7 +706,7 @@ description: Użyj, gdy klient pisze, że czegoś brakuje w paczce, nie dostał 
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Skill żyje w harnessie, a narzędzie na serwerze MCP – agent może nie wiedzieć, że do narzędzia jest procedura, a każdy harness potrzebuje własnej kopii skilla | **Skills i narzędzia** (sekcja 11) – skille na serwerze MCP, powiązane z narzędziami |
+| Gdy narzędzie pochodzi z serwera MCP, a skill leży w plikach harnessu, są od siebie oderwane – agent może nie wiedzieć, że do narzędzia jest procedura, a każdy harness zwykle potrzebuje własnej kopii skilla | **Skills i narzędzia** (sekcja 11) – skille na serwerze MCP, powiązane z jego narzędziami |
 
 ---
 
