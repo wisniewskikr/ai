@@ -781,6 +781,21 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
   └┄┄ może pominąć router i wywołać narzędzie wprost
 ```
 
+**Przykład: router skill zwiastunu** (plik `trailer-router/SKILL.md`):
+
+```markdown
+---
+name: trailer-router
+description: Użyj, gdy użytkownik prosi o zwiastun, trailer albo krótki film z obrazem i dźwiękiem w wybranym stylu.
+---
+
+1. Ustal styl obrazu i dźwięku z prośby; jeśli brakuje stylu, zapytaj.
+2. Obraz: wczytaj skill stylu (np. `pixel-art`) i wygeneruj klatki kluczowe (`generate_image`).
+3. Wideo: wczytaj skill `animation` i złóż klatki w animację (`generate_video`).
+4. Audio: wczytaj skill stylu muzyki (np. `retro`) i wygeneruj ścieżkę (`generate_audio`).
+5. Pomiń kroki, których prośba nie wymaga (np. zwiastun bez muzyki).
+```
+
 **Workflow z router skills:**
 
 - Skille linkują do siebie, więc złożone workflow są dostępne bezpośrednio przez MCP.
