@@ -43,7 +43,8 @@
 - **Instancja** – jedno uruchomienie agenta z własnym kontekstem; kilka instancji tego samego agenta to już system multi-agent (sekcja 3).
 - **Subagent** – krótko żyjący agent, któremu rodzic przekazuje zadanie i który wraca z wynikiem (sekcja 4).
 - **Worker** – osobna, interaktywna instancja, która żyje sama, wysyła zdarzenia do rodzica i jest przez niego sterowana (sekcja 4).
-- **Handoff** – przekazanie zadania innemu agentowi razem z potrzebnym kontekstem (sekcje 4, 8).
+- **Handoff** – moment przekazania zadania innemu agentowi razem z potrzebnym kontekstem; jeden krok delegowania (sekcje 4, 8).
+- **Delegowanie** – decyzja i kontrakt, które obudowują handoff: czy oddać zadanie, komu, z jakim kontekstem i co ma wrócić (sekcja 8).
 - **Lead agent / koordynator** – agent, który uruchamia innych, dzieli pracę i zbiera wyniki (sekcje 4–5).
 - **Agent2Agent (A2A)** – protokół komunikacji między niezależnymi agentami, także cudzymi (sekcje 9–13).
 - **Orkiestracja** – sterowanie całym procesem: kolejność kroków, zależności, równoległość, udział człowieka (sekcje 16–18).
@@ -145,7 +146,7 @@ Instancja 2                   ├──── brief ────┤
 
 **Pojęcia subagentów:**
 
-- **Handoff** – przekazanie zadania subagentowi, który po wykonaniu oddaje wynik rodzicowi.
+- **Handoff** – moment, w którym rodzic przekazuje subagentowi zadanie razem z potrzebnym kontekstem; oddanie wyniku to osobny krok po wykonaniu zadania.
 - **Czekanie i wznowienie** – zależnie od implementacji subagent może zapytać rodzica o kontekst lub zgodę, poczekać i dokończyć zadanie.
 - **Implementacja** – jest w większości harnessów, ale każdy robi to inaczej.
 
@@ -260,7 +261,11 @@ Subagent → Rodzic:   {"status": "done", "result": "Szanowni Państwo, … 24 p
 
 ## 8. Delegowanie
 
-**Delegowanie to przekazanie zadania innemu agentowi według kontraktu: komu, z jakim kontekstem i co ma wrócić – zadanie zaczyna się od pracy, w której agent potrzebuje pomocy, a nie od architektury.**
+**Delegowanie to decyzja i kontrakt, które obudowują handoff: czy oddać zadanie, komu, z jakim kontekstem i co ma wrócić – zadanie zaczyna się od pracy, w której agent potrzebuje pomocy, a nie od architektury.**
+
+**Pojęcia delegowania:**
+
+- **Handoff a delegowanie** – handoff to sam moment przekazania zadania z kontekstem (sekcja 4); delegowanie obejmuje też decyzję przed nim (kryteria poniżej) i ustalenia po nim (wynik, własność, postęp i porażki).
 
 **Kryteria delegowania zadania subagentowi** (przykład: ocena, czy buty pasują do preferencji klienta):
 
@@ -933,7 +938,7 @@ Tło:            └────────────────────
 | 5. Architektury multi-agent - Hierarchia | **Koordynatorzy** zdejmują z lidera ciężar zarządzania wszystkimi wykonawcami. |
 | 6. Architektury multi-agent - Zespół | Zespół rozmawia **bezpośrednio** przez **wspólną przestrzeń roboczą**, bez obowiązkowego lidera. |
 | 7. Architektury multi-agent - Rój | W roju **grupa sama wybiera wykonawcę** w granicach, które ustalamy my – najmniej kontroli. |
-| 8. Delegowanie | Dobry handoff to **kontrakt**: tylko potrzebny kontekst, jasne instrukcje i **wynik w schemacie**; podejście dobieramy **testem**. |
+| 8. Delegowanie | Dobre delegowanie to **kontrakt** wokół handoffu: tylko potrzebny kontekst, jasne instrukcje i **wynik w schemacie**; podejście dobieramy **testem**. |
 | 9. Agent2Agent | **MCP rozszerza agenta, A2A łączy agentów** – zdalny agent przyjmuje cel i sam dobiera kroki, nie pokazując wnętrza. |
 | 10. Agent2Agent - Odkrywanie | Agenta znajdujemy przez **katalog AI** i **agent card** w `/.well-known/`; skills w karcie to **nie** agent skills. |
 | 11. Agent2Agent - Zadania | Agenci **nie dzielą wątków**, więc wiadomość niesie cały kontekst, a **`taskId` i stan** prowadzą zadanie przez wiele wiadomości. |
@@ -957,11 +962,12 @@ Tło:            └────────────────────
 | 1. Multi-agent | Co trzeba zdefiniować dla każdego agenta? | Kontekst, zakres, możliwości i uprawnienia |
 | 2. Architektury multi-agent | Jakie są architektury multi-agent? | Instancje jednego agenta, subagenty, hierarchia, zespół i rój – różnią się tym, kto steruje pracą |
 | 3. Architektury multi-agent - Pojedynczy agent | Czy jeden agent może tworzyć system multi-agent? | Tak – kilka jego instancji na wspólnych zasobach, z typowymi konfliktami |
-| 4. Architektury multi-agent - Subagenty | Czym jest handoff? | Przekazaniem konkretnego zadania z kontekstem osobnemu agentowi, który wraca z wynikiem |
+| 4. Architektury multi-agent - Subagenty | Czym jest handoff? | Momentem przekazania konkretnego zadania z kontekstem osobnemu agentowi; wynik wraca do rodzica w osobnym kroku |
 | 4. Architektury multi-agent - Subagenty | Czym worker różni się od subagenta? | Worker żyje sam, wysyła zdarzenia do rodzica i jest przez niego sterowany; subagent krótko żyje i oddaje wynik |
 | 5. Architektury multi-agent - Hierarchia | Po co koordynatorzy w hierarchii? | Zarządzają wykonawcami w swoim zakresie, więc lider nie jest wąskim gardłem |
 | 6. Architektury multi-agent - Zespół | Czym zespół różni się od hierarchii? | Agenci rozmawiają bezpośrednio przez wspólną przestrzeń, a lider jest opcjonalny |
 | 7. Architektury multi-agent - Rój | Czym jest rój agentów? | Grupą, która w ustalonych granicach sama decyduje, kto wykona zadanie, bez lead agenta |
+| 8. Delegowanie | Czym różni się delegowanie od handoffu? | Handoff to sam moment przekazania zadania z kontekstem, a delegowanie to decyzja i kontrakt wokół niego: czy, komu, co przekazać i co ma wrócić |
 | 8. Delegowanie | Kiedy oddać zadanie subagentowi? | Gdy ma jasny koniec, wystarcza mu część kontekstu, wymaga rozumowania, jest niezależne i wiemy, jak użyć wyniku |
 | 8. Delegowanie | Dlaczego subagent zwraca structured output? | Żeby aplikacja dostała spójne pola, które da się porównać i użyć w kodzie |
 | 8. Delegowanie | Kto powinien uruchamiać subagentów równolegle? | Kod – model wybiera narzędzie, a kod startuje subagentów |
