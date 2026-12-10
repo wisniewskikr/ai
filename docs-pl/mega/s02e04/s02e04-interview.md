@@ -66,16 +66,18 @@
 **Przykład: research w dwóch falach** (role agentów przykładowe):
 
 ```
-Lead agent ──pytanie──► Fala 1: agent techniczny ↔ agent kosztów ↔ agent ryzyka   (porównują wyniki)
-                                          │
-                                          ▼
-                        Fala 2: agent kosztów ↔ agent techniczny                  (głębszy research)
-           ◄──raport────────────────────────────
+Lead agent ──pytanie──────────► Fala 1: agent techniczny ↔ agent kosztów ↔ agent ryzyka   (porównują wyniki)
+    │      ◄──wyniki───────────
+    │
+    │      ──głębsze pytanie──► Fala 2: agent kosztów ↔ agent techniczny                  (głębszy research)
+    │      ◄──wyniki───────────
+    ▼
+ Raport
 ```
 
 **Sterowanie researchem:**
 
-- Lead agent dynamicznie uruchamia i zamyka każdego workera i steruje całym workflow.
+- Lead agent dynamicznie uruchamia i zamyka każdego workera: po fali 1 sam decyduje, kto i z jakim pytaniem idzie do fali 2, a na końcu składa raport.
 
 > Przy jednym agencie zarządzamy jednym kontekstem; przy wielu – także **kontekstem całego workflow**, przez który agenci się komunikują.
 
