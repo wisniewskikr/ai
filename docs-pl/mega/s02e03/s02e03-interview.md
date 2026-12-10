@@ -500,12 +500,12 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 ## 8. Projekt serwera MCP
 
-**Projekt serwera MCP to decyzja, które akcje API wystawić i w jakim kształcie – nie mapujemy 100% API, tylko projektujemy narzędzia tak, żeby interakcja była łatwa dla agenta; najlepiej zacząć od serwera MCP „dla zabawy”.**
+**Projekt serwera MCP to decyzja, jakie możliwości wystawić (narzędzia, zasoby, skille, interfejsy) i w jakim kształcie – nie mapujemy 100% API ani usługi, tylko projektujemy je tak, żeby interakcja była łatwa dla agenta; najlepiej zacząć od serwera MCP „dla zabawy”.**
 
 **Proces projektowania serwera MCP:**
 
 1. **Typ** – dla lokalnych procesów lepsze jest CLI niż MCP (sekcja 2).
-2. **Zakres** – nie mapuj 100% API; ustal początkowy kształt na podstawie przypadków użycia, które AI może wygenerować (np. jako plik HTML lub MDX).
+2. **Zakres** – nie mapuj 100% API; ustal początkowy kształt na podstawie przypadków użycia, które AI może wygenerować (np. jako plik HTML lub MDX), i dobierz do nich możliwości MCP: akcja → tools (sekcja 4), wiedza → resources (sekcja 5), decyzja człowieka → elicitation albo Apps (sekcje 6–7), procedura → skills (sekcje 10–11).
 3. **Pierwsza wersja** – jak najszczuplejsza, żeby szybko iterować nad rdzeniem; resztę agent dopisze według istniejących wzorców (np. z szablonu serwera MCP).
 4. **Iteracje** – evale w popularnych harnessach: jak zmiany logiki i kształtu narzędzi wpływają na zachowanie agenta; najlepiej automatycznie.
 5. **Wdrożenie** – sekcja 9.
@@ -540,6 +540,11 @@ Model ◄──tylko 3 pary─────── Harness ◄──return──�
 
 **Kształt narzędzi serwera MCP to sposób, w jaki narzędzie ukrywa trudne części API – filtrowanie, paginację i doczytywanie szczegółów – i zwraca agentowi gotowy wynik z podpowiedzią kolejnego kroku.**
 
+**Zakres kształtu narzędzi serwera MCP:**
+
+- **Najczęstszy przypadek** – serwer MCP opakowuje API (np. Spotify), dlatego przykłady niżej dotyczą API.
+- **Inne źródła** – serwer MCP może też opakować bazę, CLI albo urządzenie, a nawet nie opakowywać niczego: sam dostarcza wiedzę, procedury i logikę (resources, skills, warstwa możliwości – sekcje 5, 9, 11).
+
 **Przykład: trzy endpointy Spotify API zastąpione jednym narzędziem MCP:**
 
 ```
@@ -548,20 +553,20 @@ GET /v1/me/tracks/contains   ├──► search({ query: "soundtrack Interstell
 GET /v1/me/player/devices    ┘
 ```
 
-**Przykład: wynik narzędzia `search`** (tool response):
+**Przykład: wynik narzędzia `search`** (tool response; strzałki wskazują zasady kształtu z listy niżej):
 
-```json
+```
 {
-  "tracks": [
+  "tracks": [                                  ◄── wynik wzbogacony: "saved" z /v1/me/tracks/contains
     { "name": "Cornfield Chase", "uri": "spotify:track:abc", "saved": true },
     { "name": "No Time for Caution", "uri": "spotify:track:def", "saved": false }
   ],
-  "activeDevice": "Głośnik w salonie",
-  "nextCursor": "c2",
-  "hints": [
+  "activeDevice": "Głośnik w salonie",         ◄── wynik wzbogacony: z /v1/me/player/devices
+  "nextCursor": "c2",                          ◄── kursor
+  "hints": [                                   ◄── podpowiedzi
     "Odtwórz utwór: play({ uri })",
     "Więcej wyników: search z cursor",
-    "Inna akcja: api({ method, path, body })"
+    "Inna akcja: api({ method, path, body })"  ◄── ogólne narzędzie api
   ]
 }
 ```
@@ -797,7 +802,7 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 5. Możliwości MCP (Model) - Resources | Opublikowany zasób **nie trafia sam do kontekstu** – agent potrzebuje **narzędzi do listowania i czytania**, a treść powinna pochodzić z **jednego źródła prawdy**. |
 | 6. Możliwości MCP (Użytkownik) - Elicitation | **Elicitation** pozwala serwerowi MCP zebrać **decyzję człowieka** przez cudzego klienta MCP i **wznowić workflow** bez udziału modelu. |
 | 7. Możliwości MCP (Użytkownik) - Apps | **MCP Apps** dają **nasz interfejs w cudzym agencie** – kliknięcie woła narzędzie zamiast modelu. |
-| 8. Projekt serwera MCP | **Nie mapujemy całego API** – projektujemy **kilka narzędzi o dobrym kształcie** i zaczynamy od **serwera dla zabawy**. |
+| 8. Projekt serwera MCP | **Nie mapujemy całego API** – dobieramy **możliwości MCP do przypadków użycia**, projektujemy **kilka narzędzi o dobrym kształcie** i zaczynamy od **serwera dla zabawy**. |
 | 9. Wdrożenie serwera MCP | Wdrożony serwer MCP to **jeden adres dla wszystkich klientów MCP**, **dane zostają w usługach**, a **tożsamość** pochodzi z uwierzytelnienia, nie od modelu. |
 | 10. Skills | Skill to **procedura wczytywana warstwami** (progressive disclosure), a **opis działa jak trigger** napisany językiem klienta. |
 | 11. Skills i narzędzia | Skills na **serwerze MCP**, z **odnośnikami do narzędzi** i **routerami**, podróżują z narzędziami do każdego harnessu. |
@@ -843,6 +848,7 @@ Agent ──► Router skill ──► Pixel art ──► Animacja ──► Re
 | 7. Możliwości MCP (Użytkownik) - Apps | Elicitation czy MCP Apps? | Elicitation, gdy formularz hosta wystarczy; Apps, gdy potrzebny jest własny układ lub kontrolki |
 | 7. Możliwości MCP (Użytkownik) - Apps | Kto podejmuje decyzję po kliknięciu w MCP App? | Użytkownik – kliknięcie woła narzędzie, a serwer MCP weryfikuje referencję i wznawia workflow |
 | 8. Projekt serwera MCP | Czy serwer MCP powinien pokrywać całe API? | Nie – agent nie potrzebuje większości funkcji; wybieramy akcje i ich kształt |
+| 8. Projekt serwera MCP | Czy serwer MCP musi być pośrednikiem do API? | Nie – może opakować bazę, CLI albo urządzenie, a także sam dostarczać wiedzę i procedury (resources, skills) |
 | 8. Projekt serwera MCP | Co jest najtrudniejsze w kształtowaniu narzędzi MCP? | Filtrowanie, paginacja i doczytywanie szczegółów rekordów |
 | 8. Projekt serwera MCP | Po co podpowiedzi w wyniku narzędzia? | Żeby agent wiedział, jakie narzędzie wywołać dalej |
 | 8. Projekt serwera MCP | Po co budować serwer MCP dla zabawy? | Uczy prawdziwych problemów: awarii, cichych błędów API, transkrypcji i nieoczywistych przypadków |
