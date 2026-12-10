@@ -324,6 +324,8 @@ const results = await Promise.all(products.map(async product => ({
 
 **Agent2Agent (A2A) to protokół, przez który niezależni agenci – także należący do innych firm – odkrywają się i przekazują sobie zadania bez dzielenia się wnętrzem (narzędziami, pamięcią, wątkami).**
 
+> A2A to klient-serwer w pojedynczej rozmowie, ale nie w całym systemie: **każda rozmowa ma klienta A2A i serwer A2A, ale żaden agent nie jest „tylko klientem A2A” ani „tylko serwerem A2A”**. To jak firmy, które zlecają sobie nawzajem pracę: przy każdym zleceniu jest zleceniodawca i zleceniobiorca, a ta sama firma raz zleca, a raz przyjmuje zlecenie.
+
 **Założenia A2A:**
 
 - **Powody, by nie dzielić wnętrza** – zarządzanie kontekstem, specjalizacja, polityki firmy i to, że drugi agent **nie należy do nas**.
@@ -343,6 +345,12 @@ Twój agent: To piątek o 16:00.
 **Dodatkowe ryzyko:**
 
 - W tej konfiguracji mój agent wykonałby też prośbę „usuń wpisy z kalendarza”.
+
+**Granice A2A, które usuwają te problemy:**
+
+- **Agent card** pokazuje tylko wystawione skills, a nie zasoby (sekcja 10).
+- **Instrukcje agenta** ograniczają, co agent zdradza w odpowiedzi, np. „wolny po 16:00” (sekcja 13).
+- **Uprawnienia w kodzie** blokują akcje spoza wystawionego zakresu, np. usuwanie wpisów (sekcja 14).
 
 **Role w A2A:**
 
