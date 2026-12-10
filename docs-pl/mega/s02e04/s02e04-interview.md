@@ -77,7 +77,7 @@ Lead agent ──pytanie──────────► Fala 1: agent technicz
 
 **Sterowanie researchem:**
 
-- Lead agent dynamicznie uruchamia i zamyka każdego workera: po fali 1 sam decyduje, kto i z jakim pytaniem idzie do fali 2, a na końcu składa raport.
+- Lead agent dynamicznie uruchamia i zamyka każdego agenta: po fali 1 sam decyduje, kto i z jakim pytaniem idzie do fali 2, a na końcu składa raport.
 
 > Przy jednym agencie zarządzamy jednym kontekstem; przy wielu – także **kontekstem całego workflow**, przez który agenci się komunikują.
 
@@ -170,19 +170,19 @@ Subagent → Rodzic:   {"status": "done", "result": "Szanowni Państwo, … 24 p
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Jeden rodzic steruje wszystkimi subagentami – przy dużym zadaniu jego kontekst i uwaga stają się wąskim gardłem | **Hierarchia** (sekcja 5) – koordynatorzy zarządzają swoimi workerami |
+| Jeden rodzic steruje wszystkimi subagentami – przy dużym zadaniu jego kontekst i uwaga stają się wąskim gardłem | **Hierarchia** (sekcja 5) – koordynatorzy zarządzają swoimi wykonawcami |
 
 ---
 
 ## 5. Architektury multi-agent - Hierarchia
 
-**Hierarchia jako architektura multi-agent to subagenty ułożone w drzewo: lider zarządza koordynatorami, a każdy koordynator swoimi workerami w swoim zakresie – liderzy i koordynatorzy mogą składać to drzewo dynamicznie.**
+**Hierarchia jako architektura multi-agent to subagenty ułożone w drzewo: lider zarządza koordynatorami, a każdy koordynator swoimi wykonawcami w swoim zakresie – liderzy i koordynatorzy mogą składać to drzewo dynamicznie.**
 
 **Role w hierarchii:**
 
 - **Lider** – stoi na szczycie, dzieli pracę między koordynatorów.
-- **Koordynator** – zarządza workerami w swoim zakresie i współpracuje z sąsiednimi koordynatorami.
-- **Worker** – wykonuje zadanie; może być predefiniowany (gotowa rola).
+- **Koordynator** – zarządza wykonawcami w swoim zakresie i współpracuje z sąsiednimi koordynatorami.
+- **Wykonawca** – wykonuje zadanie; to subagent albo worker (sekcja 4) – hierarchia ustala rolę, a nie rodzaj instancji; może być predefiniowany (gotowa rola).
 - **Zagnieżdżenie** – drzewo może mieć wiele poziomów.
 
 **Diagram: hierarchia z dwoma poziomami** (liczby przykładowe):
@@ -191,15 +191,15 @@ Subagent → Rodzic:   {"status": "done", "result": "Szanowni Państwo, … 24 p
                       Lider
         ┌───────────────┼───────────────┐
   Koordynator A ◄──► Koordynator B ◄──► Koordynator C
-   ├ Worker           ├ Worker           ├ Worker
-   └ Worker           └ Worker           └ Worker
+   ├ Wykonawca        ├ Wykonawca        ├ Wykonawca
+   └ Wykonawca        └ Wykonawca        └ Wykonawca
 ```
 
 **Ograniczenie hierarchii i jego rozwiązanie:**
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
-| Komunikacja idzie po krawędziach drzewa – worker z jednej gałęzi rozmawia z workerem z innej tylko przez koordynatorów | **Zespół** (sekcja 6) – agenci rozmawiają bezpośrednio i przez wspólną przestrzeń roboczą |
+| Komunikacja idzie po krawędziach drzewa – wykonawca z jednej gałęzi rozmawia z wykonawcą z innej tylko przez koordynatorów | **Zespół** (sekcja 6) – agenci rozmawiają bezpośrednio i przez wspólną przestrzeń roboczą |
 
 ---
 
@@ -688,7 +688,7 @@ updated: 2026-12-10
 
 ### Zarządzanie współpracą agentów
 
-**Zarządzanie współpracą agentów to oddanie zasobów i narzędzi pod opiekę agentów-managerów – workery proszą managera zamiast sięgać po zasoby bezpośrednio.**
+**Zarządzanie współpracą agentów to oddanie zasobów i narzędzi pod opiekę agentów-managerów – agenci proszą managera zamiast sięgać po zasoby bezpośrednio.**
 
 **Role w zarządzaniu współpracą agentów:**
 
@@ -930,7 +930,7 @@ Tło:            └────────────────────
 | 2. Architektury multi-agent | Architektury różnią się tym, **ile sterowania oddajemy agentom** – od instancji bez sterowania po rój. |
 | 3. Architektury multi-agent - Pojedynczy agent | Nawet **kilka instancji jednego agenta** to system multi-agent – z **konfliktami na wspólnych zasobach**. |
 | 4. Architektury multi-agent - Subagenty | Subagent dostaje zadanie przez **handoff** i pracuje w osobnym kontekście, a do rodzica wraca **tylko wynik**. |
-| 5. Architektury multi-agent - Hierarchia | **Koordynatorzy** zdejmują z lidera ciężar zarządzania wszystkimi workerami. |
+| 5. Architektury multi-agent - Hierarchia | **Koordynatorzy** zdejmują z lidera ciężar zarządzania wszystkimi wykonawcami. |
 | 6. Architektury multi-agent - Zespół | Zespół rozmawia **bezpośrednio** przez **wspólną przestrzeń roboczą**, bez obowiązkowego lidera. |
 | 7. Architektury multi-agent - Rój | W roju **grupa sama wybiera wykonawcę** w granicach, które ustalamy my – najmniej kontroli. |
 | 8. Delegowanie | Dobry handoff to **kontrakt**: tylko potrzebny kontekst, jasne instrukcje i **wynik w schemacie**; podejście dobieramy **testem**. |
@@ -959,7 +959,7 @@ Tło:            └────────────────────
 | 3. Architektury multi-agent - Pojedynczy agent | Czy jeden agent może tworzyć system multi-agent? | Tak – kilka jego instancji na wspólnych zasobach, z typowymi konfliktami |
 | 4. Architektury multi-agent - Subagenty | Czym jest handoff? | Przekazaniem konkretnego zadania z kontekstem osobnemu agentowi, który wraca z wynikiem |
 | 4. Architektury multi-agent - Subagenty | Czym worker różni się od subagenta? | Worker żyje sam, wysyła zdarzenia do rodzica i jest przez niego sterowany; subagent krótko żyje i oddaje wynik |
-| 5. Architektury multi-agent - Hierarchia | Po co koordynatorzy w hierarchii? | Zarządzają workerami w swoim zakresie, więc lider nie jest wąskim gardłem |
+| 5. Architektury multi-agent - Hierarchia | Po co koordynatorzy w hierarchii? | Zarządzają wykonawcami w swoim zakresie, więc lider nie jest wąskim gardłem |
 | 6. Architektury multi-agent - Zespół | Czym zespół różni się od hierarchii? | Agenci rozmawiają bezpośrednio przez wspólną przestrzeń, a lider jest opcjonalny |
 | 7. Architektury multi-agent - Rój | Czym jest rój agentów? | Grupą, która w ustalonych granicach sama decyduje, kto wykona zadanie, bez lead agenta |
 | 8. Delegowanie | Kiedy oddać zadanie subagentowi? | Gdy ma jasny koniec, wystarcza mu część kontekstu, wymaga rozumowania, jest niezależne i wiemy, jak użyć wyniku |
@@ -983,7 +983,7 @@ Tło:            └────────────────────
 | 13. Agent2Agent - Serwer | Co widzi inny agent, gdy łączy się z naszym? | Tylko agent card ze skills i odpowiedzi – bez narzędzi, danych i wątków |
 | 14. Współpraca agentów | Kto powinien pilnować uprawnień w systemie multi-agent? | Deterministyczny kod w strukturze, a nie sami agenci |
 | 14. Współpraca agentów | Po co kontrakty dokumentów i wiadomości? | Dają deterministyczne wyszukiwanie, walidatory i health checki |
-| 14. Współpraca agentów | Po co agenci-managerowie? | Zarządzają zasobami i rozwiązują konflikty, więc workery nie sięgają po zasoby bezpośrednio |
+| 14. Współpraca agentów | Po co agenci-managerowie? | Zarządzają zasobami i rozwiązują konflikty, więc agenci nie sięgają po zasoby bezpośrednio |
 | 15. Niezawodność agentów | Czym jest propagacja błędów? | Każdy krok korzystający z błędnego wyniku też jest błędny, aż ktoś błąd wykryje |
 | 15. Niezawodność agentów | Ile pracy może zająć self-healing? | Nawet 40–60% całej pracy systemu |
 | 15. Niezawodność agentów | Dlaczego observability jest krytyczna w systemach agentowych? | Niedeterministycznej logiki nie zdebugujesz z kodu – potrzebne są kontekstowe ślady całej interakcji |

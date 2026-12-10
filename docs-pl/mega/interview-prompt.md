@@ -121,6 +121,7 @@ Format każdej sekcji merytorycznej:
 * Konkretne przykłady i liczby z materiału zostawiamy, jeśli ułatwiają zapamiętanie (np. "say hi" ≈ 21 000 tokenów)
 * Odwołania do innych sekcji zapisujemy jako "(sekcja N)" lub "(sekcje N–M)", bez powtarzania treści
 * Terminy techniczne zostawiamy w oryginale (np. harness, tool call), a nazwy kodu, ról, narzędzi i plików zapisujemy w `backtickach`
+* Jeden termin = jedno znaczenie w całym dokumencie. Gdy źródło używa tego samego słowa w dwóch sensach (np. "worker" jako rodzaj instancji subagenta i "worker" jako rola wykonawcy w hierarchii), jedno znaczenie zostawiamy pod tym słowem, a drugie nazywamy inaczej (np. "Wykonawca"), także w diagramach, wnioskach i pytaniach. Gdy oba pojęcia się łączą, definicja wyjaśnia związek (np. "**Wykonawca** – ...; to subagent albo worker (sekcja 4)")
 * Role protokołów zawsze nazywamy pełną nazwą (np. "klient MCP", "serwer MCP", a nie samo "klient", "serwer"), także w tabelach, diagramach, wnioskach i pytaniach. Samo "klient" czy "serwer" myli się z innymi znaczeniami (np. klient sklepu, serwer API) i sugeruje, że klient MCP to osobny agent, a nie komponent hosta
 * Treść przykładów w języku naturalnym tłumaczymy na polski: prompty, instrukcje w plikach `SKILL.md`, opisy w metadanych, dobre i złe przykłady (np. "Bad:" / "Good:" → "Źle:" / "Dobrze:"). W oryginale zostawiamy identyfikatory (np. `name: full-send`, nazwy skilli, komend i plików), nazwy modeli i produktów oraz terminy techniczne (np. PR, merge, CI, WebSocket)
 
@@ -144,6 +145,7 @@ Na koniec sprawdźmy:
 * czy strzałki w diagramach wychodzą od elementu, który według tekstu naprawdę uruchamia kolejny krok i zbiera wynik
 * czy diagramy osi czasu mają równą skalę, paski wyrównane do godzin i wiersze uczestników oddzielone linią `┄┄┄`
 * czy treść przykładów w języku naturalnym jest po polsku, a identyfikatory, nazwy modeli i terminy techniczne zostały w oryginale
+* czy każdy termin ma w całym dokumencie jedno znaczenie (np. "worker" nie oznacza raz rodzaju instancji, a raz roli w hierarchii)
 * czy role protokołów mają wszędzie pełne nazwy (np. "klient MCP", "serwer MCP")
 * czy każda tabela, lista i diagram (poza spisem treści) ma nad sobą pogrubiony podpis, który mówi, co pokazuje
 * czy odnośniki w spisie treści pasują do nagłówków
