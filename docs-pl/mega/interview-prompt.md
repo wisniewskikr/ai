@@ -107,6 +107,7 @@ Format każdej sekcji merytorycznej:
   * ograniczenia: | Ograniczenie | Przyczyna | Rozwiązanie |
   * rozwiązania: | Rozwiązanie | Jak działa | Na jakie ograniczenie (sekcja N) |
   * na końcu sekcji szczegółowej: | Ograniczenie | Rozwiązanie |, które prowadzi do kolejnej sekcji
+  * ograniczenie opisuje konkretną sytuację, którą rozwiązanie naprawia, a nie regułę ogólną. Nie piszemy "zawsze" ani zdań w stylu "X żyje w Y", gdy X może być też gdzie indziej. Gdy element ma kilka możliwych miejsc lub źródeł, ograniczenie mówi, w którym przypadku występuje (np. "Gdy narzędzie pochodzi z serwera MCP, a skill leży w plikach harnessu, ...", a nie "Skill żyje w harnessie, a narzędzie na serwerze MCP"), a definicja pojęcia wymienia możliwe miejsca (np. "**Miejsce skilla** – zwykle pliki w harnessie; może go też wystawić serwer MCP")
 * Procesy krok po kroku zapisujemy jako listę numerowaną
 * Każda tabela, lista (punktowana i numerowana) i diagram ma nad sobą krótki pogrubiony podpis zakończony dwukropkiem, który mówi, co pokazuje (np. "**Cykl życia zadania:**", "**Role w układzie koordynator–workery:**"). Czytelnik ma od razu wiedzieć, czym jest element, bez domyślania się z kontekstu. Wyjątek: lista w "## Spis treści" nie ma podpisu, bo jego rolę pełni nagłówek
 * Formaty, komendy i przykłady zapisujemy w blokach kodu z krótkim podpisem (np. "**Przykład: lista narzędzi, pytanie, tool call i odpowiedź** (format Qwen, ChatML):")
@@ -133,6 +134,7 @@ Na koniec sprawdźmy:
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy każde przejście między sekcjami ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
 * czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
+* czy ograniczenia i definicje nie uogólniają typowego przypadku do reguły (np. "skill żyje w harnessie", "narzędzie pochodzi z serwera MCP"), gdy dokument sam opisuje inne przypadki
 * czy podział na grupy jest widoczny w nagłówkach "(<Grupa>)" i czy sekcja przeglądowa wymienia wszystkie warianty i podaje kryterium podziału
 * czy gdy choć jeden element tabeli ma własną podsekcję "### <Nazwa>", podsekcje mają też wszystkie pozostałe elementy tej tabeli, w kolejności wierszy
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
