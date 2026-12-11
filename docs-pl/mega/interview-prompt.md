@@ -75,12 +75,19 @@ Logika dokumentu (NAJWAŻNIEJSZA ZASADA):
 
 Struktura dokumentu (w tej kolejności):
 1. Tytuł: "# <identyfikator z nazwy pliku, np. S01E02> – <temat lekcji po polsku>"
-2. "## Spis treści": lista odnośników do wszystkich sekcji (#opis, #1-nazwa, #2-nazwa---podsekcja, ...)
+2. "## Spis treści": lista odnośników do wszystkich sekcji (#opis, #słownik-pojęć, #1-nazwa, #2-nazwa---podsekcja, ...)
 3. "## Opis":
    * jedna linia "**Cel wykładu:** ..." (jedno zdanie)
    * cytat "> ..." z analogią szkieletu (patrz "Logika dokumentu"), która pokazuje drogę przez sekcje (np. "Najpierw **silnik** (model, sekcje 1–5), potem **samochód** (harness, sekcja 6), na końcu **kierowca w trasie** (agent z narzędziami, sekcje 7–17).")
    * bez listy przejść między sekcjami: logiczny porządek widać w kolejności sekcji, ich tezach i odwołaniach "(sekcja N)"
-4. Sekcje merytoryczne "## N. <Nazwa>":
+4. "## Słownik pojęć": numerowana lista kluczowych pojęć używanych w całym dokumencie, żeby żadna sekcja nie korzystała z pojęcia, którego czytelnik jeszcze nie zna:
+   * każdy punkt ma postać "N. **Pojęcie** (ewentualnie oryginalna nazwa) – krótka definicja w jednym zdaniu – sekcja N." (np. "3. **Trace** – zapis jednego przebiegu krok po kroku: wywołania modelu, tool calle, ich wejścia i wyniki, koszt i czas – sekcja 2.")
+   * odwołanie "– sekcja N" wskazuje sekcję, która opisuje pojęcie szczegółowo; pojęcie używane w kilku miejscach może wskazać kilka sekcji (np. "używany jako sędzia w evalach (sekcja 9) i jako guardrail (sekcja 15)"); pojęcie bez własnej sekcji (np. kontekst, kontrola deterministyczna) zostaje bez odwołania
+   * trafiają tu pojęcia, które pojawiają się w kilku sekcjach albo przed swoją sekcją szczegółową, oraz pojęcia spoza źródeł, które domykają obraz (np. prompt injection). Nie przepisujemy tu wszystkich definicji z sekcji: zwykle 8–15 pojęć
+   * pojęcia idą w kolejności, w jakiej pojawiają się w dokumencie, a pojęcia ogólne (np. kontekst, przebieg) przed tymi, które z nich korzystają
+   * definicja w słowniku jest krótsza niż w sekcji szczegółowej i nie może jej przeczyć; sekcja szczegółowa rozwija definicję ze słownika, a nie powtarza jej słowo w słowo
+   * lista nie ma pogrubionego podpisu, bo jego rolę pełni nagłówek (jak w spisie treści)
+5. Sekcje merytoryczne "## N. <Nazwa>":
    * numerowane, z krótkimi nazwami (1–3 słowa)
    * ułożone zgodnie z zasadą "Logika dokumentu": od ogólnego obrazu do szczegółów, każda sekcja wynika z poprzedniej
    * duży temat dzielimy na sekcję przeglądową "## N. <Temat>" i sekcje szczegółowe "## N+1. <Temat> - <Wariant>" (np. "## 8. Strategie narzędzi", "## 9. Strategie narzędzi - Function calling")
@@ -93,8 +100,8 @@ Struktura dokumentu (w tej kolejności):
    * nazwa podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji, żeby była zrozumiała bez nagłówka sekcji (np. w "## 17. Osobista baza wiedzy": "### Skill osobistej bazy wiedzy", a nie "### Skill bazy wiedzy"; "### Układ osobistej bazy wiedzy", a nie "### Układ bazy"). Ta sama zasada dotyczy nazw sekcji, które rozwijają temat poprzedniej (np. "## 3. Warstwy naprawy systemu wiedzy", a nie "## 3. Warstwy naprawy")
    * w sekcji można użyć podsekcji "### <Nazwa>", każda z własną pogrubioną tezą ułożoną według tego samego schematu co teza sekcji: "<Nazwa> to ..." + ewentualnie najważniejsza informacja podsekcji (np. "### Request" → "**Request to wywołanie narzędzia przez model ... – schemat pilnuje kształtu wywołania, ale ...**"). Gdy tytuł podsekcji nie jest nazwą pojęcia, teza wyjaśnia, co oznacza tytuł (np. "### Jak pisać skills" → "**Dobrze napisany skill to ...**", "### Skills vs subagenty" → "**Skills vs subagenty to wybór, czy ...**")
    * spójność podsekcji: gdy choć jeden element tabeli w sekcji (np. mechanizm, źródło, zasada) ma własną podsekcję "### <Nazwa>", własną podsekcję dostają też wszystkie pozostałe elementy tej tabeli, nawet krótką (teza i jedno zdanie). Podsekcje idą w kolejności wierszy tabeli (np. tabela "Single entry point, Harmonogramy, Zdarzenia" → trzy podsekcje, a nie tylko "### Zdarzenia w utrzymaniu bazy wiedzy")
-5. "## N. Wnioski": tabela | Sekcja | Wniosek |, gdzie wniosek to jedno zdanie z pogrubionymi kluczowymi słowami; kolumna "Sekcja" ma postać "N. Nazwa", zakres "8–12. Nazwa" albo "Całość"
-6. "## N. Pytania": tabela | Sekcja | Pytanie | Krótka odpowiedź |, czyli typowe pytania z interview, z odpowiedziami w jednym zdaniu; po kilka pytań do każdej sekcji merytorycznej, w kolejności sekcji
+6. "## N. Wnioski": tabela | Sekcja | Wniosek |, gdzie wniosek to jedno zdanie z pogrubionymi kluczowymi słowami; kolumna "Sekcja" ma postać "N. Nazwa", zakres "8–12. Nazwa" albo "Całość"
+7. "## N. Pytania": tabela | Sekcja | Pytanie | Krótka odpowiedź |, czyli typowe pytania z interview, z odpowiedziami w jednym zdaniu; po kilka pytań do każdej sekcji merytorycznej, w kolejności sekcji
 
 Format każdej sekcji merytorycznej:
 * Pierwsza linia to pogrubiona teza sekcji w jednym zdaniu, ułożona według schematu: **wyjaśnienie tytułu sekcji + ewentualnie najważniejsza informacja tej sekcji** (np. "**Personalizacja harnessu to dopasowanie harnessu do nas i projektu tak, żeby sam dawał agentowi potrzebny kontekst – podstawowym budulcem są pliki tekstowe.**", "**Ograniczenia kontekstu to powody, przez które model nie używa tego, co ma w kontekście – prompt to nie program wykonywany linia po linii.**")
@@ -109,7 +116,7 @@ Format każdej sekcji merytorycznej:
   * na końcu sekcji szczegółowej: | Ograniczenie | Rozwiązanie |, które prowadzi do kolejnej sekcji
   * ograniczenie opisuje konkretną sytuację, którą rozwiązanie naprawia, a nie regułę ogólną. Nie piszemy "zawsze" ani zdań w stylu "X żyje w Y", gdy X może być też gdzie indziej. Gdy element ma kilka możliwych miejsc lub źródeł, ograniczenie mówi, w którym przypadku występuje (np. "Gdy narzędzie pochodzi z serwera MCP, a skill leży w plikach harnessu, ...", a nie "Skill żyje w harnessie, a narzędzie na serwerze MCP"), a definicja pojęcia wymienia możliwe miejsca (np. "**Miejsce skilla** – zwykle pliki w harnessie; może go też wystawić serwer MCP")
 * Procesy krok po kroku zapisujemy jako listę numerowaną
-* Każda tabela, lista (punktowana i numerowana) i diagram ma nad sobą krótki pogrubiony podpis zakończony dwukropkiem, który mówi, co pokazuje (np. "**Cykl życia zadania:**", "**Role w układzie koordynator–workery:**"). Czytelnik ma od razu wiedzieć, czym jest element, bez domyślania się z kontekstu. Wyjątek: lista w "## Spis treści" nie ma podpisu, bo jego rolę pełni nagłówek
+* Każda tabela, lista (punktowana i numerowana) i diagram ma nad sobą krótki pogrubiony podpis zakończony dwukropkiem, który mówi, co pokazuje (np. "**Cykl życia zadania:**", "**Role w układzie koordynator–workery:**"). Czytelnik ma od razu wiedzieć, czym jest element, bez domyślania się z kontekstu. Wyjątek: listy w "## Spis treści" i "## Słownik pojęć" nie mają podpisu, bo jego rolę pełni nagłówek
 * Formaty, komendy i przykłady zapisujemy w blokach kodu z krótkim podpisem (np. "**Przykład: lista narzędzi, pytanie, tool call i odpowiedź** (format Qwen, ChatML):")
 * Jeden blok kodu = jeden przykład. Różnych rzeczy (np. drzewa folderów i zawartości pliku) nie łączymy w jednym bloku, tylko dajemy każdej osobny blok z własnym podpisem. Gdy blok pokazuje fragment pliku, podpis mówi, z którego pliku pochodzi (np. "**Przykład: metadane skilla** (początek pliku `full-send/SKILL.md`):")
 * Powiązane przykłady muszą być ze sobą spójne: komentarz, nazwa folderu czy opis w jednym przykładzie nie może przeczyć treści drugiego (np. folder `universal/` z komentarzem "wszędzie", a w metadanych skilla zawężenie do trzech harnessów)
@@ -129,14 +136,15 @@ Format każdej sekcji merytorycznej:
 * Treść przykładów w języku naturalnym tłumaczymy na polski: prompty, instrukcje w plikach `SKILL.md`, opisy w metadanych, dobre i złe przykłady (np. "Bad:" / "Good:" → "Źle:" / "Dobrze:"). W oryginale zostawiamy identyfikatory (np. `name: full-send`, nazwy skilli, komend i plików), nazwy modeli i produktów oraz terminy techniczne (np. PR, merge, CI, WebSocket)
 
 Separatory i styl:
-* Sekcje oddzielamy linią "---" (także po spisie treści i po opisie)
+* Sekcje oddzielamy linią "---" (także po spisie treści, po opisie i po słowniku pojęć)
 * Bez wstępów i bez lania wody: tabele, punkty lub myślniki wszędzie tam, gdzie to możliwe
 
 Na koniec sprawdźmy:
 * czy czytając same nagłówki i tezy sekcji po kolei, dostajemy spójną historię, w której każda sekcja wynika z poprzedniej. Jeśli nie, zmieniamy kolejność lub podział sekcji
 * czy teza każdej sekcji merytorycznej i każdej podsekcji "### <Nazwa>" zaczyna się od wyjaśnienia tytułu ("<Nazwa> to ...")
 * czy nazwa każdej podsekcji "### <Nazwa>" zawiera pełną nazwę tematu sekcji (np. "Skill osobistej bazy wiedzy", a nie "Skill bazy wiedzy")
-* czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji. Pojęcie użyte przed swoją sekcją szczegółową dostaje krótką definicję na liście elementów w pierwszej sekcji, z odwołaniem do sekcji szczegółowej (np. reasoning: używany w sekcjach 3–4 jako ustawienie i blok `thinking`, opisany w sekcji 6)
+* czy każda sekcja ma powód, żeby być w dokumencie, i czy żadna sekcja nie korzysta z pojęcia wyjaśnionego dopiero w późniejszej sekcji. Pojęcie użyte przed swoją sekcją szczegółową dostaje krótką definicję w "## Słownik pojęć", z odwołaniem do sekcji szczegółowej (np. reasoning: używany w sekcjach 3–4 jako ustawienie i blok `thinking`, opisany w sekcji 6)
+* czy "## Słownik pojęć" stoi zaraz po "## Opis", ma pojęcia w kolejności pojawiania się w dokumencie, każde z odwołaniem do właściwej sekcji (o ile ją ma), i czy definicje w słowniku nie przeczą definicjom w sekcjach
 * czy analogia w "Opisie" pasuje do faktycznej kolejności sekcji
 * czy każde przejście między sekcjami ma prawdziwy powód (pytanie albo problem), a nie tylko "następny temat"
 * czy rozwiązanie w tabeli | Ograniczenie | Rozwiązanie | na końcu każdej sekcji naprawdę usuwa ograniczenie tej sekcji (np. hybrid search nie usuwa ograniczenia decision models, bo łączy tylko grep i semantic search) i czy w łańcuchu wariantów nie ma wariantu z innej osi
