@@ -56,16 +56,17 @@
 1. **Kontekst** – wszystko, co model widzi w jednym requeście: system prompt, historia, wyniki narzędzi, definicje narzędzi, załączniki.
 2. **Przebieg** (run) – jedno uruchomienie agenta od wiadomości użytkownika do końcowej odpowiedzi.
 3. **Trace** – zapis jednego przebiegu (albo tury) krok po kroku: wywołania modelu, tool calle, ich wejścia i wyniki, koszt i czas – sekcja 2.
-4. **Eval** – powtarzalny test, który uruchamia agenta na zbiorze przypadków i ocenia wyniki – sekcja 6.
-5. **Przypadek** (case) – jedno wejście z oczekiwanym wynikiem; eval składa się z wielu przypadków – sekcja 7.
-6. **Scorer** – logika, która ocenia wynik przypadku: kod (sekcja 8) albo model (sekcja 9).
-7. **LLM-as-judge** – ocena wyniku przez model według zapisanych kryteriów (rubryki) – sekcja 9.
-8. **Decision model** – mały, wyspecjalizowany model do decyzji typu tak/nie lub klasyfikacji (np. Jev); używany jako sędzia w evalach (sekcja 9) i jako guardrail (sekcja 15).
-9. **pass^k** – przypadek zalicza się tylko wtedy, gdy przejdzie we **wszystkich k** próbach – sekcja 10.
-10. **Regresja** – pogorszenie czegoś, co wcześniej działało, po zmianie w systemie – sekcja 11.
-11. **Guardrail** – logika, która zmniejsza szansę niechcianego zachowania albo deterministycznie blokuje akcję – sekcja 12.
-12. **Kontrola deterministyczna** – sprawdzenie kodem, które dla tych samych danych zawsze daje ten sam wynik (np. schemat, stan bazy, regex); przeciwieństwo oceny modelem.
-13. **Prompt injection** – polecenie ukryte w danych (wiadomości, załączniku, wyniku narzędzia), które model wykonuje, bo instrukcja i dane to dla niego ten sam tekst – sekcje 13 i 17.
+4. **Retrieval** – krok, w którym agent wyszukuje i dociąga do kontekstu potrzebne dane (np. notatki, dokumenty); **pusty retrieval** to wyszukiwanie, które nic nie zwróciło, więc agent odpowiada bez danych albo zgaduje.
+5. **Eval** – powtarzalny test, który uruchamia agenta na zbiorze przypadków i ocenia wyniki – sekcja 6.
+6. **Przypadek** (case) – jedno wejście z oczekiwanym wynikiem; eval składa się z wielu przypadków – sekcja 7.
+7. **Scorer** – logika, która ocenia wynik przypadku: kod (sekcja 8) albo model (sekcja 9).
+8. **LLM-as-judge** – ocena wyniku przez model według zapisanych kryteriów (rubryki) – sekcja 9.
+9. **Decision model** – mały, wyspecjalizowany model do decyzji typu tak/nie lub klasyfikacji (np. Jev); używany jako sędzia w evalach (sekcja 9) i jako guardrail (sekcja 15).
+10. **pass^k** – przypadek zalicza się tylko wtedy, gdy przejdzie we **wszystkich k** próbach – sekcja 10.
+11. **Regresja** – pogorszenie czegoś, co wcześniej działało, po zmianie w systemie – sekcja 11.
+12. **Guardrail** – logika, która zmniejsza szansę niechcianego zachowania albo deterministycznie blokuje akcję – sekcja 12.
+13. **Kontrola deterministyczna** – sprawdzenie kodem, które dla tych samych danych zawsze daje ten sam wynik (np. schemat, stan bazy, regex); przeciwieństwo oceny modelem.
+14. **Prompt injection** – polecenie ukryte w danych (wiadomości, załączniku, wyniku narzędzia), które model wykonuje, bo instrukcja i dane to dla niego ten sam tekst – sekcje 13 i 17.
 
 **Trzy mechanizmy niezawodności:**
 
@@ -531,11 +532,12 @@ Kryterium 2: Czy odpowiedź podaje klientowi właściwy następny krok?
 | Kiedy | Przed wdrożeniem (lokalnie, w dev, w CI) | Na produkcji, ciągle |
 | Na czym | Dataset przypadków (sekcja 7) | Prawdziwe trace'y – każdy albo próbka |
 | Porównanie | Wersje obok siebie (np. v2.3.1 vs v2.3.2) | Trendy i progi w czasie |
-| Wynik | Bramka: wdrożyć albo zablokować | Alert i oflagowane sesje |
-| Przykład | Właściwe narzędzie: 81% → 96% | Faithfulness < 0,75 → 31 oflagowanych sesji |
+| Wynik | Bramka: wdrożyć albo zablokować | Alert i oflagowane trace'y |
+| Przykład | Właściwe narzędzie: 81% → 96% | Faithfulness < 0,75 → 31 sesji z oflagowanymi trace'ami |
 
 **Zasady evali offline i online:**
 
+- **Oflagowany trace** – trace z produkcji, który scorer ocenił poniżej progu; flaga niczego nie blokuje, tylko wskazuje trace do przeglądu, a prawdziwa porażka staje się nowym przypadkiem (sekcja 7).
 - **Te same scorery** – kod i sędzia (sekcje 8–9) działają w obu trybach, więc wyniki da się porównać.
 - **Wersjonowanie** – wersjonujemy prompty, dataset i konfigurację agenta, żeby wiedzieć, która zmiana spowodowała regresję.
 - Narzędzia: gotowe frameworki (np. **Promptfoo**) albo funkcje platform (np. Braintrust); całą logikę można też wygenerować z AI.
@@ -544,12 +546,12 @@ Kryterium 2: Czy odpowiedź podaje klientowi właściwy następny krok?
 
 ```
 OFFLINE (przed wdrożeniem)                               ONLINE (produkcja)
-Dataset ──► Przebieg ──► Ocena ──► Bramka ──wdrożenie──► Trace'y na żywo ──► Ocena ──► Alert ──► Oflagowane sesje
-   ▲                                                                                                    │
-   └──────────────────────────────────────── nowe przypadki ────────────────────────────────────────────┘
+Dataset ──► Przebieg ──► Ocena ──► Bramka ──wdrożenie──► Trace'y na żywo ──► Ocena ──► Alert ──► Oflagowane trace'y
+   ▲                                                                                                      │
+   └─────────────────────────────────────────── nowe przypadki ───────────────────────────────────────────┘
 ```
 
-**Przykład: oflagowany trace zamieniony w przypadek:**
+**Przykład: oflagowany trace zamieniony w przypadek** (pusty retrieval: wyszukiwanie notatek nic nie zwróciło, więc agent nie miał czego podsumować):
 
 ```
 trace z produkcji: "Podsumuj moje notatki z poniedziałku" → pusty retrieval
