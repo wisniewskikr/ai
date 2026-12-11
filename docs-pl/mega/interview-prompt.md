@@ -117,6 +117,7 @@ Format każdej sekcji merytorycznej:
 * Proste diagramy przepływu rysujemy w blokach kodu (np. "User ↔ Harness ↔ Serwer API ↔ Model")
 * Diagram osi czasu (np. instancje na harmonogramie) ma równą skalę: każdy odstęp na osi oznacza ten sam czas, a paski zaczynają się i kończą dokładnie pod swoimi godzinami. Wiersze różnych uczestników oddzielamy przerywaną linią `┄┄┄`, a adnotacje (np. "▲ czyta wspólne pliki") stoją w bloku tego uczestnika, który wykonuje daną czynność
 * Strzałka w diagramie mówi, kto co uruchamia i komu oddaje wynik, więc musi wychodzić od tego elementu, który naprawdę to robi według tekstu. Gdy jeden element steruje pozostałymi (np. lead agent uruchamia obie fale researchu), strzałki wychodzą od niego i do niego wracają, a nie łączą sterowanych elementów między sobą (np. strzałka spod agenta z fali 1 do fali 2 sugeruje, że to ten agent uruchamia falę 2)
+* Każda strzałka i linia w diagramie kończy się na konkretnym elemencie, a nie w pustym miejscu (np. "Człowiek ─ ─ przypadki brzegowe ─ ─►" bez celu). Element, który działa na kilka elementów naraz (np. playbook sterujący wszystkimi etapami), łączymy z nimi wszystkimi klamrą (`└──┴──┬──┴──┘`), a nie jedną strzałką, która przez wyrównanie trafia pod jeden z nich. Gdy podpis diagramu nazywa jakiś element (np. "agenci publikacji"), ten element jest na diagramie widoczny (np. ramka z nazwą, znacznik `●` przy etapie z legendą)
 * Najważniejszą myśl sekcji wyróżniamy cytatem "> ...". Krótka analogia z życia ułatwia zapamiętanie (np. "jak foremka do ciastek: pilnuje kształtu, nie smaku")
 * Konkretne przykłady i liczby z materiału zostawiamy, jeśli ułatwiają zapamiętanie (np. "say hi" ≈ 21 000 tokenów)
 * Odwołania do innych sekcji zapisujemy jako "(sekcja N)" lub "(sekcje N–M)", bez powtarzania treści
@@ -144,6 +145,7 @@ Na koniec sprawdźmy:
 * czy każdy wariant z tabeli przeglądowej ma własną sekcję szczegółową i odwołanie "(sekcja N)", a nazwa wiersza zgadza się z nazwą tej sekcji
 * czy każdy blok kodu pokazuje jeden przykład z własnym podpisem i czy powiązane przykłady sobie nie przeczą
 * czy strzałki w diagramach wychodzą od elementu, który według tekstu naprawdę uruchamia kolejny krok i zbiera wynik
+* czy każda strzałka i linia w diagramach kończy się na konkretnym elemencie, czy element działający na kilka elementów łączy się z nimi klamrą i czy elementy nazwane w podpisie diagramu są na nim widoczne
 * czy diagramy osi czasu mają równą skalę, paski wyrównane do godzin i wiersze uczestników oddzielone linią `┄┄┄`
 * czy treść przykładów w języku naturalnym jest po polsku, a identyfikatory, nazwy modeli i terminy techniczne zostały w oryginale
 * czy każdy termin ma w całym dokumencie jedno znaczenie (np. "worker" nie oznacza raz rodzaju instancji, a raz roli w hierarchii)

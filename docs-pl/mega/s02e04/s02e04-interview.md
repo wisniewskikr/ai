@@ -844,13 +844,22 @@ trace 7f3a
 **Diagram: agenci publikacji na prymitywach:**
 
 ```
-YouTube, Podcast, Artykuł, Newsletter ──► [Możliwości: wideo, audio, obraz, tekst, konta, analityka]
-Druk ──✗ (brak możliwości)                         │
-                                                   ▼
-                     produce → package → verify → distribute → release → learn
-                                    ▲                                     │
-                                    └── Playbook: strategia, preferencje, procedury ◄┘
-Człowiek ─ ─ przypadki brzegowe ─ ─►
+   YouTube   Podcast   Artykuł   Newsletter          Druk
+      └─────────┴─────┬───┴───────────┘                │
+                      ▼                                ✗ brak możliwości
+┌─ Agenci publikacji ───────────────────────────────────────────┐
+│ Możliwości: wideo · audio · obraz · tekst · konta · analityka │
+│                                                               │
+│ produce → package → verify → distribute → release → learn ──┐ │
+│    ●         ●        ●           ●          ●        ●     │ │
+│    └─────────┴────────┴─────┬─────┴──────────┴────────┘     │ │
+│                             ▲ steruje etapami   aktualizuje │ │
+│       Playbook: strategia · preferencje · procedury ◄───────┘ │
+└───────────────────────────────────────────────────────┬───────┘
+                                                        ┆ przypadki brzegowe
+                                                    Człowiek
+
+● – agent odpowiedzialny za etap
 ```
 
 **Porównanie klasycznej automatyzacji i agentów:**
