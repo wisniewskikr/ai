@@ -695,7 +695,9 @@ Design system ──► Szablony ──► Aplikacje ──► Pakiety ──►
 
 - **Input guardrail** – sprawdza wiadomość przed modelem (np. blokuje pełny numer karty płatniczej – modelowi nie są potrzebne takie dane).
 - **Output guardrail** – sprawdza odpowiedź przed użytkownikiem (np. zamienia prywatny e-mail pracownika na adres obsługi klienta).
+- **Mastra** – open-source'owy framework w TypeScript do budowania własnych agentów AI w kodzie aplikacji; dostarcza gotowe elementy, np. `Agent` (definicja agenta: model, instrukcje, narzędzia), workflows (deterministyczne procesy krok po kroku) i processory (kontrole przed modelem i po nim).
 - **Processor** – w Mastrze punkt podpięcia kontroli w wykonaniu agenta (przed uruchomieniem modelu, po odpowiedzi); podobny do hooków. Podpięty do definicji agenta staje się częścią jego domyślnego zachowania.
+- **Processor vs Hook** – hook i processor działają na tej samej zasadzie: framework w ustalonym momencie wywołuje nasz kod. Różnią się tym, na czym działają i kto je podpina. Hook reaguje na zdarzenie w harnessie. Processor przetwarza wiadomości, które wchodzą do modelu albo z niego wychodzą.
 - **Tripwire** – przerwanie przebiegu przez guardrail: aplikacja wysyła komunikat, a model w ogóle się nie uruchamia.
 - **Redakcja** – zamiana fragmentu treści zamiast blokowania całej odpowiedzi.
 - **Modele moderacji** – modele, które oceniają wejścia i wyjścia pod kątem łamania regulaminu (np. omni-moderation); decision models (np. Jev) wyłapują też różne rodzaje błędów agenta.
