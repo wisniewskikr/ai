@@ -932,12 +932,21 @@ trace 7f3a
 **Diagram: zależności kroków publikacji filmu:**
 
 ```
-Człowiek:                         akceptacja ──[blokada]─┐            komentarz ✗ (zablokowany kodem)
-                                      ▲                  │                ▲
-Agent:     montaż ──► napisy ──► tytuł┘                  ├──► [join] ──► publikacja
-           miniatury (Replicate) ────────────────────────┘                 │
-                ▲                                                          ▼
-Tło:            └──────────────────── poprawki ◄──────────────────── statystyki ─ ─ gdy trzeba ─ ─► Człowiek
+          produce         package               release             learn
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+Człowiek                    akceptacja ─┐               komentarz   powiadomienie
+                                ▲       │                                 ▲
+                                │   [blokada]                             ┆
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄│┄┄┄┄┄┄┄│┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄═══✗═══ kod ┄┄┄┄┄┆┄┄┄┄┄┄┄
+Agent     montaż ─► napisy ─► tytuł     │                   ▲             ┆
+                                        ▼                   │             ┆
+                                      [join] ─► publikacja ─┘             ┆
+                                        ▲           │                     ┆
+                          miniatury ────┘           │                     ┆
+                              ▲                     │                     ┆
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄│┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄│┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┆┄┄┄┄┄┄┄
+Tło                           │                     ▼                     ┆
+                              └─── poprawki ◄── statystyki ┄┄ gdy trzeba ┄┘
 ```
 
 > Proces to **rozkład jazdy**: DAG mówi, który pociąg czeka na który, blokada to czerwony semafor, a durability sprawia, że po awarii pociąg rusza ze stacji, na której stanął, a nie z początku trasy.
