@@ -38,19 +38,21 @@
 1. **Agent** – LLM z narzędziami w pętli; tu: wykonawca, który pisze kod i bierze tickety.
 2. **Output** – to, co wytworzono: linie kodu, zamknięte tickety, dodane funkcje – sekcja 4.
 3. **Outcome** – efekt dla użytkownika: czy może teraz zrobić to, czego potrzebuje – sekcja 4.
-4. **Ticket taker** – osoba (albo agent), która bierze ticket, implementuje go i przechodzi do następnego – sekcja 2.
-5. **Inżynier produktu** (product engineer, PE) – inżynier, który decyduje, co produkt musi robić, żeby rozwiązać problem użytkownika, i odpowiada za efekt – sekcja 2.
-6. **Product manager** (PM) – osoba, która decyduje, który problem rozwiązać i dlaczego – sekcja 2.
-7. **Uwaga** – ograniczony zasób użytkownika i inżyniera, którego nie da się wygenerować – sekcja 3.
-8. **Job to be done** – praca, do której użytkownik „zatrudnia” produkt albo funkcję – sekcja 4.
-9. **Prymityw** (agentic primitive) – ogólny klocek architektury, który jednym mechanizmem obsługuje całą klasę funkcji – sekcja 5.
-10. **Inwariant** – zasada, która zawsze musi być prawdziwa w codebase (np. „brak logiki specyficznej dla dostawcy”) – sekcja 6.
-11. **ADR** (Architectural Decision Record) – krótki zapis decyzji architektonicznej z uzasadnieniem, trzymany w repozytorium – sekcja 6.
-12. **Ownership** – odpowiedzialność za to, co trafia na produkcję, także za kod napisany przez agentów – sekcja 7.
-13. **Unknown unknowns** – niewiadome, o których nie wiemy, że ich nie znamy – sekcja 9.
-14. **One-way door / two-way door** – decyzja, z której trudno się wycofać / którą łatwo odwrócić – sekcja 11.
-15. **Feature flag** – przełącznik, który włącza lub wyłącza funkcję bez nowego wdrożenia; używany przy ownership (sekcja 7), w Review and Recommend (sekcja 11) i w fazie contain (sekcja 15).
-16. **Blast radius** – zasięg szkód, które wyrządzi błąd, gdy trafi na produkcję – sekcja 15.
+4. **Velocity** – tempo ewolucji produktu: ile razy pętla produktu przejdzie od sygnału do wdrożenia i nauki; nie liczba linii kodu ani story pointów – sekcja 1.
+5. **Adaptability** – zdolność produktu do zmiany kierunku (dodania, wycięcia albo połączenia funkcji), gdy przychodzą nowe sygnały; zależy głównie od architektury (prymitywy, sekcja 5) – sekcja 1.
+6. **Ticket taker** – osoba (albo agent), która bierze ticket, implementuje go i przechodzi do następnego – sekcja 2.
+7. **Inżynier produktu** (product engineer, PE) – inżynier, który decyduje, co produkt musi robić, żeby rozwiązać problem użytkownika, i odpowiada za efekt – sekcja 2.
+8. **Product manager** (PM) – osoba, która decyduje, który problem rozwiązać i dlaczego – sekcja 2.
+9. **Uwaga** – ograniczony zasób użytkownika i inżyniera, którego nie da się wygenerować – sekcja 3.
+10. **Job to be done** – praca, do której użytkownik „zatrudnia” produkt albo funkcję – sekcja 4.
+11. **Prymityw** (agentic primitive) – ogólny klocek architektury, który jednym mechanizmem obsługuje całą klasę funkcji – sekcja 5.
+12. **Inwariant** – zasada, która zawsze musi być prawdziwa w codebase (np. „brak logiki specyficznej dla dostawcy”) – sekcja 6.
+13. **ADR** (Architectural Decision Record) – krótki zapis decyzji architektonicznej z uzasadnieniem, trzymany w repozytorium – sekcja 6.
+14. **Ownership** – odpowiedzialność za to, co trafia na produkcję, także za kod napisany przez agentów – sekcja 7.
+15. **Unknown unknowns** – niewiadome, o których nie wiemy, że ich nie znamy – sekcja 9.
+16. **One-way door / two-way door** – decyzja, z której trudno się wycofać / którą łatwo odwrócić – sekcja 11.
+17. **Feature flag** – przełącznik, który włącza lub wyłącza funkcję bez nowego wdrożenia; używany przy ownership (sekcja 7), w Review and Recommend (sekcja 11) i w fazie contain (sekcja 15).
+18. **Blast radius** – zasięg szkód, które wyrządzi błąd, gdy trafi na produkcję – sekcja 15.
 
 ---
 
@@ -73,7 +75,7 @@
 | **Użytkownicy i klienci** | Nawet jeśli ktoś zbuduje tę samą funkcję w dzień, nie dostanie tego dnia naszych klientów |
 | **Reputacja** | Buduje się latami (np. 3 lata i ocena 4,8) |
 
-**Pętla produktu i to, co z niej kopiuje klon** (przykład: aplikacja do notatek ze spotkań):
+**Pętla produktu: konkurent kopiuje gotową funkcję, ale nie pętlę, która ją wytworzyła** (przykład: aplikacja do notatek ze spotkań):
 
 ```
 Sygnał ──► Decyzja ──► Poprzeczka jakości ──► Budowa z agentami ──► Wdrożenie i nauka
