@@ -117,7 +117,7 @@ Sygnał ──► Decyzja ──► Poprzeczka jakości ──► Budowa z agent
 
 ### Inżynieria produktu a ticket taker
 
-**Inżynieria produktu a ticket taker to różnica między pracą od efektu dla użytkownika a pracą od ticketu – pracę ticket takera coraz lepiej wykonuje agent.**
+**Inżynieria produktu a ticket taker to dwa sposoby pracy: ticket taker zaczyna od ticketu i kończy, gdy go zamknie, a inżynier produktu zaczyna od problemu użytkownika i kończy, gdy użytkownik może wykonać swoją pracę – pracę ticket takera coraz lepiej wykonuje agent.**
 
 **Ticket taker a inżynier produktu:**
 
@@ -133,6 +133,9 @@ Sygnał ──► Decyzja ──► Poprzeczka jakości ──► Budowa z agent
 
 **Inżynieria produktu a product manager to podział decyzji: PM decyduje, który problem rozwiązać i dlaczego, a inżynier produktu – co produkt musi zrobić, żeby go rozwiązać.**
 
+- Obie role zostają – zmienia się zakres wspólnych decyzji, więc współpraca jest ściślejsza niż dawniej.
+- PM z AI może sam zbudować funkcję, ale to nie on ma dyżur, gdy funkcja padnie na produkcji – za konsekwencje techniczne odpowiada inżynier produktu (sekcja 7).
+
 **Kto za co odpowiada** (poziomy przykładowe):
 
 | Obszar | Product manager | Inżynier produktu |
@@ -146,6 +149,8 @@ Sygnał ──► Decyzja ──► Poprzeczka jakości ──► Budowa z agent
 | Co produkt musi robić | Nisko | Wysoko |
 | Edge case'y, architektura, zależności | Nisko | Wysoko |
 | Wpływ operacyjny | Nisko | Wysoko |
+
+> PM jest bliżej **problemu** (dlaczego), inżynier produktu bliżej **rozwiązania** (co produkt musi robić), a pośrodku leży **wspólny obszar decyzji**.
 
 ### Decyzje inżynierii produktu
 
@@ -216,7 +221,7 @@ Sygnał ──► Decyzja ──► Poprzeczka jakości ──► Budowa z agent
 | Pytanie | Czy ticket jest zamknięty? | Czy użytkownik może teraz zrobić to, czego potrzebuje? |
 | Kto to dziś robi | Agent | Inżynier produktu |
 
-> „Budowanie rzeczy dobrze, co inżynierowie lubią najbardziej, jest **downstream od budowania właściwej rzeczy**”. Zespoły, które nie budują właściwej rzeczy, odchodzą pierwsze przy zwolnieniach – przed AI i tym bardziej po nim.
+> „Budowanie rzeczy dobrze, co inżynierowie lubią najbardziej, **zależy od tego, czy budujemy właściwą rzecz**”. Zespoły, które nie budują właściwej rzeczy, odchodzą pierwsze przy zwolnieniach – przed AI i tym bardziej po nim.
 
 > Praca na outcome jest jak **auto z self-driving**: zamiast wydawać polecenia na każdym skręcie, mówisz „Lotnisko, proszę” i ufasz systemowi, który na to zaufanie zapracował (sekcja 15). Im mniej przejmujesz kierownicę, tym więcej uwagi zostaje na cel.
 
@@ -317,7 +322,7 @@ Konsekwencja: nowy dostawca to konfiguracja, a nie nowy moduł.
 
 - Agent podpięty do PagerDuty zacznie badać incydent, zanim się obudzisz – ale **odpowiedzialność zostaje u Ciebie**.
 - „Nie piszę żadnego kodu, który wdrażam, ale czuję za niego ownership. Jeśli padnie – to moja wina.”
-- Product manager z AI czuje się jak superbohater, ale **to nie on trzyma pager** – kto commituje na produkcję, ten odpowiada za kod.
+- Product manager z AI może sam zbudować funkcję, ale **to nie on ma dyżur**, gdy funkcja padnie na produkcji – kto commituje na produkcję, ten odpowiada za kod.
 - Ownership, accountability i odpowiedzialność to to, co **człowiek wnosi** w świecie agentów – bez nich inżynier nie różni się od agenta biorącego tickety.
 
 **Obszary ownership:**
@@ -430,12 +435,12 @@ Tryb offline
 
 ## 11. Osąd - Review and Recommend
 
-**Review and Recommend to skill, w którym agent zbiera kontekst, wypisuje ponumerowane opcje z wysiłkiem i typem drzwi, poleca jedną i mówi, jaka byłaby właściwa poprawka – a ostateczną decyzję zostawia człowiekowi.**
+**Review and Recommend to skill, w którym agent zbiera kontekst, wypisuje ponumerowane opcje z wysiłkiem i typem drzwi, poleca jedną i mówi, jaka byłaby idealna poprawka – a ostateczną decyzję zostawia człowiekowi.**
 
 - **One-way door** – decyzja trudna do odwrócenia (np. zmiana modelu danych, z której wszyscy już korzystają – trzeba migrować).
 - **Two-way door** – decyzja łatwa do cofnięcia (np. zmiana tekstu instrukcji na stronie głównej).
 - **Rekomendacja** – opcja, którą agent poleca przy obecnym stanie świata.
-- **Właściwa poprawka** (right fix) – opcja, którą agent wybrałby, gdyby wszystko inne było równe.
+- **Idealna poprawka** (right fix) – opcja docelowo najlepsza, gdyby nie liczyć ryzyka, wysiłku i trudności z wycofaniem się.
 
 **Kroki skilla Review and Recommend:**
 
@@ -444,8 +449,8 @@ Tryb offline
 3. Przy każdej podaje wysiłek: łatwy, średni, trudny (nie „3 tygodnie” – agenci źle szacują czas).
 4. Przy każdej podaje typ: one-way door czy two-way door.
 5. Poleca jedną opcję.
-6. Mówi, jaka byłaby właściwa poprawka.
-7. Gdy rekomendacja różni się od właściwej poprawki – wyjaśnia dlaczego (np. „to właściwa poprawka, ale one-way door – to Twoja decyzja”).
+6. Mówi, jaka byłaby idealna poprawka.
+7. Gdy rekomendacja różni się od idealnej poprawki – wyjaśnia dlaczego (np. „to idealna poprawka, ale one-way door – to Twoja decyzja”).
 8. Czeka na decyzję człowieka – a człowiek czasem dostrzega opcję, której agent nie podał.
 9. Po „Go” agent buduje.
 
@@ -464,7 +469,7 @@ Agent:
 4. Pełna lokalna kopia platformy – nie rób tego: druga kopia platformy do synchronizacji.
 5. Opcja 3 za bramką – agenci jej używają dopiero po teście parity.
 
-Rekomendacja: 5. Właściwa poprawka: 3.
+Rekomendacja: 5. Idealna poprawka: 3.
 ```
 
 - Decyzja człowieka: **opcja 3 bez bramki, ale za feature flagą** – dziś to główny sposób korzystania z produktu.
@@ -605,14 +610,14 @@ Agent ──kod──► Quality in ──► Catch ──► Produkcja ──�
 | 1. Zmiana roli | Gdy kod jest tani, przewagę dają **decyzje, jakość, tempo ewolucji, dane, użytkownicy i reputacja** – tego klon nie skopiuje. |
 | 2. Inżynieria produktu | **Agenci biorą tickety**, a inżynier produktu decyduje, **co produkt musi robić**, żeby rozwiązać problem użytkownika. |
 | 3. Uwaga | **Output jest prawie darmowy, uwaga nie** – wydajemy ją tylko na to, co warte uwagi. |
-| 4. Output i outcome | Mierzymy **outcome**, nie output – budowanie rzeczy dobrze jest **downstream od budowania właściwej rzeczy**. |
+| 4. Output i outcome | Mierzymy **outcome**, nie output – budowanie rzeczy dobrze **zależy od tego, czy budujemy właściwą rzecz**. |
 | 5. Prymitywy | **Prymityw** rozszerza możliwości produktu jednym mechanizmem, a **gateway z adapterami** tylko dociąża architekturę. |
 | 6. Inwarianty | **Inwariant w ADR i w kodzie** sprawia, że kolejny agent sam trafi na decyzję i jej nie złamie. |
 | 7. Ownership | **Agent może się obudzić o 2:00, ale nie jest właścicielem** – odpowiedzialność za produkcję zostaje u człowieka. |
 | 8. Osąd | Dobry osąd to **wybór następnego kroku**, który odkrywa najwięcej niewiadomych, a nie trafienie za pierwszym razem. |
 | 9. Osąd - Eksploracja | LLM podsuwa **pytania, których nie umielibyśmy zadać** – tak odkrywamy unknown unknowns. |
 | 10. Osąd - Narzędzia decyzyjne | **Feasibility matrix** i inne narzędzia porównują opcje według **wartości, złożoności i ryzyka**. |
-| 11. Osąd - Review and Recommend | Agent podaje **opcje, wysiłek, typ drzwi, rekomendację i właściwą poprawkę**, a **decyzję zostawia człowiekowi**. |
+| 11. Osąd - Review and Recommend | Agent podaje **opcje, wysiłek, typ drzwi, rekomendację i idealną poprawkę**, a **decyzję zostawia człowiekowi**. |
 | 12. Osąd - Delegowanie decyzji | Delegujemy **decyzje implementacyjne**, a zostawiamy sobie **produktowe i wizję architektury**. |
 | 13. Dźwignia | **Dźwignia** to przesuwanie dzisiejszej pracy na agentów – ale **tempo w złym kierunku** nic nie daje. |
 | 14. Dźwignia - Fundamenty | **Telemetria, feedback, kontekst biznesowy i środowisko agenta** pozwalają agentom budować **właściwą rzecz**. |
@@ -632,6 +637,7 @@ Agent ──kod──► Quality in ──► Catch ──► Produkcja ──�
 | 2. Inżynieria produktu | Czym jest inżynieria produktu? | Decydowaniem, co produkt musi robić, żeby rozwiązać problem użytkownika, i zrobieniem tego dobrze, we właściwym momencie |
 | 2. Inżynieria produktu | Czym różni się inżynier produktu od ticket takera? | Zaczyna od outcome, a nie od ticketu, i kończy, gdy praca użytkownika jest wykonana, a nie gdy ticket jest zamknięty |
 | 2. Inżynieria produktu | Czym różni się PE od PM? | PM decyduje, który problem rozwiązać i dlaczego; PE – co produkt musi zrobić, żeby go rozwiązać |
+| 2. Inżynieria produktu | Czy inżynier produktu zastąpi PM? | Nie – PM decyduje, który problem rozwiązać, a PE, jak produkt ma go rozwiązać; role współpracują ściślej niż dawniej |
 | 2. Inżynieria produktu | Podaj przykład decyzji produktowej z konsekwencjami technicznymi | Instagram wyciął wszystko poza dzieleniem się zdjęciami; Gmail dał tyle miejsca, że nie trzeba usuwać maili |
 | 3. Uwaga | Dlaczego nie budować każdego pomysłu, skoro agenci to umożliwiają? | Uwaga użytkownika jest ograniczona – output jest prawie darmowy, uwaga nie |
 | 3. Uwaga | Co znaczy „wymieniać compute na uwagę”? | Oddać agentom zadania, które zjadają naszą uwagę, żeby skupić ją na ważnych decyzjach |
@@ -651,9 +657,9 @@ Agent ──kod──► Quality in ──► Catch ──► Produkcja ──�
 | 9. Osąd - Eksploracja | Jak agent pomaga eksplorować nowy temat? | Podsuwa pytania, prowadzi krótkimi wiadomościami, tworzy mapy myśli, wireframe'y i PoC |
 | 10. Osąd - Narzędzia decyzyjne | Co pokazuje feasibility matrix? | Opcje według wartości, złożoności i ryzyka |
 | 10. Osąd - Narzędzia decyzyjne | Czym jest pre-mortem? | Założeniem, że projekt upadł, i szukaniem przyczyn, zanim zaczniemy |
-| 11. Osąd - Review and Recommend | Co robi skill Review and Recommend? | Zbiera kontekst, wypisuje opcje z wysiłkiem i typem drzwi, poleca jedną i podaje właściwą poprawkę |
+| 11. Osąd - Review and Recommend | Co robi skill Review and Recommend? | Zbiera kontekst, wypisuje opcje z wysiłkiem i typem drzwi, poleca jedną i podaje idealną poprawkę |
 | 11. Osąd - Review and Recommend | Czym różni się one-way door od two-way door? | Z one-way door trudno się wycofać (np. zmiana modelu danych), two-way door łatwo cofnąć (np. zmiana tekstu) |
-| 11. Osąd - Review and Recommend | Po co agentowi pytanie o „właściwą poprawkę”? | Pokazuje różnicę między tym, co bezpieczne teraz, a tym, co właściwe – i dlaczego się różnią |
+| 11. Osąd - Review and Recommend | Po co agentowi pytanie o „idealną poprawkę”? | Pokazuje różnicę między tym, co bezpieczne teraz, a tym, co idealne – i dlaczego się różnią |
 | 12. Osąd - Delegowanie decyzji | Jakie decyzje oddajemy agentom? | Implementacyjne; produktowe i wizję architektury zostawiamy sobie |
 | 12. Osąd - Delegowanie decyzji | Czy to, że nie rozumiemy całego kodu, to problem? | Nie – branża zawsze delegowała szczegóły; ważne, żeby nie oddawać najważniejszych decyzji |
 | 13. Dźwignia | Czym jest dźwignia w pracy z agentami? | Przesuwaniem dzisiejszej pracy na agentów, żeby wejść piętro wyżej po drabinie abstrakcji |
