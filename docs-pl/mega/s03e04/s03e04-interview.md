@@ -150,16 +150,30 @@ Akceptacja · nowe menu mobilne
 **Przepływ: agent, lab i aplikacja:**
 
 ```
-                     ┌─ Lab (tylko dla agentów) ─────┐       ┌─ Aplikacja użytkowników ───┐
-Agent ──zadanie──────┼──► Narzędzia labu ────────────┼──używa jak użytkownik──► Interfejs  │
-  ▲                  │    (start, sterowanie, ocena) │       │                  (desktop,  │
-  │                  │         │ zapisuje            │       │                   web)      │
-  │                  │         ▼                     │       │                    │        │
-  └──dowody──────────┼─── Zapisy przebiegów          │       │                    ▼        │
-                     │    (zrzuty, logi, wyniki)     │       │                  Runtime    │
-                     └───────────────────────────────┘       │   (urządzenie lub chmura)   │
-                                                             └─────────────────────────────┘
+                     ┌─ Lab (tylko dla agentów) ─────┐       ┌─ Testowana aplikacja (produkt) ──┐
+Agent ──zadanie──────┼──► Narzędzia labu ────────────┼──używa jak użytkownik──► Interfejs       │
+  ▲                  │    (start, sterowanie, ocena) │       │                  (desktop,       │
+  │                  │         │ zapisuje            │       │                   web)           │
+  │                  │         ▼                     │       │                    │             │
+  └──dowody──────────┼─── Zapisy przebiegów          │       │                    ▼             │
+                     │    (zrzuty, logi, wyniki)     │       │                  Runtime         │
+                     └───────────────────────────────┘       │   (urządzenie lub chmura)        │
+                                                             └──────────────────────────────────┘
 ```
+
+**Lab a testowana aplikacja:**
+
+| | Lab | Testowana aplikacja |
+|---|---|---|
+| Co to jest | Skrypty CLI tylko dla agentów | Budowany produkt (interfejs desktop/web i runtime) |
+| Co robi | Uruchamia aplikację, klika, pisze, robi zrzuty, nagrania i logi | Działa tak jak u użytkownika |
+| Trafia do użytkowników | Nie | Tak – ten sam kod |
+| Agent w zadaniu | Tylko z niego korzysta | Zmienia jej kod |
+| Po co | Żeby agent zobaczył i udowodnił, że zmiana działa | Żeby służyć użytkownikom |
+
+- **Przykład:** agent zmienia kod menu mobilnego (aplikacja), a potem skrypt labu uruchamia aplikację w przeglądarce, otwiera menu i nagrywa film, który jest dowodem.
+- Bez labu agent widzi tylko kod, a bez aplikacji lab nie ma czego testować.
+- **Analogia:** lab to tor testowy (trasa, bramki pomiarowe, kamery), a aplikacja to samochód – jeździ tak samo jak na zwykłej drodze.
 
 **Zasady agentic labu:**
 
