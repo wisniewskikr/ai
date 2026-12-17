@@ -48,6 +48,7 @@
 14. **Decision record** – zapis decyzji z datą i uzasadnieniem, który czyta kolejny agent (S03E02) – sekcje 10 i 11.
 15. **Mapa funkcji** (feature map) – krótkie dokumenty o funkcjach produktu (S03E03) – sekcja 11.
 16. **Eval** – przypadek testowy, którym sprawdzamy zachowanie agenta albo systemu (S02E05) – sekcja 11.
+17. **Legacy reaper** – cotygodniowy agent sprzątania, który szuka przestarzałego kodu i danych (ang. *legacy*) do usunięcia; nazwa od ang. *reaper* – żniwiarz, „kostucha” (Grim Reaper), która zbiera to, co już martwe – sekcja 12.
 
 ---
 
