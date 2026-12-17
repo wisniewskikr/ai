@@ -41,12 +41,13 @@
 7. **Porozumienie** (agreement) – uzgodnienie z agentem przed pracą: zakres, outcome, granice i dowód (S03E02) – sekcje 6, 8 i 10.
 8. **Dowód** (evidence) – materiał, którym agent pokazuje, że praca jest zrobiona albo że problem istnieje (S03E04) – sekcje 6 i 8.
 9. **Quality gate** – twarda reguła, która blokuje zmianę, dopóki nie jest spełniona (S03E04) – sekcje 6 i 10.
-10. **Prymityw** – ogólny klocek systemu, z którego agent składa rozwiązania (S03E02); w obserwacji także klocek infrastruktury agenta – sekcje 8 i 10.
-11. **Root cause** – przyczyna źródłowa, która stoi za kilkoma objawami naraz – sekcja 9.
-12. **Feature flaga** – przełącznik, który włącza zmianę tylko wybranym użytkownikom i wyłącza ją bez redeployu (S03E04) – sekcje 9 i 11.
-13. **Decision record** – zapis decyzji z datą i uzasadnieniem, który czyta kolejny agent (S03E02) – sekcje 10 i 11.
-14. **Mapa funkcji** (feature map) – krótkie dokumenty o funkcjach produktu (S03E03) – sekcja 11.
-15. **Eval** – przypadek testowy, którym sprawdzamy zachowanie agenta albo systemu (S02E05) – sekcja 11.
+10. **Onboarding użytkownika** (user onboarding) – wprowadzenie użytkownika do produktu: jak zacząć i z jakich funkcji korzystać (to coś innego niż onboarding pracownika, czyli wprowadzenie nowego pracownika do firmy); lifetime onboarding użytkownika trwa przez cały czas używania produktu – sekcja 7.
+11. **Prymityw** – ogólny klocek systemu, z którego agent składa rozwiązania (S03E02); w obserwacji także klocek infrastruktury agenta – sekcje 8 i 10.
+12. **Root cause** – przyczyna źródłowa, która stoi za kilkoma objawami naraz – sekcja 9.
+13. **Feature flaga** – przełącznik, który włącza zmianę tylko wybranym użytkownikom i wyłącza ją bez redeployu (S03E04) – sekcje 9 i 11.
+14. **Decision record** – zapis decyzji z datą i uzasadnieniem, który czyta kolejny agent (S03E02) – sekcje 10 i 11.
+15. **Mapa funkcji** (feature map) – krótkie dokumenty o funkcjach produktu (S03E03) – sekcja 11.
+16. **Eval** – przypadek testowy, którym sprawdzamy zachowanie agenta albo systemu (S02E05) – sekcja 11.
 
 ---
 
@@ -284,15 +285,15 @@ Uruchamia  Skrypt          Workflow        Workflow        Cloud agent     Cloud
 - **Informacja jednego zespołu pomaga innemu** – i pokazuje inżynierom, co zbudować: **ulepszenia produktu** (dla klientów) albo **narzędzia wewnętrzne** (dla zespołów).
 - Wynik pracy z zespołami: **potrzeby biznesowe**, sposób ich obsługi od strony **technicznej** i to, **jak ta wiedza pomoże agentom**.
 
-### Lifetime onboarding w zespołach
+### Lifetime onboarding użytkownika w zespołach
 
-**Lifetime onboarding w zespołach to przykład użycia kontekstu zespołów w samym produkcie – agenci uczą użytkownika produktu przez cały czas, a nie tylko na starcie.**
+**Lifetime onboarding użytkownika w zespołach to przykład użycia kontekstu zespołów w samym produkcie – agenci uczą użytkownika produktu przez cały czas, a nie tylko na starcie.**
 
 - Agent przetwarza **strumień zdarzeń** z akcjami użytkownika i ich kontekstem i dobiera reakcję spośród akcji dostępnych w produkcie.
 - Agent **nie działa w imieniu użytkownika** – tylko podpowiada funkcje i optymalizacje, o których użytkownik może nie wiedzieć.
 - Kontekst od zespołów: kierunek produktu, funkcje do pokazania, powody, dla których ludzie nie kupują.
 
-**Przykład: zdarzenia użytkowników i reakcje agenta** (dashboard lifetime onboardingu):
+**Przykład: zdarzenia użytkowników i reakcje agenta** (dashboard lifetime onboardingu użytkownika):
 
 | Zdarzenie | Reakcja agenta | Gdzie |
 |---|---|---|
@@ -301,7 +302,7 @@ Uruchamia  Skrypt          Workflow        Workflow        Cloud agent     Cloud
 | Utknięcie na eksporcie | Alert: support się odzywa | Zespół |
 | Dwie wizyty na stronie cennika | Alert: sprzedaż kontaktuje się | Zespół |
 
-> Onboarding **nigdy się nie kończy** – od rejestracji przez pierwszy tydzień po lata używania.
+> Onboarding użytkownika **nigdy się nie kończy** – od rejestracji przez pierwszy tydzień po lata używania.
 
 | Ograniczenie | Rozwiązanie |
 |---|---|
@@ -608,7 +609,7 @@ Jak sprawdzić: zapytanie o liczbę zaplanowanych zadań ad hoc zwraca 0
 | 6. Sygnały (Ludzie) - Feedback użytkowników | Jakie są kroki obsługi zgłoszenia błędu? | Sygnał, triage, porozumienie, cloud agent, dowód, merge, odpowiedź |
 | 6. Sygnały (Ludzie) - Feedback użytkowników | Czym jest product prompt injection? | Ryzyko wdrożenia każdego życzenia użytkownika bez decyzji produktowej |
 | 7. Sygnały (Ludzie) - Zespoły | Co inne zespoły mogą dać agentom? | Wizję, kierunek produktu, prośby klientów i powody, dla których nie kupują |
-| 7. Sygnały (Ludzie) - Zespoły | Czym jest lifetime onboarding? | Agenci na podstawie strumienia zdarzeń podpowiadają użytkownikowi funkcje przez cały czas używania produktu |
+| 7. Sygnały (Ludzie) - Zespoły | Czym jest lifetime onboarding użytkownika? | Agenci na podstawie strumienia zdarzeń podpowiadają użytkownikowi funkcje przez cały czas używania produktu |
 | 8. Obserwacja | Czego agent potrzebuje do obserwacji wydanej funkcji? | Porozumienia i dowodu z wydania, instrukcji, skilli, wyzwalacza i notatek z wcześniejszych przebiegów |
 | 8. Obserwacja | Jakie prymitywy pozwalają agentowi samemu zarządzać obserwacją? | Subskrypcja, integracja, skill, dokument, dziennik, kanał |
 | 8. Obserwacja | Czy spełnienie porozumienia wystarczy? | Nie – funkcja może spełniać porozumienie, a nie pasować do reszty produktu |
