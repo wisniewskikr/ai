@@ -34,18 +34,19 @@
 2. **Autonomia ograniczona** (bounded independence) – stan, w którym agent pracuje sam w granicach, które ustawiliśmy, przy jak najmniejszej utracie elastyczności – sekcja 1.
 3. **Agent w tle** (background agent) – agent, który domyślnie pracuje bez człowieka i budzi się na zdarzenie albo alarm, ale ma kanał kontaktu z nami w obie strony – sekcje 1–2.
 4. **Decision model** – mały, tani model, który zamiast tekstu zwraca krótką, typowaną decyzję (np. „czy to zdarzenie jest ważne?”, „czy ta akcja jest bezpieczna?”) – używany do budzenia agenta (sekcja 2) i do zatwierdzania akcji (sekcja 5).
-5. **Run** – jeden przebieg agenta od przebudzenia do ponownego uśpienia, czyli jedna rozmowa z modelem – sekcje 3–4.
-6. **Trwałość** (durability) – zapis każdego kroku runu, dzięki któremu po awarii agent wznawia pracę od ostatniego kroku i nie powtarza skutków – sekcje 3–4.
-7. **Prymityw** – ogólny klocek, przez który agent działa (pliki, wartości, sekrety, integracje, kod, runy, zdarzenia, granty) (S02) – sekcje 3 i 5.
-8. **Grant** – reguła uprawnień, przez którą przechodzi każda akcja agenta: pozwala, blokuje albo pyta użytkownika – sekcja 5.
-9. **Prompt injection** – polecenie ukryte w danych (np. w zapisanym linku albo w e-mailu), które agent może wykonać, bo instrukcja i dane to dla modelu ten sam tekst.
-10. **Eval** – spisany test, który uruchamiamy wielokrotnie, żeby sprawdzić zachowanie agenta (S02E05) – sekcje 6 i 10.
-11. **Main** – główna rozmowa z jednym zadaniem, wokół której budujemy fabrykę oprogramowania – sekcja 7.
-12. **Agent wspierający** (supporting agent) – agent na małym, szybkim modelu, który czyta kontekst Main i pomaga obok niego, ale sam nic do Main nie wysyła – sekcje 7 i 11.
-13. **Workspace** – aplikacja, która trzyma pane'y i procesy (np. Herdr, tmux, Zellij); w każdym pane działa harness – sekcja 8.
-14. **Hook** – skrypt, który harness uruchamia w ustalonym momencie, np. po wysłaniu promptu albo na końcu odpowiedzi – sekcje 8 i 11.
-15. **Black-box testing** – testowanie z zewnątrz: tester widzi tylko to, jak agent reaguje, a nie to, jak go zbudowano – sekcja 10.
-16. **Blast radius** – zasięg skutków zmiany: wszystko, czego zmiana dotknie poza miejscem, które zmieniamy – sekcja 11.
+5. **Specter** – przykładowy agent w tle z lekcji (kod w repozytorium MEGA examples): robi research i prowadzi bazę wiedzy dla jednej osoby; śpi, dopóki nie obudzi go akcja użytkownika albo alarm – sekcje 2–4.
+6. **Run** – jeden przebieg agenta od przebudzenia do ponownego uśpienia, czyli jedna rozmowa z modelem – sekcje 3–4.
+7. **Trwałość** (durability) – zapis każdego kroku runu, dzięki któremu po awarii agent wznawia pracę od ostatniego kroku i nie powtarza skutków – sekcje 3–4.
+8. **Prymityw** – ogólny klocek, przez który agent działa (pliki, wartości, sekrety, integracje, kod, runy, zdarzenia, granty) (S02) – sekcje 3 i 5.
+9. **Grant** – reguła uprawnień, przez którą przechodzi każda akcja agenta: pozwala, blokuje albo pyta użytkownika – sekcja 5.
+10. **Prompt injection** – polecenie ukryte w danych (np. w zapisanym linku albo w e-mailu), które agent może wykonać, bo instrukcja i dane to dla modelu ten sam tekst.
+11. **Eval** – spisany test, który uruchamiamy wielokrotnie, żeby sprawdzić zachowanie agenta (S02E05) – sekcje 6 i 10.
+12. **Main** – główna rozmowa z jednym zadaniem, wokół której budujemy fabrykę oprogramowania – sekcja 7.
+13. **Agent wspierający** (supporting agent) – agent na małym, szybkim modelu, który czyta kontekst Main i pomaga obok niego, ale sam nic do Main nie wysyła – sekcje 7 i 11.
+14. **Workspace** – aplikacja, która trzyma pane'y i procesy (np. Herdr, tmux, Zellij); w każdym pane działa harness – sekcja 8.
+15. **Hook** – skrypt, który harness uruchamia w ustalonym momencie, np. po wysłaniu promptu albo na końcu odpowiedzi – sekcje 8 i 11.
+16. **Black-box testing** – testowanie z zewnątrz: tester widzi tylko to, jak agent reaguje, a nie to, jak go zbudowano – sekcja 10.
+17. **Blast radius** – zasięg skutków zmiany: wszystko, czego zmiana dotknie poza miejscem, które zmieniamy – sekcja 11.
 
 ---
 
