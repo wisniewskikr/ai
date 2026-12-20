@@ -1,4 +1,4 @@
-# Szablon promptu: interview summary
+# Szablon promptu: agents factory
 
 Prompt łączy dwa pliki interview w jeden dokument `agents-factory.md`, który opisuje, jak zbudować własną fabrykę agentów AI i jak w niej pracować. Bazuje na [interview-prompt.md](./interview-prompt.md): format, styl i zasady logiki są te same, zmienia się wejście, wyjście i cel.
 
