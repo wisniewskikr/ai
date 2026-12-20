@@ -1,12 +1,12 @@
 # Szablon promptu: interview summary
 
-Prompt łączy dwa pliki interview w jeden dokument `interview-summary.md`, który opisuje, jak zbudować własną fabrykę agentów AI i jak w niej pracować. Bazuje na [interview-prompt.md](./interview-prompt.md): format, styl i zasady logiki są te same, zmienia się wejście, wyjście i cel.
+Prompt łączy dwa pliki interview w jeden dokument `agents-factory.md`, który opisuje, jak zbudować własną fabrykę agentów AI i jak w niej pracować. Bazuje na [interview-prompt.md](./interview-prompt.md): format, styl i zasady logiki są te same, zmienia się wejście, wyjście i cel.
 
 Razem z promptem podajemy dwie informacje:
 
 | Parametr | Znaczenie | Przykład |
 |---|---|---|
-| `<PLIK_A>` | pierwszy plik wejściowy | `s01/s01-interview.md` albo `interview-summary.md` |
+| `<PLIK_A>` | pierwszy plik wejściowy | `s01/s01-interview.md` albo `agents-factory.md` |
 | `<PLIK_B>` | drugi plik wejściowy | `s02/s02-interview.md` |
 
 | Krok | Co zrobić |
@@ -19,9 +19,9 @@ Kolejność łączenia:
 
 | Krok | `<PLIK_A>` | `<PLIK_B>` | Wynik |
 |---|---|---|---|
-| 1 | `s01/s01-interview.md` | `s02/s02-interview.md` | nowy `interview-summary.md` |
-| 2 | `interview-summary.md` | `s03/s03-interview.md` | zaktualizowany `interview-summary.md` |
-| 3 | `interview-summary.md` | `s04/s04-interview.md` | zaktualizowany `interview-summary.md` |
+| 1 | `s01/s01-interview.md` | `s02/s02-interview.md` | nowy `agents-factory.md` |
+| 2 | `agents-factory.md` | `s03/s03-interview.md` | zaktualizowany `agents-factory.md` |
+| 3 | `agents-factory.md` | `s04/s04-interview.md` | zaktualizowany `agents-factory.md` |
 
 ---
 
@@ -30,7 +30,7 @@ Kolejność łączenia:
 ```
 Plik A: <PLIK_A>
 Plik B: <PLIK_B>
-Plik docelowy: docs-pl/mega/interview-summary.md
+Plik docelowy: docs-pl/mega/mega/agents-factory.md
 
 Połączmy oba pliki wejściowe w jeden plik docelowy w języku polskim. Gdy jednym z plików wejściowych jest już plik docelowy, aktualizujemy go: wplatamy w niego treść drugiego pliku.
 
