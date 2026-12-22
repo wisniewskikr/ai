@@ -133,6 +133,20 @@ Konfiguracja: `~/.pi/agent/` (globalna) i `.pi/` (projektowa).
 - Zaufanie do projektu (project trust) decyduje tylko o ładowaniu zasobów z `.pi/`; nie ogranicza narzędzi
 - Do niezaufanego kodu i pracy bez nadzoru użyj kontenera, VM lub sandboxa
 
+## Todo
+
+Projekty edukacyjne, od najłatwiejszego:
+
+| ID | Projekt | Wyjaśnienie |
+|---|---|---|
+| 1 | `pi-loop-viewer` | Skrypt Node.js, który czyta strumień z `pi --mode json` i pokazuje kolejne kroki pętli agenta. |
+| 2 | `pi-project-assistant` | Plik `AGENTS.md` i szablon `/review`, które pokazują, jak Pi składa kontekst. |
+| 3 | `pi-commit-skill` | Skill z zasadami pisania commitów, ładowany tylko na żądanie. |
+| 4 | `pi-custom-tool` | Rozszerzenie z własnym narzędziem, np. `add_note`, które model sam wywołuje. |
+| 5 | `pi-command-guard` | Rozszerzenie, które pyta o zgodę przed niebezpieczną komendą, np. `rm -rf`. |
+| 6 | `pi-plan-mode` | Komenda `/plan`, która blokuje `edit`, `write` i `bash`, by agent tylko planował. |
+| 7 | `pi-repo-agent` | Aplikacja CLI na SDK Pi, która odpowiada na pytania o repozytorium, używając tylko narzędzi do odczytu. |
+
 ## Linki
 
 - [Strona projektu](https://pi.dev)
