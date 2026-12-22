@@ -35,6 +35,31 @@ Domyślnie włączone narzędzia:
 | `edit` | Zmienia fragmenty plików |
 | `write` | Zapisuje pliki |
 
+## Pi a model
+
+Pi **nie ma własnego modelu** – najpierw podłączasz dostawcę.
+
+| Warstwa | Przykłady |
+|---|---|
+| **Harness** | Pi, Claude Code |
+| **Dostawca** | Anthropic, OpenAI, OpenRouter |
+| **Model** | Claude Opus, GPT |
+
+Sposoby podłączenia:
+
+| Sposób | Jak |
+|---|---|
+| **Subskrypcja** | `/login` i logowanie na konto, np. Claude Pro/Max, ChatGPT, GitHub Copilot |
+| **Klucz API** | `/login` lub zmienna środowiskowa, np. `ANTHROPIC_API_KEY` |
+| **OpenRouter** | `/login openrouter` lub `OPENROUTER_API_KEY`; jedno konto do modeli wielu firm |
+| **Model lokalny** | Własny endpoint w `models.json`, np. llama.cpp |
+
+Wybór modelu w nowej sesji (gdy nie wskażesz go przy starcie):
+
+1. Model z ustawień (`defaultProvider` i `defaultModel`)
+2. Domyślny model podłączonego dostawcy
+3. Brak dostawcy = brak modelu, Pi nie odpowie
+
 ## Szybki start
 
 Instalacja na Windows:
