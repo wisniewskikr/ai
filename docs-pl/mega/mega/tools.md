@@ -20,7 +20,7 @@ Lista narzędzi zewnętrznych wymienionych w [agents-factory.md](./agents-factor
 
 | Narzędzie | Do czego służy | Sekcje |
 |---|---|---|
-| **Claude Code** | Harness Anthropic – prowadzi pętlę agenta w terminalu, obsługuje `CLAUDE.md`, skille, hooki i tryb headless (`claude -p`) | 4, 7, 23, 25, 59, 63 |
+| **Claude Code** | Harness Anthropic – prowadzi pętlę agenta w terminalu, obsługuje `CLAUDE.md`, skille, hooki i tryb headless (`claude -p`) | 4, 7, 14, 23, 25, 59, 63 |
 | **Codex** | Harness OpenAI do pracy z agentem w terminalu, z trybem headless (`codex exec`) | 7, 63 |
 | **Cursor** | Edytor kodu z wbudowanym agentem AI | 7 |
 | **Pi** | Open-source harness obsługujący modele wielu dostawców, do rozszerzania | 7, 8, 26, 59 |
@@ -44,7 +44,7 @@ Lista narzędzi zewnętrznych wymienionych w [agents-factory.md](./agents-factor
 
 | Narzędzie | Do czego służy | Sekcje |
 |---|---|---|
-| **git** | System kontroli wersji – historia zmian, worktree dla workerów, odwracalne zmiany | 32, 60, 66 |
+| **git** | System kontroli wersji – historia zmian, worktree dla workerów, odwracalne zmiany, hooki przed commitem | 4, 7, 32, 60, 63, 64, 66, 76 |
 | **gh** (GitHub CLI) | Obsługa GitHuba z terminala (issues, PR-y) – model zna go z treningu | 20, 63 |
 | **rg** (ripgrep) | Szybkie wyszukiwanie tekstu w plikach (grep) | 20 |
 | **npm / pnpm** | Menedżery pakietów Node.js; uruchamiają testy i bramkę przed commitem | 23, 25 |
@@ -89,7 +89,7 @@ Lista narzędzi zewnętrznych wymienionych w [agents-factory.md](./agents-factor
 
 | Standard | Do czego służy | Sekcje |
 |---|---|---|
-| **MCP** (Model Context Protocol) | Standard łączenia harnessu z narzędziami i danymi | 20, 21, 59 |
-| **A2A** (Agent2Agent) | Protokół współpracy niezależnych agentów | 35 |
+| **MCP** (Model Context Protocol) | Standard łączenia harnessu z narzędziami i danymi | 8, 20, 21, 22, 59, 75 |
+| **A2A** (Agent2Agent) | Protokół współpracy niezależnych agentów | 34, 35 |
 | **OAuth** | Uwierzytelnienie użytkownika na zdalnym serwerze MCP | 21 |
 | **`llms.txt`** | Mapa produktu dla agentów użytkowników | 75 |
