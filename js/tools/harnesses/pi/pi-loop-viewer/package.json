@@ -1,0 +1,20 @@
+{
+  "name": "pi-loop-viewer",
+  "version": "0.1.0",
+  "description": "Czytelny podgląd pętli agenta z `pi --mode json`",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "pi-loop-viewer": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node index.js examples/sample.jsonl",
+    "demo:verbose": "node index.js --verbose examples/sample.jsonl",
+    "demo:live": "node index.js --live examples/sample.jsonl"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "license": "MIT"
+}

@@ -15,11 +15,17 @@ Zobaczyć na własne oczy, jak działa pętla Pi:
 
 Zamiast surowego JSONL dostajemy podgląd: tury, wiadomości, wywołania narzędzi, wyniki i zużycie tokenów.
 
-## Użycie (docelowo)
+## Użycie
 
 ```bash
 pi --mode json "Wypisz pliki w tym folderze" | node index.js
+pi --mode json "..." | node index.js --live      # tekst asystenta na żywo
+pi --mode json "..." | node index.js --verbose   # dodatkowo surowe zdarzenia
+node index.js examples/sample.jsonl               # odtworzenie zapisanego strumienia
 ```
+
+Opcje: `-l/--live`, `-v/--verbose`, `--no-color` (lub zmienna `NO_COLOR`), `-h/--help`.
+Gotowe skrypty: `npm run demo`, `npm run demo:live`, `npm run demo:verbose`.
 
 Przykładowy wynik:
 
@@ -57,11 +63,11 @@ Przykładowy wynik:
 
 ## Plan
 
-- [ ] `index.js` – parser JSONL ze `stdin`
-- [ ] Formatowanie zdarzeń agenta, tur i wiadomości
-- [ ] Obsługa narzędzi (korelacja po `toolCallId`)
-- [ ] Podsumowanie na końcu: liczba tur, narzędzi, tokenów
-- [ ] Flagi: `--verbose` (surowe zdarzenia), `--live` (strumieniowanie tekstu)
+- [x] `index.js` – parser JSONL ze `stdin`
+- [x] Formatowanie zdarzeń agenta, tur i wiadomości
+- [x] Obsługa narzędzi (korelacja po `toolCallId`)
+- [x] Podsumowanie na końcu: liczba tur, narzędzi, tokenów
+- [x] Flagi: `--verbose` (surowe zdarzenia), `--live` (strumieniowanie tekstu)
 
 ## Materiały
 

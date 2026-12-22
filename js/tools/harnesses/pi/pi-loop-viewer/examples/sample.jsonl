@@ -1,0 +1,25 @@
+{"type":"session","version":3,"id":"1f2e3d4c-0000-4000-8000-000000000001","timestamp":"2025-01-01T12:00:00.000Z","cwd":"C:/projekt"}
+{"type":"agent_start"}
+{"type":"turn_start"}
+{"type":"message_start","message":{"role":"user","content":"Wypisz pliki w tym folderze","timestamp":1735732800000}}
+{"type":"message_end","message":{"role":"user","content":"Wypisz pliki w tym folderze","timestamp":1735732800000}}
+{"type":"message_start","message":{"role":"assistant","content":[],"api":"anthropic-messages","provider":"anthropic","model":"demo","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"pending","timestamp":1735732800100}}
+{"type":"message_update","usage":{"input":500,"output":5,"cacheRead":0,"cacheWrite":0,"totalTokens":505,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"toolcall_start","contentIndex":0,"id":"call_1","toolName":"bash"}}
+{"type":"message_update","usage":{"input":500,"output":12,"cacheRead":0,"cacheWrite":0,"totalTokens":512,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"toolcall_delta","contentIndex":0,"delta":"{\"command\":\"ls\"}"}}
+{"type":"message_update","usage":{"input":500,"output":12,"cacheRead":0,"cacheWrite":0,"totalTokens":512,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"toolcall_end","contentIndex":0,"toolCall":{"type":"toolCall","id":"call_1","name":"bash","arguments":{"command":"ls"}}}}
+{"type":"message_end","message":{"role":"assistant","content":[{"type":"toolCall","id":"call_1","name":"bash","arguments":{"command":"ls"}}],"api":"anthropic-messages","provider":"anthropic","model":"demo","usage":{"input":500,"output":12,"cacheRead":0,"cacheWrite":0,"totalTokens":512,"cost":{"input":0.0015,"output":0.00018,"cacheRead":0,"cacheWrite":0,"total":0.00168}},"stopReason":"toolUse","timestamp":1735732800100}}
+{"type":"tool_execution_start","toolCallId":"call_1","toolName":"bash","args":{"command":"ls"}}
+{"type":"tool_execution_end","toolCallId":"call_1","toolName":"bash","result":{"content":[{"type":"text","text":"README.md\nindex.js"}],"details":{}},"isError":false,"durationMs":42}
+{"type":"message_start","message":{"role":"toolResult","toolCallId":"call_1","toolName":"bash","content":[{"type":"text","text":"README.md\nindex.js"}],"isError":false,"timestamp":1735732800200}}
+{"type":"message_end","message":{"role":"toolResult","toolCallId":"call_1","toolName":"bash","content":[{"type":"text","text":"README.md\nindex.js"}],"isError":false,"timestamp":1735732800200}}
+{"type":"turn_end","message":{"role":"assistant","content":[{"type":"toolCall","id":"call_1","name":"bash","arguments":{"command":"ls"}}],"stopReason":"toolUse"},"toolResults":[{"role":"toolResult","toolCallId":"call_1","toolName":"bash","content":[{"type":"text","text":"README.md\nindex.js"}],"isError":false,"timestamp":1735732800200}]}
+{"type":"turn_start"}
+{"type":"message_start","message":{"role":"assistant","content":[],"api":"anthropic-messages","provider":"anthropic","model":"demo","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"pending","timestamp":1735732800300}}
+{"type":"message_update","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"text_start","contentIndex":0}}
+{"type":"message_update","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"text_delta","contentIndex":0,"delta":"W folderze są: "}}
+{"type":"message_update","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"text_delta","contentIndex":0,"delta":"README.md, index.js"}}
+{"type":"message_update","usage":{"input":700,"output":22,"cacheRead":0,"cacheWrite":0,"totalTokens":722,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"assistantMessageEvent":{"type":"text_end","contentIndex":0,"content":"W folderze są: README.md, index.js"}}
+{"type":"message_end","message":{"role":"assistant","content":[{"type":"text","text":"W folderze są: README.md, index.js"}],"api":"anthropic-messages","provider":"anthropic","model":"demo","usage":{"input":700,"output":22,"cacheRead":0,"cacheWrite":0,"totalTokens":722,"cost":{"input":0.0021,"output":0.00033,"cacheRead":0,"cacheWrite":0,"total":0.00243}},"stopReason":"stop","timestamp":1735732800300}}
+{"type":"turn_end","message":{"role":"assistant","content":[{"type":"text","text":"W folderze są: README.md, index.js"}],"stopReason":"stop"},"toolResults":[]}
+{"type":"agent_end","messages":[],"willRetry":false}
+{"type":"agent_settled","aborted":false}
