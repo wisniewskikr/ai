@@ -1,0 +1,26 @@
+{
+  "name": "hello-world-cli",
+  "version": "1.0.0",
+  "description": "Prosta aplikacja konsolowa Node.js - pierwszy projekt edukacyjny OpenCode",
+  "main": "src/index.js",
+  "bin": {
+    "hello": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "hello": "node src/index.js",
+    "test": "node --test src/**/*.test.js"
+  },
+  "keywords": [
+    "cli",
+    "hello-world",
+    "opencode",
+    "tutorial"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
