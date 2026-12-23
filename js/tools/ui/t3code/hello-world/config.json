@@ -1,0 +1,7 @@
+{
+  "host": "localhost",
+  "port": 3000,
+  "defaultName": "World",
+  "maxNameLength": 50,
+  "logFile": "logs/app.log"
+}
